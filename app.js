@@ -154,14 +154,19 @@
         const isPlayed = played.includes(g.id);
         const badgeClass =
           g.badge === "BEST" ? "badge-best" : g.badge === "NEW" ? "badge-new" : "badge-soon";
+        const illusSvg = (window.GAME_ILLUSTRATIONS && window.GAME_ILLUSTRATIONS[g.id]) || "";
 
         return `
         <article class="game-card ${isLive ? "" : "is-soon"}">
           <div class="card-thumb thumb-${g.thumbTheme || "amber"}">
+            ${
+              illusSvg
+                ? `<div class="thumb-illus">${illusSvg}</div>`
+                : `<span class="thumb-emoji">${g.thumbEmoji || "🎮"}</span><span class="thumb-sub">${g.thumbSub || "K-SNACK"}</span>`
+            }
+            <div class="thumb-scrim"></div>
             <span class="thumb-badge ${badgeClass}">${g.badge}</span>
             ${isPlayed ? `<span class="thumb-played-mark">✓ 정복 완료</span>` : ""}
-            <span class="thumb-emoji">${g.thumbEmoji || "🎮"}</span>
-            <span class="thumb-sub">${g.thumbSub || "K-SNACK"}</span>
           </div>
           <div class="card-body">
             <div class="card-cat">${g.categoryLabel}</div>
@@ -241,6 +246,11 @@
       games = await res.json();
     } catch (_) {
       games = FALLBACK_GAMES;
+    }
+
+    const heroArt = document.getElementById("heroArtContainer");
+    if (heroArt && window.GAME_ILLUSTRATIONS && window.GAME_ILLUSTRATIONS["korea-life-sim"]) {
+      heroArt.innerHTML = window.GAME_ILLUSTRATIONS["korea-life-sim"];
     }
 
     renderSnackDex();
