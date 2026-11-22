@@ -1,0 +1,10 @@
+{
+  "name": "ksnackgames",
+  "version": "1.0.0",
+  "description": "K-스낵게임즈 (K-Snack Games) - 설치 없이 5분 순삭! 출퇴근길 바삭한 웹게임 포털",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve ."
+  },
+  "license": "MIT"
+}

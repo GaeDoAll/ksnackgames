@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-스낵게임즈 (K-Snack Games) | 설치 없이 5분 순삭! 웹게임 천국</title>
+  <meta name="description" content="점심시간, 지하철에서 가볍게 한 판 뜯어보세요. 대한민국 인생 시뮬레이터, MBTI 서바이벌 등 설치 없이 바로 즐기는 바삭한 K-웹게임 포털!" />
+  <meta name="keywords" content="웹게임, 미니게임, 대한민국 인생 시뮬레이터, MBTI 서바이벌, 과몰입 성향 생존기, 출퇴근길 게임, 무료 웹게임, K-스낵게임즈" />
+  <meta property="og:title" content="🍿 K-스낵게임즈 | 설치 없이 5분 순삭 웹게임 포털" />
+  <meta property="og:description" content="출퇴근길 바삭한 웹게임 천국! 대한민국 인생 시뮬레이터 & 과몰입 성향 생존기를 지금 무료로 플레이하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ksnackgames.vercel.app/" />
+  <link rel="canonical" href="https://ksnackgames.vercel.app/" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="sticky-header">
+    <div class="container header-inner">
+      <a href="#" class="logo-link" aria-label="K-스낵게임즈 홈">
+        <span class="logo-icon">🍿</span>
+        <div class="logo-text-wrap">
+          <span class="logo-title">K-스낵게임즈</span>
+          <span class="logo-sub">K-SNACK GAMES</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button id="btnThemeToggle" class="btn-icon" type="button" title="라이트/다크 모드 전환" aria-label="테마 전환">🌙</button>
+        <button id="btnOpenModal" class="btn-header-cta" type="button">💡 신작 알림 · 제보</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 브랜드 슬로건 & 스낵 도감 현황판 -->
+    <section class="intro-strip">
+      <div class="intro-copy">
+        <h1>설치 없이 5분 순삭! <span class="amber-text">출퇴근길 바삭한 웹게임 천국</span></h1>
+        <p>점심시간, 지하철에서 가볍게 한 판 뜯어보세요.</p>
+      </div>
+      <div class="snack-dex-card" id="snackDexCard">
+        <div class="dex-top">
+          <span class="dex-label">🏆 스낵 도감 정복 현황</span>
+          <strong id="dexProgressText">0 / 2개 정복</strong>
+        </div>
+        <div class="dex-bar-track">
+          <div id="dexBarFill" class="dex-bar-fill" style="width: 0%"></div>
+        </div>
+        <div class="dex-stamps" id="dexStamps"></div>
+      </div>
+    </section>
+
+    <!-- 히어로 섹션 (오늘의 추천 스낵) -->
+    <section class="hero-featured" id="heroSection">
+      <div class="hero-content">
+        <span class="hero-badge">지금 가장 바삭한 신작 🔥</span>
+        <h2 id="heroTitle">대한민국 인생 시뮬레이터</h2>
+        <p id="heroDesc">"흙수저부터 재벌까지, 당신의 선택으로 결정되는 한국형 인생 역전 드라마"</p>
+        <div class="hero-meta">
+          <span>⏱ 3~5분 순삭</span>
+          <span>·</span>
+          <span>#현실고증 #엔딩수집</span>
+        </div>
+        <a id="heroPlayBtn" href="https://korea-life-sim.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-play-hero" data-game-id="korea-life-sim">
+          지금 바로 플레이 (무료) ▶
+        </a>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-art-card">
+          <div class="art-glow"></div>
+          <span class="art-emoji">🏢</span>
+          <span class="art-label">K-LIFE SIMULATOR</span>
+          <span class="art-sub">0.1% 재벌 엔딩 도전하기</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 카테고리 필터 & 정렬 바 -->
+    <section class="filter-bar">
+      <div class="category-pills" id="categoryPills" role="tablist" aria-label="게임 카테고리">
+        <button class="pill active" data-cat="all" type="button">🔥 전체 (ALL)</button>
+        <button class="pill" data-cat="k-reality" type="button">🏢 K-현실고증</button>
+        <button class="pill" data-cat="mbti" type="button">🧠 심리·MBTI</button>
+        <button class="pill" data-cat="quick" type="button">⚡ 1분 순삭·운빨</button>
+      </div>
+      <div class="sort-wrap">
+        <select id="sortSelect" class="sort-select" aria-label="정렬 기준">
+          <option value="popular">인기순</option>
+          <option value="latest">최신순</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 게임 카드 그리드 (모바일 1열 / PC 3열) -->
+    <section class="games-grid" id="gamesGrid" aria-live="polite"></section>
+
+    <!-- SEO & 애드센스 최적화용 상세 공략/세계관 가이드 -->
+    <section class="guide-section" id="guideSection">
+      <div class="guide-header">
+        <h2>📖 K-스낵게임즈 공략 &amp; 세계관 가이드</h2>
+        <p>각 타이틀의 숨겨진 엔딩 루트와 생존 팁을 확인해 보세요.</p>
+      </div>
+      <div class="accordion-list" id="guideAccordion"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>🍿 K-스낵게임즈 (K-Snack Games)</strong>
+        <p>설치 없이 5분 순삭! 출퇴근길 바삭한 웹게임 편집숍</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://korea-life-sim.vercel.app/" target="_blank" rel="noopener">대한민국 인생 시뮬레이터</a>
+        <a href="https://mbti-survival-game.vercel.app/" target="_blank" rel="noopener">과몰입 성향 생존기</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 신작 알림 & 아이디어 제보 모달 -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>💡 신작 알림 &amp; 게임 아이디어 제보</h3>
+        <button id="btnCloseModal" class="modal-close" type="button">✕</button>
+      </div>
+      <p class="modal-sub">
+        "이런 5분 순삭 웹게임 있으면 좋겠다!" 하는 아이디어나 신작 오픈 알림을 신청해 주세요.
+      </p>
+      <form id="ideaForm">
+        <label class="form-label" for="ideaInput">게임 아이디어 또는 한 줄 의견</label>
+        <textarea id="ideaInput" class="form-textarea" rows="3" placeholder="예: 출근길 지하철 자리 사수 게임 빨리 만들어주세요!" required></textarea>
+        <label class="form-label" for="contactInput">이메일 (신작 알림 원할 시 선택 입력)</label>
+        <input id="contactInput" class="form-input" type="email" placeholder="snack@example.com (선택)" />
+        <button type="submit" class="btn-submit-modal">🍿 제보 및 알림 신청하기</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script defer src="app.js"></script>
+</body>
+</html>
