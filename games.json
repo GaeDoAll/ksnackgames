@@ -1,5 +1,31 @@
 [
   {
+    "id": "kakao-luck-defense",
+    "title": "단톡방 용병단: 5분 운빨 디펜스",
+    "category": "quick",
+    "categoryLabel": "1분 순삭·운빨",
+    "status": "live",
+    "badge": "NEW",
+    "featured": true,
+    "popularity": 100,
+    "releasedAt": "2026-11-28",
+    "playTime": "5분",
+    "tags": ["#운빨가챠", "#30웨이브", "#카톡도전장"],
+    "summary": "뽑고 합치고 10강까지! 내 덱을 카톡 도전장으로 보내 친구를 패는 초고속 운빨 디펜스",
+    "url": "https://kakao-luck-defense.vercel.app/",
+    "thumbTheme": "pink",
+    "thumbEmoji": "🎲",
+    "thumbSub": "LUCK DEFENSE",
+    "guide": {
+      "worldview": "30웨이브 지옥의 야근 몬스터와 임원진 보스를 막아내는 초고속 가챠 디펜스! 일반 채용과 인생 도박, 신화 비밀 조합으로 최강의 덱을 완성하세요.",
+      "tips": [
+        "같은 등급·같은 유닛을 마우스로 드래그해 겹치면 상위 등급으로 즉시 합성됩니다.",
+        "인생 도박에서 억까를 당해도 분노 게이지 100%가 되면 SSR~신화 확정 각성 뽑기가 열립니다.",
+        "게임이 끝나면 영수증 짤 저장과 함께 내 덱을 보스로 박제한 카톡 도전장 링크를 친구에게 보낼 수 있습니다."
+      ]
+    }
+  },
+  {
     "id": "korea-life-sim",
     "title": "대한민국 인생 시뮬레이터",
     "category": "k-reality",

@@ -234,5 +234,39 @@ window.GAME_ILLUSTRATIONS = {
       <polygon points="240,26 226,52 254,52" fill="#fde047" stroke="#0f172a" stroke-width="3"/>
       <text x="240" y="244" text-anchor="middle" font-size="15" font-weight="900" fill="#fef3c7">오늘 점심 뭐 먹지? 룰렛</text>
     </svg>
+  `,
+
+  "kakao-luck-defense": `
+    <svg viewBox="0 0 480 270" class="illus-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg-kld" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#090d16"/>
+          <stop offset="55%" stop-color="#4c1d95"/>
+          <stop offset="100%" stop-color="#e11d48"/>
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bg-kld)"/>
+      <circle cx="240" cy="128" r="98" fill="#fb7185" opacity="0.18"/>
+      <!-- 4x4 미니 보드 -->
+      <g transform="translate(174, 62)" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5">
+        <rect x="0" y="0" width="132" height="132" rx="14"/>
+        <line x1="44" y1="0" x2="44" y2="132" stroke="#1e293b" stroke-width="2"/>
+        <line x1="88" y1="0" x2="88" y2="132" stroke="#1e293b" stroke-width="2"/>
+        <line x1="0" y1="44" x2="132" y2="44" stroke="#1e293b" stroke-width="2"/>
+        <line x1="0" y1="88" x2="132" y2="88" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="22" cy="22" r="14" fill="#0284c7" stroke="#38bdf8"/>
+        <circle cx="66" cy="66" r="16" fill="#e11d48" stroke="#fde047" stroke-width="3"/>
+        <circle cx="110" cy="110" r="14" fill="#ca8a04" stroke="#facc15"/>
+      </g>
+      <!-- 좌우 주사위 & 번개 -->
+      <g class="illus-float">
+        <rect x="74" y="88" width="54" height="54" rx="12" fill="#f8fafc" stroke="#facc15" stroke-width="3"/>
+        <circle cx="91" cy="105" r="4.5" fill="#e11d48"/>
+        <circle cx="111" cy="125" r="4.5" fill="#e11d48"/>
+        <circle cx="101" cy="115" r="4.5" fill="#e11d48"/>
+        <polygon points="376,68 352,120 374,120 360,168 402,110 380,110" fill="#fde047" stroke="#fff" stroke-width="2"/>
+      </g>
+      <text x="240" y="238" text-anchor="middle" font-size="16" font-weight="900" letter-spacing="2" fill="#fef08a">30웨이브 운빨 가챠 디펜스</text>
+    </svg>
   `
 };
