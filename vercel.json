@@ -3,5 +3,19 @@
   "buildCommand": "",
   "outputDirectory": ".",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/defense", "destination": "https://defense.ksnackgames.com/" },
+    { "source": "/defense/:path*", "destination": "https://defense.ksnackgames.com/:path*" },
+    { "source": "/life", "destination": "https://life.ksnackgames.com/" },
+    { "source": "/life/:path*", "destination": "https://life.ksnackgames.com/:path*" },
+    { "source": "/mbti", "destination": "https://mbti.ksnackgames.com/" },
+    { "source": "/mbti/:path*", "destination": "https://mbti.ksnackgames.com/:path*" },
+    { "source": "/trade", "destination": "https://trade.ksnackgames.com/" },
+    { "source": "/trade/:path*", "destination": "https://trade.ksnackgames.com/:path*" },
+    { "source": "/exit", "destination": "https://exit.ksnackgames.com/" },
+    { "source": "/exit/:path*", "destination": "https://exit.ksnackgames.com/:path*" },
+    { "source": "/lunch", "destination": "https://lunch.ksnackgames.com/" },
+    { "source": "/lunch/:path*", "destination": "https://lunch.ksnackgames.com/:path*" }
+  ]
 }
