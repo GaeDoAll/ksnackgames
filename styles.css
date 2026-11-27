@@ -524,19 +524,64 @@ button { font-family: inherit; cursor: pointer; border: none; }
 /* 푸터 */
 .site-footer {
   border-top: 1px solid var(--border);
-  padding: 26px 0;
+  padding: 28px 0;
   font-size: 13px;
   color: var(--text-muted);
 }
 .footer-inner {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
 }
-.footer-links { display: flex; gap: 16px; }
+.footer-contact {
+  margin-top: 6px;
+  font-size: 12px;
+}
+.footer-contact a { color: var(--amber-light); text-decoration: underline; }
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: flex-end; }
 .footer-links a:hover { color: var(--amber-light); }
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.footer-legal a:hover { color: var(--text); text-decoration: underline; }
+
+/* 법적/안내 페이지 */
+.legal-page { padding: 32px 0 48px; }
+.legal-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 24px;
+  line-height: 1.75;
+}
+.legal-card h1 { margin: 0 0 8px; font-size: 26px; }
+.legal-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; }
+.legal-card h2 { margin: 24px 0 10px; font-size: 18px; color: var(--amber-light); }
+.legal-card ul { padding-left: 20px; margin: 8px 0; }
+.legal-card a { color: var(--amber-light); text-decoration: underline; }
+.contact-box {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+@media (max-width: 720px) {
+  .footer-right { align-items: flex-start; }
+  .footer-links { justify-content: flex-start; }
+}
 
 /* 모달 */
 .modal-overlay {
