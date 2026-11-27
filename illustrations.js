@@ -268,5 +268,62 @@ window.GAME_ILLUSTRATIONS = {
       </g>
       <text x="240" y="238" text-anchor="middle" font-size="16" font-weight="900" letter-spacing="2" fill="#fef08a">30웨이브 운빨 가챠 디펜스</text>
     </svg>
+  `,
+
+  "battery-run-game": `
+    <svg viewBox="0 0 480 270" class="illus-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg-bat" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0f172a"/>
+          <stop offset="100%" stop-color="#0e7490"/>
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bg-bat)"/>
+      <rect x="135" y="48" width="210" height="145" rx="16" fill="#f8fafc" stroke="#0f172a" stroke-width="5"/>
+      <rect x="155" y="72" width="170" height="16" rx="6" fill="#cbd5e1"/>
+      <rect x="155" y="100" width="120" height="12" rx="6" fill="#cbd5e1"/>
+      <g transform="translate(210, 96) rotate(-14)">
+        <rect x="0" y="0" width="110" height="48" rx="10" fill="none" stroke="#ef4444" stroke-width="6"/>
+        <text x="55" y="33" text-anchor="middle" font-size="24" font-weight="900" fill="#ef4444">결재 완료</text>
+      </g>
+      <text x="240" y="238" text-anchor="middle" font-size="16" font-weight="900" fill="#a5f3fc">5시 50분 초고속 칼퇴 러시</text>
+    </svg>
+  `,
+
+  "lunch-battle-game": `
+    <svg viewBox="0 0 480 270" class="illus-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg-lbg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#451a03"/>
+          <stop offset="100%" stop-color="#ea580c"/>
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bg-lbg)"/>
+      <circle cx="240" cy="128" r="88" fill="#fef3c7" stroke="#f59e0b" stroke-width="6"/>
+      <circle cx="240" cy="128" r="62" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="8 6"/>
+      <text x="200" y="136" text-anchor="middle" font-size="42">🍜</text>
+      <text x="282" y="136" text-anchor="middle" font-size="42">🍖</text>
+      <text x="240" y="78" text-anchor="middle" font-size="16" font-weight="900" fill="#b91c1c">VS</text>
+      <text x="240" y="244" text-anchor="middle" font-size="16" font-weight="900" fill="#fef08a">10초 링아웃 점메추 아레나</text>
+    </svg>
+  `,
+
+  "trade-game": `
+    <svg viewBox="0 0 480 270" class="illus-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg-trd" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#022c22"/>
+          <stop offset="100%" stop-color="#065f46"/>
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bg-trd)"/>
+      <polyline points="40,180 120,90 190,195 265,75 340,205 435,65" fill="none" stroke="#ef4444" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="40,195 140,145 220,165 310,95 435,140" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="8 6"/>
+      <rect x="65" y="42" width="110" height="36" rx="10" fill="#ef4444"/>
+      <text x="120" y="66" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">떡상 롱 🔥</text>
+      <rect x="305" y="162" width="110" height="36" rx="10" fill="#2563eb"/>
+      <text x="360" y="186" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">떡락 숏 📉</text>
+      <text x="240" y="242" text-anchor="middle" font-size="16" font-weight="900" fill="#a7f3d0">K-모의 거래소 인간 지표 측정</text>
+    </svg>
   `
 };

@@ -38,7 +38,7 @@
     "playTime": "3~5분",
     "tags": ["#현실고증", "#엔딩수집", "#인생역전"],
     "summary": "흙수저부터 재벌까지, 당신의 선택으로 결정되는 한국형 인생 역전 드라마",
-    "url": "https://korea-life-sim.vercel.app/",
+    "url": "https://life.ksnackgames.com/",
     "thumbTheme": "amber",
     "thumbEmoji": "🏢",
     "thumbSub": "K-LIFE SIMULATOR",
@@ -64,7 +64,7 @@
     "playTime": "3~5분",
     "tags": ["#MBTI과몰입", "#가면vs본능", "#48종시나리오"],
     "summary": "내 MBTI 본능대로 살 것인가, 생존을 위해 사회화 가면을 쓸 것인가? 7턴 극한 딜레마!",
-    "url": "https://mbti-survival-game.vercel.app/",
+    "url": "https://mbti.ksnackgames.com/",
     "thumbTheme": "purple",
     "thumbEmoji": "🧠",
     "thumbSub": "MBTI SURVIVAL",
@@ -74,6 +74,81 @@
         "본인의 원래 MBTI와 반대되는 선택(사회화 가면)을 하면 현실 위기는 피하지만 멘탈 HP가 20~25 깎입니다.",
         "본능대로만 행동하면 멘탈은 회복되지만 '현실 위기' 게이지가 100%에 도달해 해고/손절/감염 엔딩을 맞을 수 있습니다.",
         "가면 착용률에 따라 [완벽한 사회화 가면러], [순도 100% 야생의 ENTP] 등 유머러스한 MZ 칭호가 발급됩니다."
+      ]
+    }
+  },
+  {
+    "id": "battery-run-game",
+    "title": "5시 50분의 결재 도장 : 초고속 업무 분류",
+    "category": "quick",
+    "categoryLabel": "1분 순삭·운빨",
+    "status": "live",
+    "badge": "HOT",
+    "featured": false,
+    "popularity": 93,
+    "releasedAt": "2026-11-27",
+    "playTime": "2~3분",
+    "tags": ["#칼퇴도전", "#배터리연동", "#업무분류"],
+    "summary": "퇴근 10분 전! 쏟아지는 업무 폭탄을 초고속으로 결재·반려·토스하고 지옥철을 탈출하라!",
+    "url": "https://exit.ksnackgames.com/",
+    "thumbTheme": "cyan",
+    "thumbEmoji": "🪫",
+    "thumbSub": "5:50 EXIT RUSH",
+    "guide": {
+      "worldview": "퇴근 10분 전, 실제 스마트폰 배터리 잔량·퇴근시간 설정·수도권 전철 실시간 혼잡도가 연동되는 초고속 K-직장인 탈출 스낵게임입니다.",
+      "tips": [
+        "업무 유형을 보고 0.5초 안에 결재/반려/토스를 정확히 구분해 콤보 배율을 유지하세요.",
+        "실제 폰 배터리가 낮을수록 긴장감이 배가되는 보너스 모드를 즐겨보세요."
+      ]
+    }
+  },
+  {
+    "id": "lunch-battle-game",
+    "title": "점심의 제왕 : 런치 배틀 아레나",
+    "category": "quick",
+    "categoryLabel": "1분 순삭·운빨",
+    "status": "live",
+    "badge": "HOT",
+    "featured": false,
+    "popularity": 92,
+    "releasedAt": "2026-11-27",
+    "playTime": "1~2분",
+    "tags": ["#점메추", "#링아웃배틀", "#맛집TOP3"],
+    "summary": "매일 11시 30분 점메추 난제 해결! 내 주변 14대 메뉴 10초 링아웃 배틀 & 맛집 TOP 3 추천",
+    "url": "https://lunch.ksnackgames.com/",
+    "thumbTheme": "amber",
+    "thumbEmoji": "🍱",
+    "thumbSub": "LUNCH ARENA",
+    "guide": {
+      "worldview": "내 위치 반경 500m 대표 14대 카테고리 실제 맛집 점유율 데이터를 기반으로 10초 링아웃 배틀을 펼쳐 오늘의 점심 메뉴를 정해주는 게임입니다.",
+      "tips": [
+        "우승한 메뉴는 네이버 지도 맛집 TOP 3 추천과 함께 카톡방에 바로 공유할 수 있습니다.",
+        "결정장애 팀원들과 단톡방에 결과를 공유해 메뉴를 단숨에 통일해 보세요."
+      ]
+    }
+  },
+  {
+    "id": "trade-game",
+    "title": "인간 지표 판독기 : K-모의 거래소",
+    "category": "k-reality",
+    "categoryLabel": "K-현실고증",
+    "status": "live",
+    "badge": "NEW",
+    "featured": false,
+    "popularity": 94,
+    "releasedAt": "2026-11-27",
+    "playTime": "3분",
+    "tags": ["#인간지표", "#떡상떡락", "#모의투자"],
+    "summary": "내가 사면 폭락, 팔면 폭등! 삼송전자·비트코잉·테슬나 롤러코스터 호가창 양방향 매매!",
+    "url": "https://trade.ksnackgames.com/",
+    "thumbTheme": "emerald",
+    "thumbEmoji": "📉",
+    "thumbSub": "HUMAN INDICATOR",
+    "guide": {
+      "worldview": "삼송전자, 비트코잉, 테슬나 등 K-밈 종목 호가창에서 롱/숏 양방향 매매를 하며 나의 진짜 '인간 지표' 등급을 측정합니다.",
+      "tips": [
+        "매수 직후 급락하는 억까 장세에서도 숏 포지션과 타이밍으로 역전을 노려보세요.",
+        "최종 수익률에 따라 발급되는 인간 지표 등급표를 카톡에 공유해 친구들과 비교해 보세요."
       ]
     }
   },
