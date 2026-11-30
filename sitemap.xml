@@ -72,6 +72,26 @@
     </image:image>
   </url>
   <url>
+    <loc>https://ksnackgames.com/balance</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=balance</image:loc>
+      <image:title>극한 밸런스 게임 500+ : 짬뽕 vs 짜장면</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/vault</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=vault</image:loc>
+      <image:title>방치하면 털린다! (금고의 제왕)</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://ksnackgames.com/about</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>

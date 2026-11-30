@@ -325,5 +325,31 @@ window.GAME_ILLUSTRATIONS = {
       <text x="360" y="186" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">떡락 숏 📉</text>
       <text x="240" y="242" text-anchor="middle" font-size="16" font-weight="900" fill="#a7f3d0">K-모의 거래소 인간 지표 측정</text>
     </svg>
+  `,
+
+  "balance-game": `
+    <svg viewBox="0 0 480 270" class="illus-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg-bal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#4c0519"/>
+          <stop offset="50%" stop-color="#0f172a"/>
+          <stop offset="100%" stop-color="#1e3a8a"/>
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bg-bal)"/>
+      <circle cx="120" cy="135" r="95" fill="#f43f5e" opacity="0.18"/>
+      <circle cx="360" cy="135" r="95" fill="#3b82f6" opacity="0.18"/>
+      <rect x="38" y="54" width="168" height="128" rx="18" fill="#1e1b4b" fill-opacity="0.7" stroke="#fb7185" stroke-width="3.5"/>
+      <text x="122" y="108" text-anchor="middle" font-size="42">🌶️</text>
+      <text x="122" y="148" text-anchor="middle" font-size="18" font-weight="900" fill="#ffe4e6">얼큰 짬뽕</text>
+      <text x="122" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#fda4af">49%</text>
+      <rect x="274" y="54" width="168" height="128" rx="18" fill="#0f172a" fill-opacity="0.8" stroke="#60a5fa" stroke-width="3.5"/>
+      <text x="358" y="108" text-anchor="middle" font-size="42">🍝</text>
+      <text x="358" y="148" text-anchor="middle" font-size="18" font-weight="900" fill="#dbeafe">달콤 짜장</text>
+      <text x="358" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#93c5fd">51%</text>
+      <circle cx="240" cy="118" r="24" fill="#090d16" stroke="#fbbf24" stroke-width="3.5"/>
+      <text x="240" y="124" text-anchor="middle" font-size="15" font-weight="900" fill="#fde047">VS</text>
+      <text x="240" y="232" text-anchor="middle" font-size="16" font-weight="900" letter-spacing="1.5" fill="#f8fafc">528종 극한 밸런스 게임</text>
+    </svg>
   `
 };

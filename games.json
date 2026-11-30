@@ -1,5 +1,31 @@
 [
   {
+    "id": "balance-game",
+    "title": "극한 밸런스 게임 500+ : 짬뽕 vs 짜장면",
+    "category": "mbti",
+    "categoryLabel": "심리·밸런스",
+    "status": "live",
+    "badge": "NEW",
+    "featured": true,
+    "popularity": 100,
+    "releasedAt": "2026-12-01",
+    "playTime": "1~5분",
+    "tags": ["#528종밸런스", "#16강월드컵", "#텔레파시싱크로"],
+    "summary": "짬뽕 vs 짜장면부터 마라맛 인간관계까지! 528가지 황금 밸런스, 16강 월드컵, 친구와 텔레파시 싱크로율 대결까지!",
+    "url": "https://www.ksnackgames.com/balance",
+    "thumbTheme": "pink",
+    "thumbEmoji": "⚖️",
+    "thumbSub": "BALANCE 500+",
+    "guide": {
+      "worldview": "음식, 연애, 직장·머니, 초능력, MZ 트렌드, 극한 생존, 일상, 매운맛 인간관계까지 8개 테마 528가지의 꽉 잡힌 밸런스 게임이 펼쳐집니다.",
+      "tips": [
+        "10라운드 스낵 모드를 완료하면 다수파 일치율·매운맛 소화력·성향 칭호 리포트가 발급됩니다.",
+        "결과 화면에서 도전장 링크를 복사해 친구에게 보내면 똑같은 10문항으로 텔레파시 싱크로율(%)을 겨룰 수 있습니다.",
+        "16강 이상형 월드컵, 1폰 2인 대결, 528개 전체 도감 검색 및 나만의 질문 만들기까지 모두 지원합니다."
+      ]
+    }
+  },
+  {
     "id": "vault-king",
     "title": "방치하면 털린다! (금고의 제왕)",
     "category": "quick",
