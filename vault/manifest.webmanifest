@@ -1,0 +1,17 @@
+{
+  "name": "방치하면 털린다! - 금고의 제왕",
+  "short_name": "금고의 제왕",
+  "description": "키우는 재미는 기본, 남의 방치 보상을 훔치고 역관광 태우는 도파민 100% 소셜 클리커",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0b14",
+  "theme_color": "#0b0b14",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

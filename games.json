@@ -1,5 +1,31 @@
 [
   {
+    "id": "vault-king",
+    "title": "방치하면 털린다! (금고의 제왕)",
+    "category": "quick",
+    "categoryLabel": "약탈·클리커",
+    "status": "live",
+    "badge": "NEW",
+    "featured": true,
+    "popularity": 100,
+    "releasedAt": "2026-11-30",
+    "playTime": "1~3분",
+    "tags": ["#소셜약탈", "#역관광함정", "#3x3시너지"],
+    "summary": "키우는 재미는 기본, 남의 탐욕의 금고를 털고 함정으로 역관광 태우는 도파민 100% 소셜 클리커!",
+    "url": "https://www.ksnackgames.com/vault",
+    "thumbTheme": "amber",
+    "thumbEmoji": "💰",
+    "thumbSub": "VAULT KING",
+    "guide": {
+      "worldview": "안전 지갑(30%)과 이자가 불어나는 탐욕의 금고(70%) 사이에서 눈치 싸움을 벌이며, 3x3 사무실 시너지와 행동 기반 진화로 재벌에 도전하세요.",
+      "tips": [
+        "캐릭터 주변에 2초마다 뜨는 '도파민 혈자리'를 연속 타격하면 최대 50배 크리티컬이 터집니다.",
+        "3x3 그리드에 개발자+에너지드링크, 코인개미+한강물온도체크기를 인접 배치해 폭발적인 시너지를 내세요.",
+        "금고에 가짜 금고·세무조사·바이러스 팝업 함정을 숨겨 침입자를 역관광시킬 수 있습니다."
+      ]
+    }
+  },
+  {
     "id": "kakao-luck-defense",
     "title": "단톡방 용병단: 5분 운빨 디펜스",
     "category": "quick",
