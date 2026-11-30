@@ -61,12 +61,15 @@
   let games = [];
   let activeCategory = "all";
   let activeSort = "popular";
+  let searchQuery = "";
 
   const el = {
     gamesGrid: document.getElementById("gamesGrid"),
     categoryPills: document.getElementById("categoryPills"),
+    searchInput: document.getElementById("searchInput"),
     sortSelect: document.getElementById("sortSelect"),
     heroPlayBtn: document.getElementById("heroPlayBtn"),
+    heroRandomBtn: document.getElementById("heroRandomBtn"),
     dexProgressText: document.getElementById("dexProgressText"),
     dexBarFill: document.getElementById("dexBarFill"),
     dexStamps: document.getElementById("dexStamps"),
@@ -138,14 +141,49 @@
       .join("");
   }
 
+  function renderCategoryCounts() {
+    el.categoryPills.querySelectorAll(".pill").forEach((pill) => {
+      const cat = pill.dataset.cat;
+      const count =
+        cat === "all" ? games.length : games.filter((g) => g.category === cat).length;
+      let countEl = pill.querySelector(".pill-count");
+      if (!countEl) {
+        countEl = document.createElement("span");
+        countEl.className = "pill-count";
+        pill.appendChild(countEl);
+      }
+      countEl.textContent = `(${count})`;
+    });
+  }
+
   function renderGames() {
     const played = getPlayedIds();
-    let list = games.filter((g) => activeCategory === "all" || g.category === activeCategory);
+    const q = searchQuery.trim().toLowerCase();
+    let list = games.filter((g) => {
+      const catMatch = activeCategory === "all" || g.category === activeCategory;
+      if (!catMatch) return false;
+      if (!q) return true;
+      return (
+        (g.title || "").toLowerCase().includes(q) ||
+        (g.summary || "").toLowerCase().includes(q) ||
+        (g.categoryLabel || "").toLowerCase().includes(q) ||
+        (g.tags || []).some((t) => t.toLowerCase().includes(q))
+      );
+    });
 
-    if (activeSort === "popular") {
-      list.sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
-    } else {
-      list.sort((a, b) => String(b.releasedAt).localeCompare(String(a.releasedAt)));
+    list.sort((a, b) => {
+      const aLive = a.status === "live" ? 1 : 0;
+      const bLive = b.status === "live" ? 1 : 0;
+      if (aLive !== bLive) return bLive - aLive;
+      if (activeSort === "popular") {
+        return (b.popularity || 0) - (a.popularity || 0);
+      }
+      return String(b.releasedAt).localeCompare(String(a.releasedAt));
+    });
+
+    if (list.length === 0) {
+      el.gamesGrid.innerHTML = `<div class="empty-state">🔍 '${searchQuery}'에 맞는 게임이나 AI 앱을 찾지 못했어요.</div>`;
+      return;
     }
 
     el.gamesGrid.innerHTML = list
@@ -155,6 +193,7 @@
         const badgeClass =
           g.badge === "BEST" ? "badge-best" : g.badge === "NEW" ? "badge-new" : "badge-soon";
         const illusSvg = (window.GAME_ILLUSTRATIONS && window.GAME_ILLUSTRATIONS[g.id]) || "";
+        const catClass = g.category === "ai" ? "card-cat card-cat-ai" : "card-cat";
 
         return `
         <article class="game-card ${isLive ? "" : "is-soon"}">
@@ -169,13 +208,16 @@
             ${isPlayed ? `<span class="thumb-played-mark">✓ 정복 완료</span>` : ""}
           </div>
           <div class="card-body">
-            <div class="card-cat">${g.categoryLabel}</div>
+            <div class="${catClass}">${g.categoryLabel}</div>
             <h3 class="card-title">${g.title}</h3>
             <p class="card-summary">${g.summary}</p>
             <div class="card-meta">⏱ ${g.playTime} · ${(g.tags || []).join(" ")}</div>
             ${
               isLive
-                ? `<a href="${g.url}" target="_blank" rel="noopener noreferrer" class="card-btn card-btn-live" data-play-id="${g.id}">지금 바로 플레이 ▶</a>`
+                ? `<div class="card-actions">
+                    <a href="${g.url}" target="_blank" rel="noopener noreferrer" class="card-btn card-btn-live" data-play-id="${g.id}">지금 바로 플레이 ▶</a>
+                    <button type="button" class="card-share-btn" data-share-id="${g.id}" data-share-title="${g.title}" data-share-url="${g.url}" title="링크 복사 및 공유">🔗</button>
+                  </div>`
                 : `<button type="button" class="card-btn card-btn-soon" data-soon-title="${g.title}">출시 준비중 (알림 신청)</button>`
             }
           </div>
@@ -188,6 +230,26 @@
         const id = link.dataset.playId;
         markPlayed(id);
         track("portal_play_click", { game_id: id, source: "grid" });
+      });
+    });
+
+    el.gamesGrid.querySelectorAll("[data-share-id]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.dataset.shareId;
+        const title = btn.dataset.shareTitle;
+        const rawUrl = btn.dataset.shareUrl || "";
+        const fullUrl = rawUrl.startsWith("http")
+          ? rawUrl
+          : `${window.location.origin}${rawUrl.startsWith("/") ? "" : "/"}${rawUrl}`;
+        try {
+          if (navigator.share) {
+            await navigator.share({ title, url: fullUrl });
+          } else if (navigator.clipboard) {
+            await navigator.clipboard.writeText(fullUrl);
+          }
+        } catch (_) {}
+        track("share", { game_id: id, source: "portal_card" });
+        showToast(`🔗 '${title}' 링크가 복사되었습니다!`);
       });
     });
 
@@ -254,6 +316,7 @@
     }
 
     renderSnackDex();
+    renderCategoryCounts();
     renderGames();
     renderGuides();
   }
@@ -269,10 +332,29 @@
     });
   });
 
+  if (el.searchInput) {
+    el.searchInput.addEventListener("input", () => {
+      searchQuery = el.searchInput.value;
+      renderGames();
+    });
+  }
+
   el.sortSelect.addEventListener("change", () => {
     activeSort = el.sortSelect.value;
     renderGames();
   });
+
+  if (el.heroRandomBtn) {
+    el.heroRandomBtn.addEventListener("click", () => {
+      const liveGames = games.filter((g) => g.status === "live" && g.url);
+      if (liveGames.length === 0) return;
+      const pick = liveGames[Math.floor(Math.random() * liveGames.length)];
+      markPlayed(pick.id);
+      track("portal_random_pick", { game_id: pick.id });
+      showToast(`🎲 오늘의 픽: ${pick.thumbEmoji} ${pick.title}!`);
+      window.open(pick.url, "_blank", "noopener,noreferrer");
+    });
+  }
 
   el.heroPlayBtn.addEventListener("click", () => {
     const id = el.heroPlayBtn.dataset.gameId;
