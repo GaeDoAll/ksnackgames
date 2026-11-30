@@ -1,8 +1,22 @@
 User-agent: *
 Allow: /
+Disallow: /analytics
+Disallow: /analytics/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /analytics
+Disallow: /analytics/
+
+User-agent: Yeti
+Allow: /
+Disallow: /analytics
+Disallow: /analytics/
+
+User-agent: Daum
+Allow: /
+Disallow: /analytics
+Disallow: /analytics/
 
 User-agent: Mediapartners-Google
 Allow: /

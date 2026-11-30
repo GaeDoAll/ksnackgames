@@ -1,13 +1,92 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ksnackgames.com/</loc><lastmod>2026-11-28</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://ksnackgames.com/defense</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ksnackgames.com/life</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ksnackgames.com/mbti</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ksnackgames.com/trade</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ksnackgames.com/exit</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ksnackgames.com/lunch</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ksnackgames.com/about</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ksnackgames.com/privacy</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://ksnackgames.com/terms</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ksnackgames.com/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=portal</image:loc>
+      <image:title>K-스낵게임즈 무료 HTML5 웹게임 포털</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/defense</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=defense</image:loc>
+      <image:title>단톡방 용병단: 5분 운빨 디펜스</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/life</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=life</image:loc>
+      <image:title>대한민국 인생 시뮬레이터</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/mbti</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=mbti</image:loc>
+      <image:title>과몰입 성향 생존기 (MBTI 서바이벌)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/trade</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=trade</image:loc>
+      <image:title>인간 지표 판독기 : K-모의 거래소</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/exit</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=exit</image:loc>
+      <image:title>5시 50분의 결재 도장 : 초고속 업무 분류</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/lunch</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=lunch</image:loc>
+      <image:title>점심의 제왕 : 런치 배틀 아레나</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/about</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/privacy</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/terms</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
 </urlset>
