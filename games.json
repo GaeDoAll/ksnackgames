@@ -1,5 +1,31 @@
 [
   {
+    "id": "vibe-arcade",
+    "title": "바이브아케이드 (VibeArcade) : AI 앱 팝업스토어 106+",
+    "category": "ai",
+    "categoryLabel": "AI",
+    "status": "live",
+    "badge": "NEW",
+    "featured": true,
+    "popularity": 100,
+    "releasedAt": "2026-12-01",
+    "playTime": "무제한",
+    "tags": ["#AI앱모음", "#바이브코딩", "#106종큐레이션"],
+    "summary": "AI로 뚝딱 만든 106+ 웹서비스와 툴을 5초 만에 구경하고 써보는 AI 팝업스토어! 랜덤 자판기 뽑기·프롬프트 레시피까지!",
+    "url": "/aiarcade",
+    "thumbTheme": "purple",
+    "thumbEmoji": "🕹️",
+    "thumbSub": "VIBE ARCADE · AI",
+    "guide": {
+      "worldview": "전 세계와 국내에서 핫한 AI 웹서비스·바이브코딩 툴·AI 실험작 106종 이상을 한곳에 모아 5초 만에 탐색하고 체험하는 AI 아카이브 공간입니다.",
+      "tips": [
+        "뭘 써볼지 고민될 땐 '오늘의 AI 랜덤 자판기' 버튼을 눌러 무작위 AI 서비스를 뽑아보세요.",
+        "각 서비스 카드의 '바이브 레시피'에서 어떤 AI 툴과 핵심 프롬프트로 만들어졌는지 확인할 수 있습니다.",
+        "직접 만든 AI 앱이 있다면 '내 앱 올리기'를 통해 바로 등록하고 코인 부스트를 걸어보세요."
+      ]
+    }
+  },
+  {
     "id": "balance-game",
     "title": "극한 밸런스 게임 500+ : 짬뽕 vs 짜장면",
     "category": "mbti",
