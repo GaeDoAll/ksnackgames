@@ -96,6 +96,10 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/imageresizer/og-image.png</image:loc>
+      <image:title>K-스낵툴즈 무료 이미지 변환·용량 줄이기·리사이징</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ksnackgames.com/imageresizer/tools</loc>
@@ -111,6 +115,36 @@
   </url>
   <url>
     <loc>https://ksnackgames.com/imageresizer/tools/image-compressor</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/imageresizer/tools/image-resizer</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/imageresizer/tools/webp-to-jpg</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/imageresizer/tools/png-to-ico</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/imageresizer/tools/smartstore-image-resizer</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/imageresizer/tools/exif-remover</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -140,8 +174,22 @@
   <url>
     <loc>https://ksnackgames.com/aiarcade</loc>
     <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=aiarcade</image:loc>
+      <image:title>바이브아케이드 (VibeArcade) | AI 바이브코딩 앱 팝업스토어</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/nbbang</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=nbbang</image:loc>
+      <image:title>N빵의 신 - K-회식 총무의 1초 정산기</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ksnackgames.com/about</loc>

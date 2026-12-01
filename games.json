@@ -1,5 +1,31 @@
 [
   {
+    "id": "nbbang",
+    "title": "N빵의 신 · K-회식 총무의 1초 정산기 (K-스낵툴즈)",
+    "category": "tool",
+    "categoryLabel": "Tool(도구)",
+    "status": "live",
+    "badge": "NEW",
+    "featured": true,
+    "popularity": 101,
+    "releasedAt": "2026-12-01",
+    "playTime": "1초 정산",
+    "tags": ["#회식정산기", "#N빵계산기", "#자투리룰렛", "#비음주자0.7배", "#카톡영수증"],
+    "summary": "1차·2차·3차 인원이 달라도 1초 컷! 비음주자(술X) 가중치, 100원·1,000원 절사, 자투리·커피 내기 도파민 룰렛, 단톡방 영수증 공유까지.",
+    "url": "/nbbang",
+    "thumbTheme": "blue",
+    "thumbEmoji": "🧾",
+    "thumbSub": "NBBANG · TOOL",
+    "guide": {
+      "worldview": "복잡한 1차·2차·3차 회식 정산을 엑셀 없이 10초 만에 끝내고, 자투리 금액과 내일 아침 커피 내기는 도파민 룰렛으로 해결하는 K-스낵툴즈 정산기입니다.",
+      "tips": [
+        "쉼표나 띄어쓰기로 멤버를 한 번에 등록하고, 칩을 탭해 👑 총무를 지정하세요.",
+        "각 차수 참석자 옆 🍺 아이콘을 누르면 비음주자(술X) 0.7배 가중치가 적용됩니다.",
+        "영수증 화면에서 [📋 단톡방용 텍스트 복사] 또는 [🔗 영수증 링크 공유]로 카톡방에 바로 공유하세요."
+      ]
+    }
+  },
+  {
     "id": "imageresizer",
     "title": "이미지 변환 · 용량 압축 · 리사이징 (K-스낵툴즈)",
     "category": "tool",
@@ -22,6 +48,58 @@
         "스마트스토어 대표이미지(1000×1000), 상세페이지(860px), 유튜브 썸네일(2MB 이하)을 원클릭 프리셋으로 즉시 맞추세요.",
         "이력서·관공서 첨부용 500KB 이하 목표 용량 압축과 화질 비교 슬라이더(Before/After)를 지원합니다.",
         "중고거래·SNS 업로드 전 스마트폰 사진의 GPS 위치정보(EXIF)가 자동으로 100% 삭제됩니다."
+      ]
+    }
+  },
+  {
+    "id": "mp3tomp4",
+    "title": "MP3 to MP4 오디오 영상화 (K-스낵툴즈)",
+    "category": "tool",
+    "categoryLabel": "Tool(도구)",
+    "status": "live",
+    "badge": "NEW",
+    "featured": true,
+    "popularity": 98,
+    "releasedAt": "2026-12-01",
+    "playTime": "즉시 제작",
+    "tags": ["#MP3_MP4변환", "#유튜브커버영상", "#오디오비주얼라이저", "#쇼츠영상화"],
+    "summary": "음원(MP3·WAV)과 커버 이미지 1장을 결합해 배경 블러·실시간 오디오 파형이 담긴 유튜브/쇼츠 MP4 영상을 즉시 만듭니다.",
+    "url": "/imageresizer/tools/mp3-to-mp4",
+    "thumbTheme": "purple",
+    "thumbEmoji": "🎵",
+    "thumbSub": "MP3 TO MP4 · TOOL",
+    "guide": {
+      "worldview": "별도 영상 편집 프로그램 없이 브라우저에서 음원과 커버 이미지를 합쳐 유튜브·쇼츠용 MP4 영상으로 인코딩하는 Zero-Server 오디오 영상화 스튜디오입니다.",
+      "tips": [
+        "MP3·WAV 음원 파일과 앨범 커버(JPG/PNG) 이미지를 올리면 배경 블러와 오디오 파형 비주얼라이저가 자동 적용됩니다.",
+        "유튜브 가로(16:9), 쇼츠·릴스 세로(9:16), 인스타 정사각(1:1) 비율을 원클릭으로 선택할 수 있습니다.",
+        "서버 업로드 없이 100% 내 브라우저에서 처리되어 미발표 음원도 안전하게 작업할 수 있습니다."
+      ]
+    }
+  },
+  {
+    "id": "videoeditor",
+    "title": "영상 조정 · 리사이징 · 용량 압축 (K-스낵툴즈)",
+    "category": "tool",
+    "categoryLabel": "Tool(도구)",
+    "status": "live",
+    "badge": "NEW",
+    "featured": true,
+    "popularity": 99,
+    "releasedAt": "2026-12-01",
+    "playTime": "즉시 변환",
+    "tags": ["#영상조정", "#쇼츠9대16", "#카톡25MB압축", "#회전배속색감", "#컷편집MP3추출"],
+    "summary": "서버 전송 없이 브라우저에서 바로! 쇼츠·유튜브·인스타 화면 비율 맞춤, 회전·반전, 배속, 밝기·색감 보정, 컷 편집, 용량 압축까지.",
+    "url": "/imageresizer/tools/video-compressor",
+    "thumbTheme": "pink",
+    "thumbEmoji": "🎬",
+    "thumbSub": "VIDEO STUDIO · TOOL",
+    "guide": {
+      "worldview": "FFmpeg.wasm 기반으로 외부 서버 업로드 없이 사용자 브라우저에서 직접 동영상을 조정·변환하는 Zero-Server 영상 스튜디오입니다.",
+      "tips": [
+        "쇼츠·릴스(9:16), 유튜브(16:9), 인스타·스마트스토어(1:1) 화면 비율을 원클릭 프리셋으로 즉시 맞추세요.",
+        "영상 회전·반전, 0.5x~2.0x 배속, 음소거/볼륨 조절, 밝기·대비·채도 보정을 실시간 미리보기로 확인하며 조정할 수 있습니다.",
+        "디스코드(10MB)·카카오톡(25MB)·이메일(15MB) 용량 제한 맞춤 압축과 구간 컷 편집, GIF 변환, MP3 추출을 지원합니다."
       ]
     }
   },

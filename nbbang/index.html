@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>N빵의 신 | K-회식 총무의 1초 정산기 · 더치페이 계산기 &amp; 자투리 룰렛 - K-스낵툴즈</title>
+  <meta name="description" content="1차 고기, 2차 맥주, 3차 노래방까지 인원이 달라도 1초 만에 끝내는 무료 회식 정산기! 비음주자(술X) 0.7배 가중치, 100원·1,000원 단위 절사, 자투리 몰빵 &amp; 커피 내기 도파민 룰렛, 단톡방 영수증 공유까지 한 번에." />
+  <meta name="keywords" content="N빵의 신,회식 정산기,더치페이 계산기,1차 2차 정산,회식비 계산기,총무 정산,자투리 룰렛,커피 내기 룰렛,술 안마신 사람 정산,카톡 정산 영수증,K-스낵게임즈,K-스낵툴즈" />
+  <meta name="robots" content="index, follow" />
+  <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://ksnackgames.com/nbbang" />
+  <meta name="naver-site-verification" content="1e028e5666eaa5512a6a4ee69cf47e7341553395" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="N빵의 신 | K-회식 총무의 1초 정산기 &amp; 자투리 룰렛" />
+  <meta property="og:description" content="복잡한 1차·2차·3차 회식 정산은 1초 컷, 자투리 금액과 내일 아침 커피 내기는 도파민 룰렛으로! 서버 전송 없이 즉시 계산되는 무료 웹 정산기." />
+  <meta property="og:url" content="https://ksnackgames.com/nbbang" />
+  <meta property="og:site_name" content="K-스낵게임즈 (K-Snack Games)" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://ksnackgames.com/analytics/api/og?game=nbbang" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="N빵의 신 - K-회식 총무의 1초 정산기" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="N빵의 신 | K-회식 총무의 1초 정산기 &amp; 자투리 룰렛" />
+  <meta name="twitter:description" content="1차·2차 인원 달라도 1초 컷! 비음주자 가중치 + 자투리 룰렛 + 카톡 영수증 복사까지." />
+  <meta name="twitter:image" content="https://ksnackgames.com/analytics/api/og?game=nbbang" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "N빵의 신 - K-회식 총무의 1초 정산기",
+      "alternateName": "K-Snack Nbbang Dutch Pay Calculator",
+      "url": "https://ksnackgames.com/nbbang",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "inLanguage": "ko",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "1차·2차·3차 차수별 참석자 선택 및 자동 정산",
+        "비음주자(술X) 0.7배 가중치 비례 배분 옵션",
+        "10원·100원·1,000원 단위 절사 및 자투리 몰빵 룰렛",
+        "내일 아침 커피·숙취해소제 내기 보너스 룰렛",
+        "총무 계좌번호·최근 멤버 LocalStorage 자동 저장",
+        "카카오톡 단톡방용 텍스트 원클릭 복사 및 URL 영수증 공유"
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1차만 참석하고 2차에 빠진 사람도 자동으로 계산되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네! 각 차수(1차, 2차, 3차 등)마다 참석자를 터치 한 번으로 켜고 끌 수 있어, 중도 합류자나 조기 귀가자도 참석한 차수 비용만 정확하게 합산해 줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "술을 안 마신 사람(비음주자)은 어떻게 정산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "각 차수 참석자 이름 옆의 맥주 아이콘(🍺)을 누르면 '술X' 상태로 전환되어 해당 차수에서 0.7배 가중치가 적용됩니다. 총 결제 금액은 오차 없이 참석자들끼리 비례 분배됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "100원이나 1,000원 단위로 절사하고 남은 자투리 금액은 어떻게 처리되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "절사 후 남은 자투리 금액은 '도파민 룰렛 몰빵'으로 당첨자 1명에게 몰아주거나, '총무가 쿨하게 처리' 옵션을 선택해 총무가 부담하도록 설정할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 멤버 이름과 계좌번호가 서버에 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. N빵의 신은 서버 DB 없이 100% 브라우저에서 동작합니다. 최근 멤버와 총무 계좌번호는 본인 브라우저(LocalStorage)에만 안전하게 저장됩니다."
+          }
+        }
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "K-스낵게임즈",
+          "item": "https://ksnackgames.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tool(도구)",
+          "item": "https://ksnackgames.com/imageresizer"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "N빵의 신 (회식 정산기)",
+          "item": "https://ksnackgames.com/nbbang"
+        }
+      ]
+    }
+  </script>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/nbbang/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-wrap">
+        <a href="https://ksnackgames.com" class="brand-link" aria-label="K-스낵게임즈 홈으로 이동">
+          <span class="brand-badge">K-스낵게임즈</span>
+        </a>
+        <span class="brand-divider">|</span>
+        <span class="brand-tool">🧰 스낵 툴즈</span>
+      </div>
+      <div class="header-actions">
+        <button id="soundToggleBtn" class="icon-btn" type="button" aria-label="효과음 켜기/끄기" title="효과음 켜기/끄기">
+          🔊
+        </button>
+        <button id="resetAllBtn" class="text-btn" type="button">초기화</button>
+      </div>
+    </header>
+
+    <!-- Shared Receipt View Banner (shown only when opened via ?data=...) -->
+    <div id="sharedModeBanner" class="shared-banner hidden">
+      <span>🧾 총무가 보낸 회식 정산 영수증입니다</span>
+      <button id="createNewFromSharedBtn" class="shared-new-btn" type="button">나도 새로 정산하기</button>
+    </div>
+
+    <!-- Main Editor Flow -->
+    <main id="editorView" class="main-content">
+      <section class="hero-intro">
+        <div class="hero-pill">⚡ 10초 컷 회식 정산</div>
+        <h1 class="hero-title">N빵의 신</h1>
+        <p class="hero-sub">1차·2차 인원 달라도 1초 컷! 자투리는 도파민 룰렛으로 🎰</p>
+      </section>
+
+      <!-- Card 1: Member Setup -->
+      <section class="card" aria-labelledby="card-members-title">
+        <div class="card-header">
+          <h2 id="card-members-title" class="card-title">
+            <span class="step-num">1</span> 참석자 등록
+          </h2>
+          <span id="memberCountBadge" class="count-badge">4명</span>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="멤버 프리셋">
+          <button type="button" class="preset-btn" data-preset="default4">4인 기본</button>
+          <button type="button" class="preset-btn" data-preset="team6">우리 팀 6인</button>
+          <button type="button" class="preset-btn" data-preset="recent" id="loadRecentBtn">최근 불러오기</button>
+        </div>
+
+        <div class="member-input-row">
+          <input
+            id="memberInput"
+            type="text"
+            class="text-input"
+            placeholder="이름 입력 (쉼표나 띄어쓰기로 여러 명 가능)"
+            autocomplete="off"
+          />
+          <button id="addMemberBtn" type="button" class="primary-sm-btn">추가</button>
+        </div>
+        <p class="helper-text">💡 팁: 칩을 탭하면 <strong>👑 총무</strong>로 지정됩니다 (현재 총무: <span id="organizerNameDisplay">김대리</span>)</p>
+
+        <div id="memberChips" class="chip-list" aria-live="polite"></div>
+      </section>
+
+      <!-- Card 2: Rounds (1차 ~ N차) -->
+      <section class="card" aria-labelledby="card-rounds-title">
+        <div class="card-header">
+          <h2 id="card-rounds-title" class="card-title">
+            <span class="step-num">2</span> 차수별 금액 &amp; 참석자
+          </h2>
+          <span id="totalAmountBadge" class="amount-badge">총 0원</span>
+        </div>
+
+        <div id="roundsContainer" class="rounds-list"></div>
+
+        <button id="addRoundBtn" type="button" class="add-round-btn">
+          <span>＋ 차수 추가하기</span>
+          <span class="add-round-hint">(2차 호프, 3차 노래방 등)</span>
+        </button>
+      </section>
+
+      <!-- Card 3: Rounding & Roulette Options -->
+      <section class="card" aria-labelledby="card-options-title">
+        <div class="card-header">
+          <h2 id="card-options-title" class="card-title">
+            <span class="step-num">3</span> 자투리 &amp; 내기 옵션
+          </h2>
+        </div>
+
+        <div class="option-block">
+          <label class="option-label">단위 맞춤 (절사)</label>
+          <div class="segmented-control" role="radiogroup" aria-label="절사 단위">
+            <button type="button" class="seg-btn" data-unit="10">10원</button>
+            <button type="button" class="seg-btn active" data-unit="100">100원 (추천)</button>
+            <button type="button" class="seg-btn" data-unit="1000">1,000원</button>
+          </div>
+        </div>
+
+        <div class="option-block">
+          <label class="option-label">자투리 금액 처리</label>
+          <div class="mode-grid">
+            <button type="button" class="mode-card active" data-remainder-mode="roulette">
+              <span class="mode-emoji">🎰</span>
+              <span class="mode-name">도파민 룰렛 몰빵</span>
+              <span class="mode-desc">남는 자투리를 1명에게!</span>
+            </button>
+            <button type="button" class="mode-card" data-remainder-mode="organizer">
+              <span class="mode-emoji">😎</span>
+              <span class="mode-name">총무가 쿨하게 처리</span>
+              <span class="mode-desc">총무가 자투리 부담</span>
+            </button>
+          </div>
+        </div>
+
+        <label class="bonus-toggle-row">
+          <div class="bonus-toggle-text">
+            <span class="bonus-title">☕ 보너스: 내일 아침 커피/숙취해소제 내기 추가</span>
+            <span class="bonus-desc">자투리와 별도로 커피 쏠 사람도 룰렛으로 뽑기!</span>
+          </div>
+          <input id="coffeeRouletteToggle" type="checkbox" class="toggle-checkbox" />
+          <span class="toggle-switch" aria-hidden="true"></span>
+        </label>
+
+        <div class="option-block account-block">
+          <label for="bankAccountInput" class="option-label">
+            🏦 총무 입금 계좌 <span class="optional-tag">선택 · 자동저장</span>
+          </label>
+          <input
+            id="bankAccountInput"
+            type="text"
+            class="text-input"
+            placeholder="예: 카카오뱅크 3333-01-XXXXXXX (김대리)"
+            autocomplete="off"
+          />
+        </div>
+      </section>
+
+      <!-- SEO Guide & FAQ Section (Semantic Content for Search Engines) -->
+      <section class="seo-section" aria-label="회식 정산기 사용 가이드 및 자주 묻는 질문">
+        <h2 class="seo-heading">🧾 K-회식 총무의 1초 정산기 사용법</h2>
+        <p class="seo-lead">
+          <strong>N빵의 신</strong>은 1차 삼겹살, 2차 맥주, 3차 노래방까지 참석 인원이 매번 바뀌는 한국 회식·모임 문화에 특화된 무료 웹 더치페이 계산기입니다. 엑셀 없이 10초 만에 정산을 끝내고 영수증과 카톡 공지 텍스트를 바로 공유하세요.
+        </p>
+
+        <div class="seo-grid">
+          <div class="seo-item">
+            <h3>1. 차수별 참석자 &amp; 비음주자(술X) 자동 배분</h3>
+            <p>1차만 먹고 귀가한 팀원은 터치 한 번으로 2차에서 제외하고, 술을 마시지 않은 멤버는 <strong>🍺 → 술X (0.7배 가중치)</strong>로 설정해 공정하게 정산할 수 있습니다.</p>
+          </div>
+          <div class="seo-item">
+            <h3>2. 자투리 100원·1,000원 절사 &amp; 도파민 룰렛</h3>
+            <p>23,466원처럼 지저분한 원 단위 금액을 100원 또는 1,000원 단위로 깔끔하게 절사하고, 남은 자투리 금액이나 내일 아침 커피 내기는 즉석 룰렛으로 재미있게 정할 수 있습니다.</p>
+          </div>
+        </div>
+
+        <details class="seo-faq">
+          <summary>Q. 1차만 참석하고 2차에 빠진 사람도 자동으로 계산되나요?</summary>
+          <p>네! 각 차수마다 참석자 이름을 탭해 불참 처리하면 해당 차수 금액에서 자동 제외됩니다.</p>
+        </details>
+        <details class="seo-faq">
+          <summary>Q. 입력한 이름과 계좌번호가 서버에 저장되나요?</summary>
+          <p>아니요. 100% 브라우저 내부에서만 계산되며, 최근 멤버와 계좌번호는 본인 기기의 LocalStorage에만 저장됩니다.</p>
+        </details>
+        <details class="seo-faq">
+          <summary>Q. 단톡방에 영수증 링크로도 보낼 수 있나요?</summary>
+          <p>네! 영수증 화면에서 [🔗 영수증 링크 공유]를 누르면 정산 결과가 URL에 담겨 팀원들도 모바일에서 영수증과 룰렛 결과를 직접 확인할 수 있습니다.</p>
+        </details>
+      </section>
+
+      <!-- Live Preview Summary & Main CTA -->
+      <div class="sticky-cta-wrap">
+        <div class="live-summary-strip">
+          <span id="liveSummaryLeft">총 0원 · 4명</span>
+          <span id="liveSummaryRight" class="live-remainder">자투리 0원</span>
+        </div>
+        <button id="generateReceiptBtn" type="button" class="cta-btn">
+          🧾 정산 영수증 뽑기
+        </button>
+      </div>
+    </main>
+
+    <!-- Receipt Result View -->
+    <section id="receiptView" class="receipt-view hidden" aria-live="polite">
+      <div class="receipt-actions-top">
+        <button id="backToEditBtn" type="button" class="back-btn">← 다시 수정하기</button>
+        <button id="rerollRouletteBtn" type="button" class="reroll-btn hidden">🎰 룰렛 다시 돌리기</button>
+      </div>
+
+      <!-- Thermal Receipt Card -->
+      <article class="receipt-paper" id="receiptPaper">
+        <div class="receipt-teeth-top"></div>
+
+        <div class="receipt-body">
+          <div class="receipt-head">
+            <div class="receipt-brand">K-SNACK RECEIPT</div>
+            <h2 class="receipt-title">K-회식 정산 영수증</h2>
+            <p id="receiptDate" class="receipt-date"></p>
+            <div id="receiptStamp" class="receipt-stamp">정산완료</div>
+          </div>
+
+          <div class="receipt-divider-dashed"></div>
+
+          <div class="receipt-total-box">
+            <span class="receipt-total-label">총 회식비</span>
+            <span id="receiptTotalAmount" class="receipt-total-value">0원</span>
+          </div>
+
+          <div id="receiptAccountBox" class="receipt-account-box hidden">
+            <span class="account-label">🏦 입금 계좌</span>
+            <span id="receiptAccountText" class="account-value"></span>
+          </div>
+
+          <div class="receipt-divider-dashed"></div>
+
+          <!-- Round Breakdown -->
+          <div class="receipt-section">
+            <h3 class="receipt-sec-title">📋 차수별 내역</h3>
+            <ul id="receiptRoundsList" class="receipt-list"></ul>
+          </div>
+
+          <div class="receipt-divider-dashed"></div>
+
+          <!-- Per-Person Amounts -->
+          <div class="receipt-section">
+            <h3 class="receipt-sec-title">👤 개인별 입금액</h3>
+            <ul id="receiptMembersList" class="receipt-members-list"></ul>
+          </div>
+
+          <!-- Winner Badges -->
+          <div id="receiptWinnersArea" class="receipt-winners hidden"></div>
+
+          <div class="receipt-divider-dashed"></div>
+
+          <!-- Barcode Footer -->
+          <div class="receipt-barcode-wrap">
+            <div class="barcode-bars" aria-hidden="true"></div>
+            <p class="barcode-caption">N빵의 신 · ksnackgames.com/nbbang</p>
+          </div>
+        </div>
+
+        <div class="receipt-teeth-bottom"></div>
+      </article>
+
+      <!-- Share Buttons -->
+      <div class="share-panel">
+        <button id="copyKakaoBtn" type="button" class="share-btn kakao-btn">
+          📋 단톡방용 텍스트 복사
+        </button>
+        <button id="copyLinkBtn" type="button" class="share-btn link-btn">
+          🔗 영수증 링크 공유
+        </button>
+      </div>
+
+      <!-- AdSense Optimization Slot -->
+      <div class="ad-slot" aria-label="스폰서 영역">
+        <span class="ad-badge">AD</span>
+        <div class="ad-placeholder-text">
+          반응형 디스플레이 광고 슬롯 (영수증 확인 직후 자연스러운 노출)
+        </div>
+      </div>
+
+      <!-- K-SnackGames Cross Promotion -->
+      <section class="cross-promo">
+        <h3 class="cross-promo-title">🎮 총무님, 멘탈 회복하고 가세요</h3>
+        <div class="promo-grid">
+          <a href="https://ksnackgames.com/lunch" class="promo-card">
+            <span class="promo-emoji">🍱</span>
+            <div class="promo-info">
+              <div class="promo-name">점심의 제왕</div>
+              <div class="promo-desc">내일 점심 메뉴 고민 1초 컷</div>
+            </div>
+            <span class="promo-arrow">→</span>
+          </a>
+          <a href="https://ksnackgames.com/exit" class="promo-card">
+            <span class="promo-emoji">💮</span>
+            <div class="promo-info">
+              <div class="promo-name">5시 50분의 결재 도장</div>
+              <div class="promo-desc">칼퇴를 사수하는 리듬 결재 액션</div>
+            </div>
+            <span class="promo-arrow">→</span>
+          </a>
+          <a href="https://ksnackgames.com/trade" class="promo-card">
+            <span class="promo-emoji">📈</span>
+            <div class="promo-info">
+              <div class="promo-name">K-모의 거래소</div>
+              <div class="promo-desc">술값 아끼려다 멘탈 나갔다면 복구!</div>
+            </div>
+            <span class="promo-arrow">→</span>
+          </a>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <!-- Roulette Modal -->
+  <div id="rouletteModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="rouletteModalTitle">
+    <div class="modal-card">
+      <div class="modal-badge" id="roulettePurposeBadge">🎰 자투리 몰빵 룰렛</div>
+      <h2 id="rouletteModalTitle" class="modal-title">운명의 당첨자는 누구?</h2>
+      <p id="rouletteSubText" class="modal-sub">두구두구... 도파민 충전 중!</p>
+
+      <div class="wheel-stage">
+        <div class="wheel-pointer" aria-hidden="true">▼</div>
+        <canvas id="rouletteCanvas" width="300" height="300"></canvas>
+      </div>
+
+      <div id="rouletteResultBox" class="roulette-result hidden">
+        <div class="winner-confetti">🎉 당첨 🎉</div>
+        <div id="rouletteWinnerName" class="winner-name">박과장</div>
+        <div id="rouletteWinnerDetail" class="winner-detail">자투리 200원 당첨!</div>
+      </div>
+
+      <button id="rouletteActionBtn" type="button" class="cta-btn modal-btn">
+        영수증 확인하기 →
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/nbbang/audio.js"></script>
+  <script src="/nbbang/app.js"></script>
+</body>
+</html>
