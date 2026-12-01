@@ -252,6 +252,7 @@
         <button type="button" class="primary-nav-link active" data-nav-cat="game">🎮 게임</button>
         <a href="/aiarcade" class="primary-nav-link" data-nav-cat="ai">✨ 서비스</a>
         <button type="button" class="primary-nav-link is-tool" data-nav-cat="tool">🛠️ Tool(도구)</button>
+        <a href="/guides" class="primary-nav-link">📖 공략</a>
       </nav>
       <div class="header-actions">
         <button id="btnThemeToggle" class="btn-icon" type="button" title="라이트/다크 모드 전환" aria-label="테마 전환">🌙</button>
@@ -310,25 +311,29 @@
     </section>
 
     <!-- 카테고리 필터 & 정렬 바 -->
-    <section class="filter-bar">
+    <section class="filter-bar" id="filterBar" aria-label="콘텐츠 필터 및 검색">
       <div class="category-pills" id="categoryPills" role="tablist" aria-label="대표 카테고리">
-        <button class="pill active" data-cat="all" type="button">🔥 전체 (ALL)</button>
-        <button class="pill" data-cat="game" type="button">🎮 게임</button>
-        <button class="pill" data-cat="ai" type="button">✨ 서비스</button>
-        <button class="pill" data-cat="tool" type="button">🛠️ Tool(도구)</button>
-        <button class="pill" data-cat="k-reality" type="button">🏢 K-현실고증</button>
-        <button class="pill" data-cat="mbti" type="button">🧠 심리·MBTI</button>
-        <button class="pill" data-cat="quick" type="button">⚡ 1분 순삭·운빨</button>
+        <button class="pill active" data-cat="all" type="button" role="tab" aria-selected="true">🔥 전체 (ALL)</button>
+        <button class="pill" data-cat="game" type="button" role="tab" aria-selected="false">🎮 게임</button>
+        <button class="pill" data-cat="ai" type="button" role="tab" aria-selected="false">✨ 서비스</button>
+        <button class="pill" data-cat="tool" type="button" role="tab" aria-selected="false">🛠️ Tool(도구)</button>
+        <button class="pill" data-cat="k-reality" type="button" role="tab" aria-selected="false">🏢 K-현실고증</button>
+        <button class="pill" data-cat="mbti" type="button" role="tab" aria-selected="false">🧠 심리·MBTI</button>
+        <button class="pill" data-cat="quick" type="button" role="tab" aria-selected="false">⚡ 1분 순삭·운빨</button>
       </div>
-      <div class="sort-wrap">
-        <div class="search-box">
-          <span class="search-icon" aria-hidden="true">🔍</span>
-          <input id="searchInput" class="search-input" type="search" placeholder="게임·AI·태그 검색..." aria-label="게임 검색" />
+      <div class="filter-toolbar">
+        <div class="filter-status" id="filterStatus" aria-live="polite"></div>
+        <div class="sort-wrap">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input id="searchInput" class="search-input" type="search" placeholder="게임·AI·태그 검색..." aria-label="게임 검색" />
+            <button id="searchClearBtn" class="search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+          </div>
+          <select id="sortSelect" class="sort-select" aria-label="정렬 기준">
+            <option value="popular">인기순</option>
+            <option value="latest">최신순</option>
+          </select>
         </div>
-        <select id="sortSelect" class="sort-select" aria-label="정렬 기준">
-          <option value="popular">인기순</option>
-          <option value="latest">최신순</option>
-        </select>
       </div>
     </section>
 
@@ -339,7 +344,7 @@
     <section class="guide-section" id="guideSection">
       <div class="guide-header">
         <h2>📖 K-스낵게임즈 공략 &amp; 세계관 가이드</h2>
-        <p>각 타이틀의 숨겨진 엔딩 루트와 생존 팁을 확인해 보세요.</p>
+        <p>각 타이틀의 숨겨진 엔딩 루트와 생존 팁을 확인해 보세요. <a href="/guides" style="color:var(--amber-light);font-weight:700;text-decoration:underline;margin-left:6px;">전체 공략 아카이브 보기 →</a></p>
       </div>
       <div class="accordion-list" id="guideAccordion"></div>
     </section>
@@ -433,7 +438,7 @@
       <div class="footer-brand">
         <strong>🍿 K-스낵게임즈 (K-Snack Games)</strong>
         <p>설치 없이 5분 순삭! 출퇴근길 바삭한 웹게임 편집숍</p>
-        <p class="footer-contact">Contact: <a href="mailto:koreatownsale@gmail.com">koreatownsale@gmail.com</a> · © 2026 K-Snack Games</p>
+        <p class="footer-contact">Contact: <a href="mailto:contact@ksnackgames.com">contact@ksnackgames.com</a> · <a href="mailto:koreatownsale@gmail.com">koreatownsale@gmail.com</a> · © 2026 K-Snack Games</p>
       </div>
       <div class="footer-right">
         <div class="footer-links">
@@ -452,10 +457,11 @@
           <a href="https://ksnackgames.com/mbti" target="_blank" rel="noopener">MBTI 서바이벌</a>
         </div>
         <div class="footer-legal">
+          <a href="/guides">공략 가이드</a>
           <a href="/about">서비스 소개</a>
           <a href="/privacy">개인정보처리방침</a>
           <a href="/terms">이용약관</a>
-          <a href="mailto:koreatownsale@gmail.com">문의하기</a>
+          <a href="mailto:contact@ksnackgames.com">문의하기</a>
         </div>
       </div>
     </div>

@@ -65,8 +65,11 @@
 
   const el = {
     gamesGrid: document.getElementById("gamesGrid"),
+    filterBar: document.getElementById("filterBar"),
+    filterStatus: document.getElementById("filterStatus"),
     categoryPills: document.getElementById("categoryPills"),
     searchInput: document.getElementById("searchInput"),
+    searchClearBtn: document.getElementById("searchClearBtn"),
     sortSelect: document.getElementById("sortSelect"),
     heroPlayBtn: document.getElementById("heroPlayBtn"),
     heroRandomBtn: document.getElementById("heroRandomBtn"),
@@ -89,7 +92,229 @@
       if (typeof window.va === "function") {
         window.va("event", { name, data });
       }
+      if (
+        (name === "portal_play_click" || name === "portal_random_pick") &&
+        data &&
+        data.game_id
+      ) {
+        sendPortalAnalytics("play", { gameId: data.game_id });
+      }
     } catch (_) {}
+  }
+
+  const ANALYTICS_ENDPOINT = "/api/portal-analytics";
+  const STORAGE_COUNTED = "ksnack_counted_v1";
+
+  function getOrCreateAnalyticsId(storage, key, prefix) {
+    try {
+      const existing = storage.getItem(key);
+      if (existing) return existing;
+      const created = `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+      storage.setItem(key, created);
+      return created;
+    } catch (_) {
+      return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
+    }
+  }
+
+  function animateNumber(node, target, suffix = "") {
+    if (!node) return;
+    const end = Number(target || 0);
+    const start = Number(node.dataset.val || 0);
+    node.dataset.val = String(end);
+    if (start === end && node.textContent !== "-") {
+      node.textContent = `${end.toLocaleString("ko-KR")}${suffix}`;
+      return;
+    }
+    const duration = 450;
+    const t0 = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - t0) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const cur = Math.round(start + (end - start) * eased);
+      node.textContent = `${cur.toLocaleString("ko-KR")}${suffix}`;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function renderPortalAnalytics(data) {
+    if (!data || !data.ok) return;
+
+    const liveText = document.getElementById("paLiveText");
+    const updatedText = document.getElementById("paUpdatedText");
+    const todayVisitors = document.getElementById("paTodayVisitors");
+    const todayViews = document.getElementById("paTodayViews");
+    const todayDelta = document.getElementById("paTodayDelta");
+    const totalVisitors = document.getElementById("paTotalVisitors");
+    const totalViews = document.getElementById("paTotalViews");
+    const todayPlays = document.getElementById("paTodayPlays");
+    const totalPlays = document.getElementById("paTotalPlays");
+    const deviceRatio = document.getElementById("paDeviceRatio");
+    const topSourceBadge = document.getElementById("paTopSourceBadge");
+    const topSourceText = document.getElementById("paTopSourceText");
+    const chartEl = document.getElementById("pa7DayChart");
+    const topGamesEl = document.getElementById("paTopGamesList");
+
+    if (liveText) liveText.textContent = `LIVE ${Number(data.liveNow || 1).toLocaleString("ko-KR")}명 접속 중`;
+    if (updatedText && data.updatedAt) {
+      const d = new Date(data.updatedAt);
+      const timeStr = d.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+      updatedText.textContent = `KST(한국시간) ${data.today?.date || ""} · ${timeStr} 업데이트`;
+    }
+
+    animateNumber(todayVisitors, data.today?.visitors || 0, "명");
+    if (todayViews) todayViews.textContent = `오늘 조회수 ${Number(data.today?.views || 0).toLocaleString("ko-KR")}회`;
+
+    if (todayDelta) {
+      todayDelta.className = "pa-delta-badge";
+      const g = data.today?.growthPct;
+      if (typeof g === "number") {
+        if (g > 0) {
+          todayDelta.classList.add("is-up");
+          todayDelta.textContent = `▲ +${g}%`;
+        } else if (g < 0) {
+          todayDelta.classList.add("is-down");
+          todayDelta.textContent = `▼ ${g}%`;
+        } else {
+          todayDelta.textContent = "전일 동일";
+        }
+      } else {
+        const yv = Number(data.yesterday?.visitors || 0);
+        todayDelta.textContent = yv > 0 ? `어제 ${yv}명` : "TODAY";
+      }
+    }
+
+    animateNumber(totalVisitors, data.total?.visitors || 0, "명");
+    if (totalViews) totalViews.textContent = `누적 조회수 ${Number(data.total?.views || 0).toLocaleString("ko-KR")}회`;
+
+    animateNumber(todayPlays, data.today?.plays || 0, "회");
+    if (totalPlays) totalPlays.textContent = `오늘 기준 · 누적 ${Number(data.total?.plays || 0).toLocaleString("ko-KR")}회`;
+
+    const dev = data.devices || {};
+    const m = Number(dev.mobile || 0);
+    const pc = Number(dev.desktop || 0) + Number(dev.tablet || 0);
+    const devSum = m + pc;
+    const mPct = devSum > 0 ? Math.round((m / devSum) * 100) : 0;
+    const pcPct = devSum > 0 ? 100 - mPct : 0;
+    if (deviceRatio) deviceRatio.textContent = devSum > 0 ? `모바일 ${mPct}% · PC ${pcPct}%` : "집계 중";
+
+    const topSrc = Array.isArray(data.sources) && data.sources[0] ? data.sources[0] : null;
+    if (topSourceBadge) topSourceBadge.textContent = topSrc ? topSrc.name : "DIRECT";
+    if (topSourceText) {
+      topSourceText.textContent =
+        Array.isArray(data.sources) && data.sources.length > 0
+          ? data.sources
+              .slice(0, 3)
+              .map((s) => `${s.name} ${s.count}`)
+              .join(" · ")
+          : "유입 경로 집계 중";
+    }
+
+    if (chartEl && Array.isArray(data.last7Days)) {
+      const maxVal = Math.max(
+        1,
+        ...data.last7Days.map((d) => Math.max(Number(d.visitors || 0), Number(d.plays || 0)))
+      );
+      chartEl.innerHTML = data.last7Days
+        .map((d, idx) => {
+          const v = Number(d.visitors || 0);
+          const p = Number(d.plays || 0);
+          const vH = Math.max(4, Math.round((v / maxVal) * 92));
+          const pH = Math.max(4, Math.round((p / maxVal) * 92));
+          const isToday = idx === data.last7Days.length - 1;
+          return `
+            <div class="pa-bar-col ${isToday ? "is-today" : ""}" title="${d.date} | 방문자 ${v}명 · 조회 ${d.views}회 · 실행 ${p}회">
+              <span class="pa-bar-val">${v}</span>
+              <div class="pa-bar-pair">
+                <div class="pa-bar pa-bar-visitor" style="height:${vH}%"></div>
+                <div class="pa-bar pa-bar-play" style="height:${pH}%"></div>
+              </div>
+              <span class="pa-bar-label">${isToday ? "오늘" : d.label}</span>
+            </div>`;
+        })
+        .join("");
+    }
+
+    if (topGamesEl) {
+      const items = Array.isArray(data.topGames) ? data.topGames : [];
+      if (items.length === 0) {
+        topGamesEl.innerHTML = `<div class="pa-skeleton">게임을 플레이하면 실시간 인기 순위가 집계됩니다!</div>`;
+      } else {
+        const maxPlays = Math.max(1, ...items.map((g) => Number(g.totalPlays || 0)));
+        const gameMap = new Map(games.map((g) => [g.id, g]));
+        topGamesEl.innerHTML = items
+          .map((item, i) => {
+            const meta = gameMap.get(item.gameId);
+            const title = meta ? meta.title : item.gameId;
+            const emoji = meta ? meta.thumbEmoji : "🎮";
+            const pct = Math.max(8, Math.round((item.totalPlays / maxPlays) * 100));
+            return `
+              <div class="pa-top-item">
+                <div class="pa-top-row">
+                  <span class="pa-top-name">
+                    <span class="pa-rank ${i === 0 ? "top-1" : ""}">${i + 1}</span>
+                    <span>${emoji} ${title}</span>
+                  </span>
+                  <span class="pa-top-count">오늘 ${item.todayPlays} · 누적 ${item.totalPlays}</span>
+                </div>
+                <div class="pa-top-track">
+                  <div class="pa-top-fill" style="width:${pct}%"></div>
+                </div>
+              </div>`;
+          })
+          .join("");
+      }
+    }
+  }
+
+  async function sendPortalAnalytics(type, extra = {}) {
+    try {
+      const visitorId = getOrCreateAnalyticsId(localStorage, "ksnack_vid", "v");
+      const sessionId = getOrCreateAnalyticsId(sessionStorage, "ksnack_sid", "s");
+      let isNewVisitor = false;
+      if (type === "visit") {
+        isNewVisitor = !localStorage.getItem(STORAGE_COUNTED);
+      }
+
+      const payload = {
+        type,
+        visitorId,
+        sessionId,
+        isNewVisitor,
+        referrer: document.referrer || "",
+        ...extra,
+      };
+
+      const res = await fetch(ANALYTICS_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        keepalive: type === "play",
+      });
+
+      if (!res.ok) {
+        if (type === "visit" || type === "heartbeat") {
+          const fallbackRes = await fetch(ANALYTICS_ENDPOINT, { cache: "no-store" });
+          if (fallbackRes.ok) {
+            const fallbackData = await fallbackRes.json();
+            renderPortalAnalytics(fallbackData);
+            return fallbackData;
+          }
+        }
+        return null;
+      }
+      if (type === "visit" && isNewVisitor) {
+        try {
+          localStorage.setItem(STORAGE_COUNTED, "1");
+        } catch (_) {}
+      }
+      const data = await res.json();
+      renderPortalAnalytics(data);
+      return data;
+    } catch (_) {
+      return null;
+    }
   }
 
   function showToast(msg) {
@@ -187,9 +412,12 @@
     });
 
     if (list.length === 0) {
+      updateFilterStatus(0);
       el.gamesGrid.innerHTML = `<div class="empty-state">🔍 '${searchQuery}'에 맞는 게임이나 AI 앱을 찾지 못했어요.</div>`;
       return;
     }
+
+    updateFilterStatus(list.length);
 
     el.gamesGrid.innerHTML = list
       .map((g) => {
@@ -267,10 +495,22 @@
   }
 
   function renderGuides() {
+    const GUIDE_URL_MAP = {
+      "korea-life-sim": "/guides/korea-life-sim",
+      "kakao-luck-defense": "/guides/kakao-luck-defense",
+      "mbti-survival-game": "/guides/mbti-survival",
+      "trade-game": "/guides/trade-game",
+      "battery-run-game": "/guides/exit-stamp",
+      "lunch-battle-game": "/guides/lunch-battle",
+      "balance-game": "/guides/balance-game",
+      "vault-king": "/guides/vault-king",
+      "mbti-match": "/guides/mbti-match"
+    };
     const guided = games.filter((g) => g.guide);
     el.guideAccordion.innerHTML = guided
-      .map(
-        (g, idx) => `
+      .map((g, idx) => {
+        const guideUrl = GUIDE_URL_MAP[g.id];
+        return `
       <div class="acc-item ${idx === 0 ? "open" : ""}">
         <button type="button" class="acc-trigger">
           <span>${g.thumbEmoji} ${g.title} — 세계관 &amp; 공략 팁</span>
@@ -281,9 +521,10 @@
           <ul>
             ${g.guide.tips.map((t) => `<li>${t}</li>`).join("")}
           </ul>
+          ${guideUrl ? `<p style="margin-top:10px;"><a href="${guideUrl}" style="color:var(--amber-light);font-weight:700;text-decoration:underline;">📖 상세 공략 · 확률 · 엔딩 가이드 전체 보기 →</a></p>` : ""}
         </div>
-      </div>`
-      )
+      </div>`;
+      })
       .join("");
 
     el.guideAccordion.querySelectorAll(".acc-trigger").forEach((btn) => {
@@ -324,14 +565,56 @@
     renderCategoryCounts();
     renderGames();
     renderGuides();
+
+    // 포털 애널리틱스 집계 & 대시보드 위젯 초기화
+    sendPortalAnalytics("visit");
+    const refreshBtn = document.getElementById("paRefreshBtn");
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", () => {
+        sendPortalAnalytics("heartbeat");
+        showToast("📊 실시간 통계를 새로고침했습니다.");
+      });
+    }
+    setInterval(() => {
+      if (document.visibilityState === "visible") {
+        sendPortalAnalytics("heartbeat");
+      }
+    }, 60000);
   }
 
-  // 상단 대표 카테고리 '게임' 버튼 클릭 시 게임 필터 + 그리드 스크롤
-  document.querySelectorAll("[data-nav-cat='game']").forEach((btn) => {
+  function updateFilterStatus(count) {
+    if (!el.filterStatus) return;
+    const activePill = el.categoryPills.querySelector(".pill.active");
+    const rawLabel = activePill
+      ? activePill.textContent.replace(/\(\d+\)\s*$/, "").trim()
+      : "전체";
+    const q = searchQuery.trim();
+    if (q) {
+      el.filterStatus.innerHTML = `${rawLabel} · '<strong>${q.replace(/</g, "&lt;")}</strong>' 검색 결과 <strong>${count}</strong>개`;
+    } else {
+      el.filterStatus.innerHTML = `${rawLabel} · 총 <strong>${count}</strong>개`;
+    }
+  }
+
+  function scrollToFilterBar() {
+    const target = el.filterBar || el.categoryPills;
+    if (!target) return;
+    const header = document.querySelector(".sticky-header");
+    const headerHeight = header ? header.getBoundingClientRect().height : 0;
+    const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
+  // 상단 대표 카테고리 '게임' / 'Tool(도구)' 버튼 클릭 시 해당 필터 + 필터 바 위치로 정확히 스크롤
+  document.querySelectorAll("[data-nav-cat='game'], [data-nav-cat='tool']").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const gamePill = el.categoryPills.querySelector("[data-cat='game']");
-      if (gamePill) gamePill.click();
-      el.categoryPills.scrollIntoView({ behavior: "smooth", block: "start" });
+      const cat = btn.dataset.navCat;
+      const targetPill = el.categoryPills.querySelector(`[data-cat='${cat}']`);
+      if (targetPill) targetPill.click();
+      document.querySelectorAll(".primary-nav-link").forEach((nav) => {
+        nav.classList.toggle("active", nav.dataset.navCat === cat);
+      });
+      scrollToFilterBar();
     });
   });
 
@@ -339,8 +622,19 @@
   el.categoryPills.querySelectorAll(".pill").forEach((pill) => {
     pill.addEventListener("click", () => {
       activeCategory = pill.dataset.cat;
-      el.categoryPills.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+      el.categoryPills.querySelectorAll(".pill").forEach((p) => {
+        p.classList.remove("active");
+        p.setAttribute("aria-selected", "false");
+      });
       pill.classList.add("active");
+      pill.setAttribute("aria-selected", "true");
+      document.querySelectorAll(".primary-nav-link").forEach((nav) => {
+        if (activeCategory === "tool") {
+          nav.classList.toggle("active", nav.dataset.navCat === "tool");
+        } else if (activeCategory === "game" || activeCategory === "all") {
+          nav.classList.toggle("active", nav.dataset.navCat === "game");
+        }
+      });
       renderGames();
       track("portal_category_filter", { category: activeCategory });
     });
@@ -349,6 +643,19 @@
   if (el.searchInput) {
     el.searchInput.addEventListener("input", () => {
       searchQuery = el.searchInput.value;
+      if (el.searchClearBtn) {
+        el.searchClearBtn.hidden = searchQuery.length === 0;
+      }
+      renderGames();
+    });
+  }
+
+  if (el.searchClearBtn && el.searchInput) {
+    el.searchClearBtn.addEventListener("click", () => {
+      el.searchInput.value = "";
+      searchQuery = "";
+      el.searchClearBtn.hidden = true;
+      el.searchInput.focus();
       renderGames();
     });
   }
