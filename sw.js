@@ -4,7 +4,8 @@
  * - 그 외 요청(게임 에셋, API, 분석 스크립트)은 전혀 가로채지 않음 → 게임 동작/배포에 영향 없음
  */
 const CACHE = 'ksnack-shell-v1';
-const OFFLINE_URL = '/offline.html';
+// cleanUrls 설정으로 /offline.html 은 /offline 으로 리다이렉트되므로, 리다이렉트 없는 경로를 캐시합니다.
+const OFFLINE_URL = '/offline';
 const PRECACHE = [OFFLINE_URL, '/icons/icon-192.png', '/icons/logo-512.png'];
 
 self.addEventListener('install', (event) => {
