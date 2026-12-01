@@ -18,6 +18,8 @@
     { "source": "/lunch", "destination": "https://lunch.ksnackgames.com/" },
     { "source": "/lunch/:path*", "destination": "https://lunch.ksnackgames.com/:path*" },
     { "source": "/analytics", "destination": "https://ksnackgames-analytics.vercel.app/analytics" },
-    { "source": "/analytics/:path*", "destination": "https://ksnackgames-analytics.vercel.app/analytics/:path*" }
+    { "source": "/analytics/:path*", "destination": "https://ksnackgames-analytics.vercel.app/analytics/:path*" },
+    { "source": "/api/aiarcade-apps", "destination": "https://ksnackgames-analytics.vercel.app/analytics/api/aiarcade-apps" },
+    { "source": "/api/aiarcade-stats", "destination": "https://ksnackgames-analytics.vercel.app/analytics/api/aiarcade-stats" }
   ]
 }
