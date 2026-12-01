@@ -109,8 +109,23 @@ button { font-family: inherit; cursor: pointer; border: none; }
   color: var(--amber-light, #fbbf24);
 }
 @media (max-width: 720px) {
+  .header-inner {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    gap: 8px;
+  }
   .primary-nav {
-    display: none;
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .primary-nav-link {
+    flex: 1;
+    justify-content: center;
+    padding: 7px 8px;
+    font-size: 12px;
   }
 }
 
