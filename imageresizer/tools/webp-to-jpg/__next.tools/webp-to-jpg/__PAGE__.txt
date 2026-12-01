@@ -1,0 +1,35 @@
+2:"$Sreact.fragment"
+3:I[7121,[],""]
+4:I[4581,[],""]
+b:"static/chunks/805-4ec5bf483ebaa7ca.js"
+c:"static/chunks/632-6f96314029daee81.js"
+d:"static/chunks/401-504cdfc8e0f098db.js"
+e:"static/chunks/198-73c414125b519cc8.js"
+f:"static/chunks/823-075ecda39af95afe.js"
+10:"static/chunks/app/tools/webp-to-jpg/page-ac87dd3d139c1783.js"
+11:I[9401,["805","$b","632","$c","401","$d","198","$e","823","$f","195","$10"],"ToolSubNav"]
+12:I[3823,["805","$b","632","$c","401","$d","198","$e","823","$f","195","$10"],"ImageStudio"]
+13:I[6446,["805","$b","632","$c","401","$d","198","$e","823","$f","195","$10"],"SeoSection"]
+14:I[484,[],"OutletBoundary"]
+15:"$Sreact.suspense"
+18:"ViewportBoundary"
+19:I[484,[],"$18"]
+1a:"MetadataBoundary"
+1b:I[484,[],"$1a"]
+1c:I[6869,[],"IconMark"]
+6:X
+6:C
+7:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"K-스낵게임즈\",\"item\":\"https://ksnackgames.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Tool(도구)\",\"item\":\"https://ksnackgames.com/imageresizer/tools\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"WebP → JPG\",\"item\":\"https://ksnackgames.com/imageresizer/tools/webp-to-jpg\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"투명 배경이 있는 WebP를 JPG로 바꾸면 배경이 어떻게 되나요?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JPG는 투명 배경을 지원하지 않으므로 기본적으로 깔끔한 흰색 배경으로 채워집니다. 투명 배경을 유지하려면 출력 포맷을 PNG로 선택하세요.\"}},{\"@type\":\"Question\",\"name\":\"WebP에서 JPG로 변환할 때 화질 저하가 있나요?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"기본 화질(85~92%) 설정으로 변환하면 육안상 원본과 구분하기 어려운 선명한 결과물을 얻을 수 있습니다.\"}}]}"}}],["$","$L11",null,{}],["$","$L12",null,{"mode":"convert","initialFormat":"image/jpeg","title":"WebP JPG 변환기 (무료 일괄 변환)","subtitle":"웹에서 저장한 WebP 이미지를 호환성 100% JPG 또는 PNG로 서버 전송 없이 3초 만에 변환하세요.","badge":"WebP 호환 변환"}],["$","div",null,{"className":"px-4 sm:px-6 lg:px-8","children":["$","$L13",null,{"slug":"webp-to-jpg"}]}]]}],null,["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]]}],"p":"$@17","v":null,"s":"$7"}}]]
+8:[["children",{"s":"webp-to-jpg","h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@9","v":"$6","s":"$7"},"c":"$Qa"}]]
+1:[["children",{"s":"tools","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"WebP JPG 변환기 (무료 일괄 변환) | K-스낵툴즈 | K-스낵게임즈"}],["$","meta","1",{"name":"description","content":"웹에서 저장한 WebP 이미지를 호환성 100% JPG 또는 PNG로 서버 전송 없이 3초 만에 변환하세요."}],["$","meta","2",{"name":"keywords","content":"WebP JPG 변환,WebP PNG 변환,웹피 JPG 바꾸기,WebP 열기"}],["$","meta","3",{"name":"robots","content":"index, follow"}],["$","meta","4",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","link","5",{"rel":"canonical","href":"https://ksnackgames.com/imageresizer/tools/webp-to-jpg"}],["$","meta","6",{"name":"naver-site-verification","content":"1e028e5666eaa5512a6a4ee69cf47e7341553395"}],["$","meta","7",{"property":"og:title","content":"WebP JPG 변환기 (무료 일괄 변환) | K-스낵툴즈"}],["$","meta","8",{"property":"og:description","content":"웹에서 저장한 WebP 이미지를 호환성 100% JPG 또는 PNG로 서버 전송 없이 3초 만에 변환하세요."}],["$","meta","9",{"property":"og:url","content":"https://ksnackgames.com/imageresizer/tools/webp-to-jpg"}],["$","meta","10",{"property":"og:site_name","content":"K-스낵게임즈 (K-Snack Games)"}],["$","meta","11",{"property":"og:locale","content":"ko_KR"}],["$","meta","12",{"property":"og:image","content":"https://ksnackgames.com/imageresizer/og-image.png"}],["$","meta","13",{"property":"og:image:width","content":"1200"}],["$","meta","14",{"property":"og:image:height","content":"630"}],["$","meta","15",{"property":"og:image:alt","content":"WebP JPG 변환기 (무료 일괄 변환) | K-스낵툴즈"}],["$","meta","16",{"property":"og:type","content":"website"}],["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","18",{"name":"twitter:title","content":"WebP JPG 변환기 (무료 일괄 변환) | K-스낵툴즈"}],["$","meta","19",{"name":"twitter:description","content":"웹에서 저장한 WebP 이미지를 호환성 100% JPG 또는 PNG로 서버 전송 없이 3초 만에 변환하세요."}],["$","meta","20",{"name":"twitter:image","content":"https://ksnackgames.com/imageresizer/og-image.png"}],["$","link","21",{"rel":"icon","href":"/imageresizer/favicon.ico?7161ee1d105bc9c7","type":"image/x-icon","sizes":"48x48"}],["$","$L1c","22",{}]]}]}],null]}],null]}],"p":"$@1d","v":null,"s":"$7"}},"a":"$@1e","u":"$@1f","b":"_eFoUAqJIrIXgNu7bZQIP"}
+16:null
+1f:true
+7:300
+7:C
+1e:0
+9:"$undefined"
+5:"$undefined"
+1d:"$undefined"
+17:"$undefined"

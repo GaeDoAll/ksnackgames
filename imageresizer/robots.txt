@@ -7,5 +7,5 @@ Allow: /
 User-Agent: Googlebot
 Allow: /
 
-Host: https://www.ksnackgames.com
-Sitemap: https://www.ksnackgames.com/sitemap.xml
+Host: https://ksnackgames.com
+Sitemap: https://ksnackgames.com/sitemap.xml

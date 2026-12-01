@@ -1,0 +1,35 @@
+2:"$Sreact.fragment"
+3:I[7121,[],""]
+4:I[4581,[],""]
+b:"static/chunks/805-4ec5bf483ebaa7ca.js"
+c:"static/chunks/632-6f96314029daee81.js"
+d:"static/chunks/401-504cdfc8e0f098db.js"
+e:"static/chunks/198-73c414125b519cc8.js"
+f:"static/chunks/823-075ecda39af95afe.js"
+10:"static/chunks/app/tools/exif-remover/page-ac87dd3d139c1783.js"
+11:I[9401,["805","$b","632","$c","401","$d","198","$e","823","$f","386","$10"],"ToolSubNav"]
+12:I[3823,["805","$b","632","$c","401","$d","198","$e","823","$f","386","$10"],"ImageStudio"]
+13:I[6446,["805","$b","632","$c","401","$d","198","$e","823","$f","386","$10"],"SeoSection"]
+14:I[484,[],"OutletBoundary"]
+15:"$Sreact.suspense"
+18:"ViewportBoundary"
+19:I[484,[],"$18"]
+1a:"MetadataBoundary"
+1b:I[484,[],"$1a"]
+1c:I[6869,[],"IconMark"]
+6:X
+6:C
+7:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"K-스낵게임즈\",\"item\":\"https://ksnackgames.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Tool(도구)\",\"item\":\"https://ksnackgames.com/imageresizer/tools\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"EXIF 위치정보 삭제\",\"item\":\"https://ksnackgames.com/imageresizer/tools/exif-remover\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"정말로 GPS 좌표와 아이폰/갤럭시 기종 정보가 모두 지워지나요?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"네. Canvas로 픽셀만 추출해 새 파일로 인코딩하므로 원본의 EXIF, IPTC, XMP 메타데이터가 전혀 남지 않습니다.\"}},{\"@type\":\"Question\",\"name\":\"EXIF를 지우면 사진 화질이 많이 떨어지나요?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"화질을 92~95% 이상으로 설정하면 원본과 동일한 수준의 선명도를 유지하면서 용량과 개인정보만 깔끔하게 제거할 수 있습니다.\"}}]}"}}],["$","$L11",null,{}],["$","$L12",null,{"mode":"convert","initialFormat":"image/jpeg","title":"사진 GPS 위치정보(EXIF) 일괄 삭제기","subtitle":"당근마켓·중고거래·SNS 업로드 전 스마트폰 사진 속 집 주소(GPS)와 촬영 기기 메타데이터를 100% 지우세요.","badge":"프라이버시 보호"}],["$","div",null,{"className":"px-4 sm:px-6 lg:px-8","children":["$","$L13",null,{"slug":"exif-remover"}]}]]}],null,["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]]}],"p":"$@17","v":null,"s":"$7"}}]]
+8:[["children",{"s":"exif-remover","h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@9","v":"$6","s":"$7"},"c":"$Qa"}]]
+1:[["children",{"s":"tools","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"사진 GPS 위치정보(EXIF) 일괄 삭제기 | K-스낵툴즈 | K-스낵게임즈"}],["$","meta","1",{"name":"description","content":"당근마켓·중고거래·SNS 업로드 전 스마트폰 사진 속 집 주소(GPS)와 촬영 기기 메타데이터를 100% 지우세요."}],["$","meta","2",{"name":"keywords","content":"사진 EXIF 위치정보 삭제,GPS 정보 지우기,당근마켓 사진 개인정보,메타데이터 제거"}],["$","meta","3",{"name":"robots","content":"index, follow"}],["$","meta","4",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","link","5",{"rel":"canonical","href":"https://ksnackgames.com/imageresizer/tools/exif-remover"}],["$","meta","6",{"name":"naver-site-verification","content":"1e028e5666eaa5512a6a4ee69cf47e7341553395"}],["$","meta","7",{"property":"og:title","content":"사진 GPS 위치정보(EXIF) 일괄 삭제기 | K-스낵툴즈"}],["$","meta","8",{"property":"og:description","content":"당근마켓·중고거래·SNS 업로드 전 스마트폰 사진 속 집 주소(GPS)와 촬영 기기 메타데이터를 100% 지우세요."}],["$","meta","9",{"property":"og:url","content":"https://ksnackgames.com/imageresizer/tools/exif-remover"}],["$","meta","10",{"property":"og:site_name","content":"K-스낵게임즈 (K-Snack Games)"}],["$","meta","11",{"property":"og:locale","content":"ko_KR"}],["$","meta","12",{"property":"og:image","content":"https://ksnackgames.com/imageresizer/og-image.png"}],["$","meta","13",{"property":"og:image:width","content":"1200"}],["$","meta","14",{"property":"og:image:height","content":"630"}],["$","meta","15",{"property":"og:image:alt","content":"사진 GPS 위치정보(EXIF) 일괄 삭제기 | K-스낵툴즈"}],["$","meta","16",{"property":"og:type","content":"website"}],["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","18",{"name":"twitter:title","content":"사진 GPS 위치정보(EXIF) 일괄 삭제기 | K-스낵툴즈"}],["$","meta","19",{"name":"twitter:description","content":"당근마켓·중고거래·SNS 업로드 전 스마트폰 사진 속 집 주소(GPS)와 촬영 기기 메타데이터를 100% 지우세요."}],["$","meta","20",{"name":"twitter:image","content":"https://ksnackgames.com/imageresizer/og-image.png"}],["$","link","21",{"rel":"icon","href":"/imageresizer/favicon.ico?7161ee1d105bc9c7","type":"image/x-icon","sizes":"48x48"}],["$","$L1c","22",{}]]}]}],null]}],null]}],"p":"$@1d","v":null,"s":"$7"}},"a":"$@1e","u":"$@1f","b":"_eFoUAqJIrIXgNu7bZQIP"}
+16:null
+1f:true
+7:300
+7:C
+1e:0
+9:"$undefined"
+5:"$undefined"
+1d:"$undefined"
+17:"$undefined"

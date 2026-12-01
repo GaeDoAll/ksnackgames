@@ -56,6 +56,34 @@ window.GAME_ILLUSTRATIONS = {
     </svg>
   `,
 
+  "mbti-match": `
+    <svg viewBox="0 0 480 270" class="illus-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg-mbti-match" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1e1b4b"/>
+          <stop offset="55%" stop-color="#6d28d9"/>
+          <stop offset="100%" stop-color="#db2777"/>
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bg-mbti-match)"/>
+      <circle cx="120" cy="130" r="85" fill="#a855f7" opacity="0.25"/>
+      <circle cx="360" cy="130" r="85" fill="#ec4899" opacity="0.25"/>
+      <!-- 중앙 영수증 카드 -->
+      <rect x="155" y="28" width="170" height="214" rx="12" fill="#ffffff" stroke="#fde047" stroke-width="3"/>
+      <text x="240" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#6b7280">K-SNACK PSYCHO LAB</text>
+      <text x="240" y="92" text-anchor="middle" font-size="16" font-weight="900" fill="#111827">ENFP × INTP</text>
+      <rect x="180" y="106" width="120" height="54" rx="8" fill="#f3e8ff"/>
+      <text x="240" y="143" text-anchor="middle" font-size="30" font-weight="900" fill="#7c3aed">88점</text>
+      <rect x="176" y="172" width="128" height="10" rx="5" fill="#ecfdf5"/>
+      <rect x="176" y="188" width="128" height="10" rx="5" fill="#fef2f2"/>
+      <rect x="176" y="204" width="128" height="10" rx="5" fill="#eff6ff"/>
+      <text x="240" y="232" text-anchor="middle" font-size="10" font-weight="800" fill="#db2777">💘 썸·직장·찐친 판독</text>
+      <!-- 좌우 말풍선 배지 -->
+      <rect x="28" y="42" width="96" height="34" rx="17" fill="#fee500"/><text x="76" y="64" text-anchor="middle" font-size="13" font-weight="900" fill="#191919">💬 썸 지수 74%</text>
+      <rect x="356" y="186" width="98" height="34" rx="17" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><text x="405" y="208" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">256종 팩폭</text>
+    </svg>
+  `,
+
   "mbti-survival-game": `
     <svg viewBox="0 0 480 270" class="illus-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
@@ -350,6 +378,147 @@ window.GAME_ILLUSTRATIONS = {
       <circle cx="240" cy="118" r="24" fill="#090d16" stroke="#fbbf24" stroke-width="3.5"/>
       <text x="240" y="124" text-anchor="middle" font-size="15" font-weight="900" fill="#fde047">VS</text>
       <text x="240" y="232" text-anchor="middle" font-size="16" font-weight="900" letter-spacing="1.5" fill="#f8fafc">528종 극한 밸런스 게임</text>
+    </svg>
+  `,
+
+  "vault-king": `
+    <svg viewBox="0 0 480 270" class="illus-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg-vk" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1e1b4b"/>
+          <stop offset="50%" stop-color="#78350f"/>
+          <stop offset="100%" stop-color="#d97706"/>
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bg-vk)"/>
+      <circle cx="240" cy="126" r="105" fill="#fbbf24" opacity="0.22"/>
+      <g class="illus-float">
+        <rect x="145" y="42" width="190" height="156" rx="26" fill="#0f172a" stroke="#fbbf24" stroke-width="5"/>
+        <circle cx="240" cy="120" r="46" fill="#1e293b" stroke="#f59e0b" stroke-width="5"/>
+        <circle cx="240" cy="120" r="16" fill="#fbbf24"/>
+        <line x1="240" y1="84" x2="240" y2="156" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+        <line x1="204" y1="120" x2="276" y2="120" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <text x="90" y="96" text-anchor="middle" font-size="44">💎</text>
+      <text x="392" y="96" text-anchor="middle" font-size="44">💰</text>
+      <text x="95" y="185" text-anchor="middle" font-size="34">🪙</text>
+      <text x="385" y="185" text-anchor="middle" font-size="34">🔑</text>
+      <text x="240" y="238" text-anchor="middle" font-size="16" font-weight="900" letter-spacing="1.5" fill="#fef3c7">999억 황금 금고 털기</text>
+    </svg>
+  `,
+
+  "vibe-arcade": `
+    <svg viewBox="0 0 480 270" class="illus-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg-va" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3b0764"/>
+          <stop offset="55%" stop-color="#6d28d9"/>
+          <stop offset="100%" stop-color="#ec4899"/>
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bg-va)"/>
+      <circle cx="240" cy="125" r="108" fill="#f472b6" opacity="0.24"/>
+      <g class="illus-float">
+        <rect x="138" y="38" width="204" height="162" rx="28" fill="#0f172a" fill-opacity="0.88" stroke="#e879f9" stroke-width="4"/>
+        <text x="240" y="138" text-anchor="middle" font-size="88">🕹️</text>
+      </g>
+      <text x="82" y="88" text-anchor="middle" font-size="40">✨</text>
+      <text x="398" y="88" text-anchor="middle" font-size="40">🚀</text>
+      <text x="86" y="188" text-anchor="middle" font-size="34">🤖</text>
+      <text x="394" y="188" text-anchor="middle" font-size="34">🎰</text>
+      <text x="240" y="238" text-anchor="middle" font-size="16" font-weight="900" letter-spacing="1.5" fill="#fae8ff">AI 앱 팝업스토어 500+</text>
+    </svg>
+  `,
+
+  "nbbang": `
+    <svg viewBox="0 0 480 270" class="illus-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg-nb" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#064e3b"/>
+          <stop offset="55%" stop-color="#047857"/>
+          <stop offset="100%" stop-color="#10b981"/>
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bg-nb)"/>
+      <circle cx="240" cy="125" r="105" fill="#6ee7b7" opacity="0.2"/>
+      <g class="illus-float">
+        <rect x="145" y="42" width="190" height="154" rx="28" fill="#022c22" fill-opacity="0.82" stroke="#34d399" stroke-width="4"/>
+        <text x="240" y="138" text-anchor="middle" font-size="86">💸</text>
+      </g>
+      <text x="84" y="92" text-anchor="middle" font-size="42">🍻</text>
+      <text x="396" y="92" text-anchor="middle" font-size="42">🧾</text>
+      <text x="88" y="186" text-anchor="middle" font-size="34">🪙</text>
+      <text x="392" y="186" text-anchor="middle" font-size="34">⚡</text>
+      <text x="240" y="238" text-anchor="middle" font-size="16" font-weight="900" letter-spacing="1.5" fill="#d1fae5">1초 컷 회식 N빵 정산기</text>
+    </svg>
+  `,
+
+  "imageresizer": `
+    <svg viewBox="0 0 480 270" class="illus-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg-ir" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1e1b4b"/>
+          <stop offset="55%" stop-color="#2563eb"/>
+          <stop offset="100%" stop-color="#06b6d4"/>
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bg-ir)"/>
+      <circle cx="240" cy="125" r="108" fill="#67e8f9" opacity="0.22"/>
+      <g class="illus-float">
+        <rect x="142" y="40" width="196" height="158" rx="28" fill="#0f172a" fill-opacity="0.85" stroke="#38bdf8" stroke-width="4"/>
+        <text x="240" y="138" text-anchor="middle" font-size="88">🖼️</text>
+      </g>
+      <text x="82" y="90" text-anchor="middle" font-size="40">📐</text>
+      <text x="398" y="90" text-anchor="middle" font-size="40">⚡</text>
+      <text x="86" y="188" text-anchor="middle" font-size="34">✨</text>
+      <text x="394" y="188" text-anchor="middle" font-size="34">📦</text>
+      <text x="240" y="238" text-anchor="middle" font-size="16" font-weight="900" letter-spacing="1.5" fill="#e0f2fe">이미지 변환 · 500KB 압축</text>
+    </svg>
+  `,
+
+  "mp3tomp4": `
+    <svg viewBox="0 0 480 270" class="illus-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg-m2m" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2e1065"/>
+          <stop offset="55%" stop-color="#7c3aed"/>
+          <stop offset="100%" stop-color="#d946ef"/>
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bg-m2m)"/>
+      <circle cx="240" cy="125" r="108" fill="#f0abfc" opacity="0.22"/>
+      <g class="illus-float">
+        <rect x="142" y="40" width="196" height="158" rx="28" fill="#0f172a" fill-opacity="0.85" stroke="#c084fc" stroke-width="4"/>
+        <text x="240" y="138" text-anchor="middle" font-size="88">🎵</text>
+      </g>
+      <text x="82" y="90" text-anchor="middle" font-size="40">🎧</text>
+      <text x="398" y="90" text-anchor="middle" font-size="40">🎬</text>
+      <text x="86" y="188" text-anchor="middle" font-size="34">🌊</text>
+      <text x="394" y="188" text-anchor="middle" font-size="34">✨</text>
+      <text x="240" y="238" text-anchor="middle" font-size="16" font-weight="900" letter-spacing="1.5" fill="#f5d0fe">MP3 → MP4 커버 영상화</text>
+    </svg>
+  `,
+
+  "videoeditor": `
+    <svg viewBox="0 0 480 270" class="illus-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg-ve" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#4c0519"/>
+          <stop offset="55%" stop-color="#e11d48"/>
+          <stop offset="100%" stop-color="#f97316"/>
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bg-ve)"/>
+      <circle cx="240" cy="125" r="108" fill="#fda4af" opacity="0.24"/>
+      <g class="illus-float">
+        <rect x="142" y="40" width="196" height="158" rx="28" fill="#0f172a" fill-opacity="0.85" stroke="#fb7185" stroke-width="4"/>
+        <text x="240" y="138" text-anchor="middle" font-size="88">🎬</text>
+      </g>
+      <text x="82" y="90" text-anchor="middle" font-size="40">✂️</text>
+      <text x="398" y="90" text-anchor="middle" font-size="40">⚡</text>
+      <text x="86" y="188" text-anchor="middle" font-size="34">🎨</text>
+      <text x="394" y="188" text-anchor="middle" font-size="34">📱</text>
+      <text x="240" y="238" text-anchor="middle" font-size="16" font-weight="900" letter-spacing="1.5" fill="#ffe4e6">쇼츠·유튜브 영상 조정 스튜디오</text>
     </svg>
   `
 };

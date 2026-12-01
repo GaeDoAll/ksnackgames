@@ -5,6 +5,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/tools/mbti-match/:pair", "destination": "/tools/mbti-match" },
     { "source": "/defense", "destination": "https://defense.ksnackgames.com/" },
     { "source": "/defense/:path*", "destination": "https://defense.ksnackgames.com/:path*" },
     { "source": "/life", "destination": "https://life.ksnackgames.com/" },

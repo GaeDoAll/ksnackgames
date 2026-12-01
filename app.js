@@ -92,6 +92,9 @@
       if (typeof window.va === "function") {
         window.va("event", { name, data });
       }
+      if (typeof window.gtag === "function") {
+        window.gtag("event", name, data);
+      }
       if (
         (name === "portal_play_click" || name === "portal_random_pick") &&
         data &&
