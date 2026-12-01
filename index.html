@@ -251,7 +251,7 @@
       <nav class="primary-nav" aria-label="대표 카테고리">
         <button type="button" class="primary-nav-link active" data-nav-cat="game">🎮 게임</button>
         <a href="/aiarcade" class="primary-nav-link" data-nav-cat="ai">✨ 서비스</a>
-        <a href="/imageresizer" class="primary-nav-link is-tool" data-nav-cat="tool">🛠️ Tool(도구)</a>
+        <button type="button" class="primary-nav-link is-tool" data-nav-cat="tool">🛠️ Tool(도구)</button>
       </nav>
       <div class="header-actions">
         <button id="btnThemeToggle" class="btn-icon" type="button" title="라이트/다크 모드 전환" aria-label="테마 전환">🌙</button>
@@ -343,6 +343,89 @@
       </div>
       <div class="accordion-list" id="guideAccordion"></div>
     </section>
+
+    <!-- 실시간 포털 애널리틱스 위젯 -->
+    <section class="portal-analytics-section" id="portalAnalyticsSection" aria-label="실시간 방문자 및 이용 통계">
+      <div class="pa-header">
+        <div class="pa-title-wrap">
+          <div class="pa-title-row">
+            <h2>📊 K-스낵게임즈 실시간 애널리틱스</h2>
+            <span class="pa-live-badge" id="paLiveBadge">
+              <span class="pa-live-dot" aria-hidden="true"></span>
+              <span id="paLiveText">LIVE 1명 접속 중</span>
+            </span>
+          </div>
+          <p class="pa-subtitle" id="paUpdatedText">KST(한국시간) 기준 · 실시간 방문자 및 플레이 현황</p>
+        </div>
+        <div class="pa-actions">
+          <button type="button" class="pa-refresh-btn" id="paRefreshBtn" title="통계 새로고침">↻ 새로고침</button>
+          <a href="/analytics" class="pa-dashboard-link" target="_blank" rel="noopener">상세 대시보드 ↗</a>
+        </div>
+      </div>
+
+      <div class="pa-kpi-grid">
+        <article class="pa-kpi-card is-highlight">
+          <div class="pa-kpi-top">
+            <span class="pa-kpi-label">오늘 방문자</span>
+            <span class="pa-delta-badge" id="paTodayDelta">집계 중</span>
+          </div>
+          <div class="pa-kpi-value" id="paTodayVisitors">-</div>
+          <div class="pa-kpi-sub" id="paTodayViews">오늘 조회수 -회</div>
+        </article>
+
+        <article class="pa-kpi-card">
+          <div class="pa-kpi-top">
+            <span class="pa-kpi-label">전체 누적 방문자</span>
+            <span class="pa-tag-badge">ALL TIME</span>
+          </div>
+          <div class="pa-kpi-value" id="paTotalVisitors">-</div>
+          <div class="pa-kpi-sub" id="paTotalViews">누적 조회수 -회</div>
+        </article>
+
+        <article class="pa-kpi-card">
+          <div class="pa-kpi-top">
+            <span class="pa-kpi-label">게임·툴 실행 수</span>
+            <span class="pa-tag-badge">PLAYS</span>
+          </div>
+          <div class="pa-kpi-value" id="paTodayPlays">-</div>
+          <div class="pa-kpi-sub" id="paTotalPlays">누적 실행 -회</div>
+        </article>
+
+        <article class="pa-kpi-card">
+          <div class="pa-kpi-top">
+            <span class="pa-kpi-label">접속 환경 · 주요 유입</span>
+            <span class="pa-tag-badge" id="paTopSourceBadge">DIRECT</span>
+          </div>
+          <div class="pa-kpi-value pa-kpi-value-sm" id="paDeviceRatio">모바일 -% · PC -%</div>
+          <div class="pa-kpi-sub" id="paTopSourceText">유입 경로 분석 중</div>
+        </article>
+      </div>
+
+      <div class="pa-detail-grid">
+        <div class="pa-panel">
+          <div class="pa-panel-head">
+            <h3>📈 최근 7일 방문자 · 실행 추이</h3>
+            <div class="pa-legend">
+              <span><i class="pa-dot-visitor"></i>방문자</span>
+              <span><i class="pa-dot-play"></i>실행</span>
+            </div>
+          </div>
+          <div class="pa-chart" id="pa7DayChart" role="img" aria-label="최근 7일 방문자 추이 차트">
+            <div class="pa-skeleton">데이터를 불러오는 중입니다...</div>
+          </div>
+        </div>
+
+        <div class="pa-panel">
+          <div class="pa-panel-head">
+            <h3>🔥 인기 스낵 TOP 5</h3>
+            <span class="pa-panel-hint">오늘 · 누적 클릭 기준</span>
+          </div>
+          <div class="pa-top-games" id="paTopGamesList">
+            <div class="pa-skeleton">인기 순위 집계 중...</div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -354,7 +437,13 @@
       </div>
       <div class="footer-right">
         <div class="footer-links">
+          <a href="/tools/calculator">스낵 만능 계산기 (Tool)</a>
+          <a href="/tools/char-counter">글자수 세기·바이트 (Tool)</a>
+          <a href="/tools/leave-calculator">연차·공휴일 계산기 (Tool)</a>
+          <a href="/nbbang">N빵의 신 정산기 (Tool)</a>
           <a href="/imageresizer">이미지 변환·리사이징 (Tool)</a>
+          <a href="/imageresizer/tools/mp3-to-mp4">MP3 to MP4 영상화 (Tool)</a>
+          <a href="/imageresizer/tools/video-compressor">영상 조정·압축 (Tool)</a>
           <a href="/aiarcade" target="_blank" rel="noopener">바이브아케이드 (서비스)</a>
           <a href="https://www.ksnackgames.com/balance" target="_blank" rel="noopener">밸런스 게임 500+</a>
           <a href="https://www.ksnackgames.com/vault" target="_blank" rel="noopener">금고의 제왕</a>

@@ -1,5 +1,83 @@
 [
   {
+    "id": "calculator",
+    "title": "스낵 만능 계산기 · 웹 계산기·퍼센트·부가세·메모 히스토리 (K-스낵툴즈)",
+    "category": "tool",
+    "categoryLabel": "Tool(도구)",
+    "status": "live",
+    "badge": "NEW",
+    "featured": true,
+    "popularity": 104,
+    "releasedAt": "2026-12-01",
+    "playTime": "0.1초",
+    "tags": ["#웹계산기", "#퍼센트계산기", "#부가세역산", "#평수변환", "#메모히스토리"],
+    "summary": "키보드 풀지원·실시간 미리보기·만/억 한글 읽기! 계산 기록 메모장 & 체크박스 선택 합계(Σ), 퍼센트·부가세(10%)·3.3%·평수 변환까지 4-in-1.",
+    "url": "/tools/calculator",
+    "thumbTheme": "blue",
+    "thumbEmoji": "🧮",
+    "thumbSub": "SMART CALCULATOR · TOOL",
+    "guide": {
+      "worldview": "단순 사칙연산은 물론, 계산할 때마다 기록에 메모를 남기고 체크박스로 총합(Σ)까지 구할 수 있는 실무형 4-in-1 웹 계산기입니다.",
+      "tips": [
+        "PC 키보드 숫자패드와 사칙연산(+ - * /), 괄호, Enter, Esc를 그대로 지원하며 '=' 전에 실시간 결과와 만·억 한글 단위가 표시됩니다.",
+        "하단 계산 메모 히스토리에서 각 줄에 메모(예: 점심값, 택배비)를 적고 체크박스를 선택해 합계(Σ)를 바로 복사하세요.",
+        "상단 탭에서 퍼센트(할인·증감률), 부가세 10% 역산(÷1.1)·3.3% 원천징수, 평↔㎡ 단위 변환까지 한 번에 처리할 수 있습니다."
+      ]
+    }
+  },
+  {
+    "id": "char-counter",
+    "title": "합격의 글자수 판독기 · 자소서·블로그 글자수 세기 (K-스낵툴즈)",
+    "category": "tool",
+    "categoryLabel": "Tool(도구)",
+    "status": "live",
+    "badge": "NEW",
+    "featured": true,
+    "popularity": 103,
+    "releasedAt": "2026-12-01",
+    "playTime": "0.1초",
+    "tags": ["#글자수세기", "#공백제외", "#바이트계산기", "#자소서", "#이중공백정리"],
+    "summary": "로딩 0.1초! 공백 포함/제외 글자수, 한글 2Byte·3Byte 토글, 목표 분량 게이지, 줄바꿈·이중공백 원클릭 정리, 문항 3슬롯 자동저장까지.",
+    "url": "/tools/char-counter",
+    "thumbTheme": "cyan",
+    "thumbEmoji": "✍️",
+    "thumbSub": "CHAR COUNTER · TOOL",
+    "guide": {
+      "worldview": "로그인 유도나 무거운 UI 없이 0.1초 만에 자소서·블로그·원고 분량을 체크하고 원클릭으로 텍스트를 정제하는 초고속 글자수 판독기입니다.",
+      "tips": [
+        "상단 고정 대시보드에서 UTF-8(한글 3Byte)과 EUC-KR(한글 2Byte) 바이트 기준을 클릭 한 번으로 전환하세요.",
+        "500자·700자·1,000자·1,500자 목표 게이지와 함께 '줄바꿈 제거', '이중공백 정리' 버튼으로 분량을 깔끔하게 맞출 수 있습니다.",
+        "문항 1·2·3 슬롯 탭으로 여러 자소서 문항을 브라우저에 안전하게 자동 임시저장하세요."
+      ]
+    }
+  },
+  {
+    "id": "leave-calculator",
+    "title": "K-직장인 생존 달력 · 연차·공휴일 D-Day·만 나이 (K-스낵툴즈)",
+    "category": "tool",
+    "categoryLabel": "Tool(도구)",
+    "status": "live",
+    "badge": "NEW",
+    "featured": true,
+    "popularity": 102,
+    "releasedAt": "2026-12-01",
+    "playTime": "1초 계산",
+    "tags": ["#연차계산기", "#공휴일디데이", "#황금연휴", "#만나이계산기", "#생존영수증"],
+    "summary": "올해 합법적으로 쉴 수 있는 날이 며칠 남았을까? 근로기준법 연차·퇴사 D-Day, 다음 빨간날 황금연휴 추천, 만 나이·띠, 생존 진단 영수증 공유까지!",
+    "url": "/tools/leave-calculator",
+    "thumbTheme": "emerald",
+    "thumbEmoji": "📅",
+    "thumbSub": "SURVIVAL CALENDAR · TOOL",
+    "guide": {
+      "worldview": "딱딱한 노동법 표 대신 내 잔여 연차, 다음 빨간날(공휴일) D-Day, 만 나이를 3-in-1 탭과 K-스낵게임즈 특유의 생존 진단 영수증으로 보여주는 직장인 필수 툴입니다.",
+      "tips": [
+        "입사일 기준과 회계연도(1/1) 기준을 전환하며 1년 미만 월차(최대 11일)부터 가산 연차까지 1초 만에 계산하세요.",
+        "공휴일 D-Day 탭에서 연차 1~2개로 4~9일 쉬는 '황금연휴 징검다리' 추천 배지를 확인하세요.",
+        "생존 진단 영수증을 복사해 단톡방에 공유하고, 연차가 부족할 땐 '5시 50분의 결재 도장'으로 칼퇴 대리만족을 즐기세요."
+      ]
+    }
+  },
+  {
     "id": "nbbang",
     "title": "N빵의 신 · K-회식 총무의 1초 정산기 (K-스낵툴즈)",
     "category": "tool",

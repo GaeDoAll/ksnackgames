@@ -192,6 +192,36 @@
     </image:image>
   </url>
   <url>
+    <loc>https://ksnackgames.com/tools/calculator</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=portal</image:loc>
+      <image:title>스낵 만능 계산기 - 웹 계산기 · 퍼센트 · 부가세 · 메모 히스토리</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/tools/char-counter</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=portal</image:loc>
+      <image:title>합격의 글자수 판독기 - 초고속 글자수 세기 &amp; 바이트 계산기</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/tools/leave-calculator</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=portal</image:loc>
+      <image:title>K-직장인 생존 달력 - 연차·공휴일 D-Day·만 나이 계산기</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://ksnackgames.com/about</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
