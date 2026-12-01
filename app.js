@@ -2,6 +2,15 @@
   const STORAGE_PLAYED = "ksnack_played_games";
   const STORAGE_THEME = "ksnack_theme";
   const STORAGE_IDEAS = "ksnack_ideas";
+  const STORAGE_LAST_PLAYED = "ksnack_last_played";
+
+  function escapeHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
   const FALLBACK_GAMES = [
     {
@@ -106,7 +115,10 @@
   }
 
   const ANALYTICS_ENDPOINT = "/api/portal-analytics";
+  const FEEDBACK_ENDPOINT = "/api/feedback";
   const STORAGE_COUNTED = "ksnack_counted_v1";
+  const PUBLIC_STATS_MIN_TODAY_VISITORS = 100; // 오늘 방문자가 이 수 이상일 때만 실시간 통계 위젯 공개
+  const PUBLIC_LIVE_MIN = 3; // 동시 접속자가 이 수 이상일 때만 LIVE 배지 공개
 
   function getOrCreateAnalyticsId(storage, key, prefix) {
     try {
@@ -143,6 +155,17 @@
 
   function renderPortalAnalytics(data) {
     if (!data || !data.ok) return;
+
+    // 방문자가 적을 때 공개 통계는 오히려 신뢰도를 떨어뜨리므로, 일정 규모 이상일 때만 노출합니다.
+    const section = document.getElementById("portalAnalyticsSection");
+    if (section) {
+      const todayVisitorsCount = Number(data.today?.visitors || 0);
+      section.hidden = todayVisitorsCount < PUBLIC_STATS_MIN_TODAY_VISITORS;
+      if (section.hidden) return;
+    }
+
+    const liveBadge = document.getElementById("paLiveBadge");
+    if (liveBadge) liveBadge.hidden = Number(data.liveNow || 0) < PUBLIC_LIVE_MIN;
 
     const liveText = document.getElementById("paLiveText");
     const updatedText = document.getElementById("paUpdatedText");
@@ -336,7 +359,9 @@
     }
   }
 
-  function markPlayed(gameId) {
+  // 같은 탭에서 게임으로 이동하므로, 클릭 순간에는 저장만 하고 화면은 다시 그리지 않습니다.
+  // (클릭 중인 링크를 다시 그리면 이동이 취소될 수 있음)
+  function recordPlayed(gameId) {
     const played = getPlayedIds();
     if (!played.includes(gameId)) {
       played.push(gameId);
@@ -344,6 +369,13 @@
         localStorage.setItem(STORAGE_PLAYED, JSON.stringify(played));
       } catch (_) {}
     }
+    try {
+      localStorage.setItem(STORAGE_LAST_PLAYED, JSON.stringify({ id: gameId, at: Date.now() }));
+    } catch (_) {}
+  }
+
+  function markPlayed(gameId) {
+    recordPlayed(gameId);
     renderSnackDex();
     renderGames();
   }
@@ -361,12 +393,21 @@
         : `${conquered.length} / ${total}개 정복`;
     el.dexBarFill.style.width = `${pct}%`;
 
-    el.dexStamps.innerHTML = liveGames
+    // 안 해본 게임을 앞에 보여주고, 도장을 누르면 바로 해당 게임으로 이동
+    const ordered = [...liveGames].sort((a, b) => Number(played.includes(a.id)) - Number(played.includes(b.id)));
+    el.dexStamps.innerHTML = ordered
       .map((g) => {
         const isDone = played.includes(g.id);
-        return `<span class="dex-stamp ${isDone ? "done" : ""}">${isDone ? "✓" : "○"} ${g.title.split(" ")[0]}</span>`;
+        const label = escapeHtml(g.title.split(/[ :·(]/)[0]);
+        return `<a class="dex-stamp ${isDone ? "done" : ""}" href="${escapeHtml(g.url)}" data-dex-id="${escapeHtml(g.id)}" title="${escapeHtml(g.title)}">${isDone ? "✓" : "○"} ${label}</a>`;
       })
       .join("");
+    el.dexStamps.querySelectorAll("[data-dex-id]").forEach((a) => {
+      a.addEventListener("click", () => {
+        recordPlayed(a.dataset.dexId);
+        track("portal_play_click", { game_id: a.dataset.dexId, source: "dex" });
+      });
+    });
   }
 
   function matchesCategory(g, cat) {
@@ -451,7 +492,7 @@
             ${
               isLive
                 ? `<div class="card-actions">
-                    <a href="${g.url}" target="_blank" rel="noopener noreferrer" class="card-btn card-btn-live" data-play-id="${g.id}">지금 바로 플레이 ▶</a>
+                    <a href="${g.url}" class="card-btn card-btn-live" data-play-id="${g.id}">지금 바로 플레이 ▶</a>
                     <button type="button" class="card-share-btn" data-share-id="${g.id}" data-share-title="${g.title}" data-share-url="${g.url}" title="링크 복사 및 공유">🔗</button>
                   </div>`
                 : `<button type="button" class="card-btn card-btn-soon" data-soon-title="${g.title}">출시 준비중 (알림 신청)</button>`
@@ -464,7 +505,7 @@
     el.gamesGrid.querySelectorAll("[data-play-id]").forEach((link) => {
       link.addEventListener("click", () => {
         const id = link.dataset.playId;
-        markPlayed(id);
+        recordPlayed(id);
         track("portal_play_click", { game_id: id, source: "grid" });
       });
     });
@@ -547,6 +588,89 @@
     } catch (_) {}
   }
 
+  function getKstDayIndex() {
+    return Math.floor((Date.now() + 9 * 60 * 60 * 1000) / 86400000);
+  }
+
+  // 매일(KST 자정 기준) 히어로의 '오늘의 추천 스낵'이 바뀌어 재방문할 이유를 만듭니다.
+  function renderDailyHero() {
+    const candidates = games
+      .filter((g) => g.status === "live" && g.url && g.category !== "tool" && g.category !== "ai")
+      .sort((a, b) => String(a.id).localeCompare(String(b.id)));
+    if (candidates.length === 0) return;
+    const pick = candidates[getKstDayIndex() % candidates.length];
+
+    const badge = document.querySelector(".hero-badge");
+    const title = document.getElementById("heroTitle");
+    const desc = document.getElementById("heroDesc");
+    const meta = document.querySelector(".hero-meta");
+    const art = document.getElementById("heroArtContainer");
+    const kstNow = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    const dateLabel = `${kstNow.getUTCMonth() + 1}/${kstNow.getUTCDate()}`;
+
+    if (badge) badge.textContent = `오늘의 추천 스낵 🔥 ${dateLabel}`;
+    if (title) title.textContent = pick.title;
+    if (desc) desc.textContent = `"${pick.summary}"`;
+    if (meta) {
+      meta.innerHTML = `<span>⏱ ${escapeHtml(pick.playTime)}</span><span>·</span><span>${escapeHtml((pick.tags || []).slice(0, 3).join(" "))}</span>`;
+    }
+    el.heroPlayBtn.href = pick.url;
+    el.heroPlayBtn.dataset.gameId = pick.id;
+    if (art) {
+      const svg = window.GAME_ILLUSTRATIONS && window.GAME_ILLUSTRATIONS[pick.id];
+      art.innerHTML = svg
+        ? svg
+        : `<div class="art-glow"></div><span class="art-emoji">${escapeHtml(pick.thumbEmoji || "🎮")}</span><span class="art-label">${escapeHtml(pick.thumbSub || "K-SNACK")}</span>`;
+    }
+  }
+
+  // 최근 3일 안에 하던 게임이 있으면 '이어하기' 바로가기를 보여줍니다.
+  function renderContinueChip() {
+    let last = null;
+    try {
+      last = JSON.parse(localStorage.getItem(STORAGE_LAST_PLAYED) || "null");
+    } catch (_) {}
+    if (!last || !last.id || Date.now() - Number(last.at || 0) > 3 * 86400000) return;
+    const g = games.find((x) => x.id === last.id && x.status === "live" && x.url);
+    const actions = document.querySelector(".hero-actions");
+    if (!g || !actions || document.getElementById("heroContinue")) return;
+    const a = document.createElement("a");
+    a.id = "heroContinue";
+    a.className = "hero-continue";
+    a.href = g.url;
+    a.textContent = `↩ 이어하기: ${g.thumbEmoji || "🎮"} ${g.title.split(/[:(]/)[0].trim()}`;
+    a.addEventListener("click", () => {
+      recordPlayed(g.id);
+      track("portal_play_click", { game_id: g.id, source: "continue" });
+    });
+    actions.insertAdjacentElement("afterend", a);
+  }
+
+  // PWA '홈 화면에 추가' 버튼 (지원 브라우저에서만 노출)
+  let deferredInstallPrompt = null;
+  const installBtn = document.getElementById("btnInstallApp");
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (installBtn) installBtn.hidden = false;
+  });
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try {
+        const choice = await deferredInstallPrompt.userChoice;
+        track("pwa_install_prompt", { outcome: choice && choice.outcome });
+      } catch (_) {}
+      deferredInstallPrompt = null;
+      installBtn.hidden = true;
+    });
+  }
+  window.addEventListener("appinstalled", () => {
+    track("pwa_installed", {});
+    if (installBtn) installBtn.hidden = true;
+  });
+
   async function init() {
     const savedTheme = localStorage.getItem(STORAGE_THEME) || "dark";
     applyTheme(savedTheme);
@@ -564,6 +688,8 @@
       heroArt.innerHTML = window.GAME_ILLUSTRATIONS["korea-life-sim"];
     }
 
+    renderDailyHero();
+    renderContinueChip();
     renderSnackDex();
     renderCategoryCounts();
     renderGames();
@@ -673,16 +799,18 @@
       const liveGames = games.filter((g) => g.status === "live" && g.url);
       if (liveGames.length === 0) return;
       const pick = liveGames[Math.floor(Math.random() * liveGames.length)];
-      markPlayed(pick.id);
+      recordPlayed(pick.id);
       track("portal_random_pick", { game_id: pick.id });
       showToast(`🎲 오늘의 픽: ${pick.thumbEmoji} ${pick.title}!`);
-      window.open(pick.url, "_blank", "noopener,noreferrer");
+      setTimeout(() => {
+        window.location.href = pick.url;
+      }, 700);
     });
   }
 
   el.heroPlayBtn.addEventListener("click", () => {
     const id = el.heroPlayBtn.dataset.gameId;
-    markPlayed(id);
+    recordPlayed(id);
     track("portal_play_click", { game_id: id, source: "hero" });
   });
 
@@ -699,22 +827,49 @@
     if (e.target === el.modalOverlay) el.modalOverlay.classList.add("hidden");
   });
 
-  el.ideaForm.addEventListener("submit", (e) => {
+  el.ideaForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const idea = el.ideaInput.value.trim();
     const contact = el.contactInput.value.trim();
+    const honeypot = el.ideaForm.querySelector("[name='website']");
     if (!idea) return;
 
+    const submitBtn = el.ideaForm.querySelector("[type='submit']");
+    if (submitBtn) submitBtn.disabled = true;
+
+    let saved = false;
     try {
-      const prev = JSON.parse(localStorage.getItem(STORAGE_IDEAS) || "[]");
-      prev.push({ idea, contact, at: new Date().toISOString() });
-      localStorage.setItem(STORAGE_IDEAS, JSON.stringify(prev));
+      const res = await fetch(FEEDBACK_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          idea,
+          contact,
+          website: honeypot ? honeypot.value : "",
+          page: location.pathname,
+        }),
+      });
+      saved = res.ok;
     } catch (_) {}
 
-    track("portal_idea_submit", { has_contact: Boolean(contact) });
-    el.ideaForm.reset();
-    el.modalOverlay.classList.add("hidden");
-    showToast("🍿 제보 및 신작 알림 신청이 완료되었습니다!");
+    // 서버 저장 실패 시에도 내용이 사라지지 않도록 브라우저에 보관
+    if (!saved) {
+      try {
+        const prev = JSON.parse(localStorage.getItem(STORAGE_IDEAS) || "[]");
+        prev.push({ idea, contact, at: new Date().toISOString() });
+        localStorage.setItem(STORAGE_IDEAS, JSON.stringify(prev));
+      } catch (_) {}
+    }
+
+    if (submitBtn) submitBtn.disabled = false;
+    track("portal_idea_submit", { has_contact: Boolean(contact), saved });
+    if (saved) {
+      el.ideaForm.reset();
+      el.modalOverlay.classList.add("hidden");
+      showToast("🍿 제보 및 신작 알림 신청이 완료되었습니다!");
+    } else {
+      showToast("⚠️ 전송에 실패했어요. 잠시 후 다시 시도하거나 contact@ksnackgames.com 으로 보내주세요.");
+    }
   });
 
   init();

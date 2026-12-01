@@ -1293,3 +1293,33 @@ button { font-family: inherit; cursor: pointer; border: none; }
   .pa-kpi-grid { grid-template-columns: 1fr; }
   .pa-kpi-value { font-size: 22px; }
 }
+
+/* ===== 고도화 추가 스타일 ===== */
+[hidden] { display: none !important; }
+
+a.dex-stamp { text-decoration: none; cursor: pointer; transition: border-color 0.2s ease, transform 0.15s ease; }
+a.dex-stamp:hover { border-color: var(--amber-light); transform: translateY(-1px); }
+a.dex-stamp:not(.done) { color: var(--text-sub); }
+
+.hero-continue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--amber-light);
+  background: var(--amber-soft);
+  border: 1px dashed rgba(245, 158, 11, 0.45);
+  padding: 7px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.hero-continue:hover { border-style: solid; }
+
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+
+.form-consent { font-size: 11px; color: var(--text-muted); margin: 4px 0 12px; line-height: 1.5; }
+.form-consent a { color: var(--amber-light); text-decoration: underline; }
+.btn-submit-modal:disabled { opacity: 0.6; cursor: progress; }

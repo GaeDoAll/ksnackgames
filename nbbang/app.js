@@ -911,7 +911,7 @@
       lines.push("", `🎉 보너스 내기: ${res.coffeeWinnerName}님 내일 아침 커피 당첨!`);
     }
 
-    lines.push("", "👉 나도 회식 정산 & 커피 내기 돌리기: https://www.ksnackgames.com/nbbang");
+    lines.push("", "👉 나도 회식 정산 & 커피 내기 돌리기: https://ksnackgames.com/nbbang");
     return lines.join("\n");
   }
 
