@@ -128,6 +128,16 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://ksnackgames.com/analytics</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=analytics</image:loc>
+      <image:title>K-스낵게임즈 Analytics 통합 분석 대시보드</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://ksnackgames.com/aiarcade</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
