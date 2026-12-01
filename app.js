@@ -141,11 +141,16 @@
       .join("");
   }
 
+  function matchesCategory(g, cat) {
+    if (cat === "all") return true;
+    if (cat === "game") return g.category !== "ai" && g.category !== "tool";
+    return g.category === cat;
+  }
+
   function renderCategoryCounts() {
     el.categoryPills.querySelectorAll(".pill").forEach((pill) => {
       const cat = pill.dataset.cat;
-      const count =
-        cat === "all" ? games.length : games.filter((g) => g.category === cat).length;
+      const count = games.filter((g) => matchesCategory(g, cat)).length;
       let countEl = pill.querySelector(".pill-count");
       if (!countEl) {
         countEl = document.createElement("span");
@@ -160,7 +165,7 @@
     const played = getPlayedIds();
     const q = searchQuery.trim().toLowerCase();
     let list = games.filter((g) => {
-      const catMatch = activeCategory === "all" || g.category === activeCategory;
+      const catMatch = matchesCategory(g, activeCategory);
       if (!catMatch) return false;
       if (!q) return true;
       return (
@@ -320,6 +325,15 @@
     renderGames();
     renderGuides();
   }
+
+  // 상단 대표 카테고리 '게임' 버튼 클릭 시 게임 필터 + 그리드 스크롤
+  document.querySelectorAll("[data-nav-cat='game']").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const gamePill = el.categoryPills.querySelector("[data-cat='game']");
+      if (gamePill) gamePill.click();
+      el.categoryPills.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 
   // 이벤트 바인딩
   el.categoryPills.querySelectorAll(".pill").forEach((pill) => {

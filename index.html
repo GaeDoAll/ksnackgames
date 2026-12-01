@@ -248,6 +248,11 @@
           <span class="logo-sub">K-SNACK GAMES</span>
         </div>
       </a>
+      <nav class="primary-nav" aria-label="대표 카테고리">
+        <button type="button" class="primary-nav-link active" data-nav-cat="game">🎮 게임</button>
+        <a href="/aiarcade" class="primary-nav-link" data-nav-cat="ai">✨ 서비스 · 바이브아케이드</a>
+        <a href="/imageresizer" class="primary-nav-link is-tool" data-nav-cat="tool">🛠️ Tool(도구)</a>
+      </nav>
       <div class="header-actions">
         <button id="btnThemeToggle" class="btn-icon" type="button" title="라이트/다크 모드 전환" aria-label="테마 전환">🌙</button>
         <button id="btnOpenModal" class="btn-header-cta" type="button">💡 신작 알림 · 제보</button>
@@ -306,9 +311,11 @@
 
     <!-- 카테고리 필터 & 정렬 바 -->
     <section class="filter-bar">
-      <div class="category-pills" id="categoryPills" role="tablist" aria-label="게임 카테고리">
+      <div class="category-pills" id="categoryPills" role="tablist" aria-label="대표 카테고리">
         <button class="pill active" data-cat="all" type="button">🔥 전체 (ALL)</button>
-        <button class="pill" data-cat="ai" type="button">🤖 AI</button>
+        <button class="pill" data-cat="game" type="button">🎮 게임</button>
+        <button class="pill" data-cat="ai" type="button">✨ 서비스 (바이브아케이드)</button>
+        <button class="pill" data-cat="tool" type="button">🛠️ Tool(도구)</button>
         <button class="pill" data-cat="k-reality" type="button">🏢 K-현실고증</button>
         <button class="pill" data-cat="mbti" type="button">🧠 심리·MBTI</button>
         <button class="pill" data-cat="quick" type="button">⚡ 1분 순삭·운빨</button>
@@ -347,7 +354,8 @@
       </div>
       <div class="footer-right">
         <div class="footer-links">
-          <a href="/aiarcade" target="_blank" rel="noopener">바이브아케이드 (AI)</a>
+          <a href="/imageresizer">이미지 변환·리사이징 (Tool)</a>
+          <a href="/aiarcade" target="_blank" rel="noopener">바이브아케이드 (서비스)</a>
           <a href="https://www.ksnackgames.com/balance" target="_blank" rel="noopener">밸런스 게임 500+</a>
           <a href="https://www.ksnackgames.com/vault" target="_blank" rel="noopener">금고의 제왕</a>
           <a href="https://ksnackgames.com/defense" target="_blank" rel="noopener">단톡방 용병단</a>

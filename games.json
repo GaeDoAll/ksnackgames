@@ -1,9 +1,35 @@
 [
   {
+    "id": "imageresizer",
+    "title": "이미지 변환 · 용량 압축 · 리사이징 (K-스낵툴즈)",
+    "category": "tool",
+    "categoryLabel": "Tool(도구)",
+    "status": "live",
+    "badge": "NEW",
+    "featured": true,
+    "popularity": 100,
+    "releasedAt": "2026-12-01",
+    "playTime": "3초 완성",
+    "tags": ["#JPG_PNG_WebP", "#500KB압축", "#스마트스토어1000x1000", "#EXIF삭제"],
+    "summary": "설치·서버 전송 없이 3초 만에 끝내는 무료 이미지 변환기! 목표 용량 압축, 스마트스토어·유튜브 규격 맞춤, MP3→MP4까지.",
+    "url": "/imageresizer",
+    "thumbTheme": "purple",
+    "thumbEmoji": "🖼️",
+    "thumbSub": "IMAGE RESIZER · TOOL",
+    "guide": {
+      "worldview": "모든 이미지·오디오·비디오 변환을 외부 서버가 아닌 사용자 브라우저에서 직접 처리하는 Zero-Server 미디어 스튜디오입니다.",
+      "tips": [
+        "스마트스토어 대표이미지(1000×1000), 상세페이지(860px), 유튜브 썸네일(2MB 이하)을 원클릭 프리셋으로 즉시 맞추세요.",
+        "이력서·관공서 첨부용 500KB 이하 목표 용량 압축과 화질 비교 슬라이더(Before/After)를 지원합니다.",
+        "중고거래·SNS 업로드 전 스마트폰 사진의 GPS 위치정보(EXIF)가 자동으로 100% 삭제됩니다."
+      ]
+    }
+  },
+  {
     "id": "vibe-arcade",
     "title": "바이브아케이드 (VibeArcade) : AI 앱 팝업스토어 106+",
     "category": "ai",
-    "categoryLabel": "AI",
+    "categoryLabel": "서비스 · 바이브아케이드",
     "status": "live",
     "badge": "NEW",
     "featured": true,

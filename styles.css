@@ -77,6 +77,43 @@ button { font-family: inherit; cursor: pointer; border: none; }
 .logo-title { font-size: 17px; font-weight: 900; letter-spacing: -0.02em; }
 .logo-sub { font-size: 10px; font-weight: 700; color: var(--amber-light); letter-spacing: 0.08em; }
 
+/* 대표 카테고리 3단 네비게이션 (게임 / 서비스 / Tool) */
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 4px;
+  border-radius: 12px;
+}
+.primary-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted, #94a3b8);
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.primary-nav-link:hover,
+.primary-nav-link.active {
+  background: var(--surface, #161b26);
+  color: var(--text, #f8fafc);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+.primary-nav-link.is-tool {
+  color: var(--amber-light, #fbbf24);
+}
+@media (max-width: 720px) {
+  .primary-nav {
+    display: none;
+  }
+}
+
 .header-actions {
   display: flex;
   align-items: center;
