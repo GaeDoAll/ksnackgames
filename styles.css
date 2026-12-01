@@ -815,6 +815,33 @@ button { font-family: inherit; cursor: pointer; border: none; }
   .games-grid { grid-template-columns: repeat(2, 1fr); }
   .intro-strip { grid-template-columns: 1fr; }
   .hero-featured { grid-template-columns: 1fr; }
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .category-pills {
+    width: 100%;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 6px;
+    padding-bottom: 0;
+  }
+  .pill {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+  .sort-wrap {
+    width: 100%;
+  }
+  .search-box {
+    flex: 1;
+    min-width: 0;
+  }
+  .search-input,
+  .search-input:focus {
+    width: 100%;
+  }
 }
 @media (max-width: 600px) {
   .games-grid { grid-template-columns: 1fr; }
