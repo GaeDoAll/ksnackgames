@@ -16,9 +16,17 @@ const PAGES = [
 ];
 
 function snippet(html, page) {
-  const hasOwnIcon = /rel="(shortcut )?icon"/.test(html.replace(new RegExp(`${START}[\\s\\S]*?${END}`), ''));
-  const hasOwnManifest = /rel="manifest"/.test(html.replace(new RegExp(`${START}[\\s\\S]*?${END}`), ''));
+  const stripped = html.replace(new RegExp(`${START}[\\s\\S]*?${END}`), '');
+  const hasOwnIcon = /rel="(shortcut )?icon"/.test(stripped);
+  const hasOwnManifest = /rel="manifest"/.test(stripped);
+  const hasAdsense = /adsbygoogle\.js/.test(stripped);
   const lines = [START];
+  if (!hasAdsense) {
+    lines.push(
+      '<meta name="google-adsense-account" content="ca-pub-5575082452554648" />',
+      '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5575082452554648" crossorigin="anonymous"></script>'
+    );
+  }
   if (!hasOwnIcon) {
     lines.push(
       '<link rel="icon" href="/favicon.ico" sizes="48x48" />',

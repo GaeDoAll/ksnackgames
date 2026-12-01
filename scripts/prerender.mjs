@@ -39,13 +39,10 @@ function replaceBlock(source, name, content) {
   return source.replace(re, `${start}\n${content}\n${end}`);
 }
 
-// ---------- 1) 게임 카드 그리드 ----------
-const sorted = [...games].sort((a, b) => {
-  const al = a.status === 'live' ? 1 : 0;
-  const bl = b.status === 'live' ? 1 : 0;
-  if (al !== bl) return bl - al;
-  return (b.popularity || 0) - (a.popularity || 0);
-});
+// ---------- 1) 게임 카드 그리드 (실제 플레이 가능한 live 항목만 정적 노출) ----------
+const sorted = games
+  .filter((g) => g.status === 'live')
+  .sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
 
 const cards = sorted
   .map((g) => {

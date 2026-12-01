@@ -410,6 +410,13 @@
     });
   }
 
+  // 애드센스 심사 중 '미완성(공사 중)' 사유를 피하기 위해 출시 예정(soon) 카드는 숨김 처리합니다.
+  const HIDE_SOON_GAMES = true;
+
+  function visibleGames() {
+    return HIDE_SOON_GAMES ? games.filter((g) => g.status === "live") : games;
+  }
+
   function matchesCategory(g, cat) {
     if (cat === "all") return true;
     if (cat === "game") return g.category !== "ai" && g.category !== "tool";
@@ -417,9 +424,10 @@
   }
 
   function renderCategoryCounts() {
+    const pool = visibleGames();
     el.categoryPills.querySelectorAll(".pill").forEach((pill) => {
       const cat = pill.dataset.cat;
-      const count = games.filter((g) => matchesCategory(g, cat)).length;
+      const count = pool.filter((g) => matchesCategory(g, cat)).length;
       let countEl = pill.querySelector(".pill-count");
       if (!countEl) {
         countEl = document.createElement("span");
@@ -433,7 +441,7 @@
   function renderGames() {
     const played = getPlayedIds();
     const q = searchQuery.trim().toLowerCase();
-    let list = games.filter((g) => {
+    let list = visibleGames().filter((g) => {
       const catMatch = matchesCategory(g, activeCategory);
       if (!catMatch) return false;
       if (!q) return true;
