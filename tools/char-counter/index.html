@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>글자수 세기 - 공백 포함/제외, 바이트(Byte) 실시간 계산기 | 합격의 글자수 판독기 - K-스낵툴즈</title>
+  <meta name="description" content="로딩 0.1초! 회원가입·로그인 없이 바로 쓰는 무료 글자수 세기. 공백 포함/제외 글자수, 한글 2Byte·3Byte(EUC-KR/UTF-8) 바이트 계산, 자소서 목표 분량 게이지, 엔터·이중공백 원클릭 정리, 자동 임시저장까지 한 번에!" />
+  <meta name="keywords" content="글자수 세기,공백 제외 글자수,바이트 계산기,자소서 글자수 세기,자기소개서 글자수,블로그 글자수 세기,원고 분량 체크,한글 바이트 계산,엔터 제거,공백 제거,K-스낵게임즈,K-스낵툴즈" />
+  <meta name="robots" content="index, follow" />
+  <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://ksnackgames.com/tools/char-counter" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="naver-site-verification" content="1e028e5666eaa5512a6a4ee69cf47e7341553395" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="합격의 글자수 판독기 | 0.1초 실시간 글자수 세기 · 바이트 계산기" />
+  <meta property="og:description" content="공백 포함/제외, 2Byte·3Byte 토글, 목표 글자수 게이지, 줄바꿈·이중공백 원클릭 정리, 자동 임시저장까지! 자소서·블로그 필수 스낵 툴." />
+  <meta property="og:url" content="https://ksnackgames.com/tools/char-counter" />
+  <meta property="og:site_name" content="K-스낵게임즈 (K-Snack Games)" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://ksnackgames.com/analytics/api/og?game=portal" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="합격의 글자수 판독기 - K-스낵툴즈" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="합격의 글자수 판독기 | 0.1초 실시간 글자수 세기 · 바이트 계산기" />
+  <meta name="twitter:description" content="공백 포함/제외, 2Byte·3Byte, 목표 게이지, 원클릭 텍스트 정리까지 무료로 바로 사용하세요." />
+  <meta name="twitter:image" content="https://ksnackgames.com/analytics/api/og?game=portal" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "합격의 글자수 판독기 - 초고속 글자수 세기 & 바이트 계산기",
+      "alternateName": "K-Snack Char Counter & Byte Calculator",
+      "url": "https://ksnackgames.com/tools/char-counter",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "inLanguage": "ko",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "공백 포함 및 공백 제외 실시간 글자수 세기",
+        "한글 2Byte(EUC-KR) 및 3Byte(UTF-8) 바이트 기준 선택 계산",
+        "500자·700자·1,000자·1,500자 목표 분량 게이지 바",
+        "엔터·줄바꿈 제거 및 이중 공백 원클릭 텍스트 정리",
+        "자소서 문항 3슬롯 브라우저 LocalStorage 자동 임시저장"
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "합격의 글자수 판독기로 자소서·블로그 글자수 1초 만에 맞추는 방법",
+      "description": "텍스트를 입력하거나 붙여넣고 목표 글자수 게이지와 원클릭 텍스트 정제 기능으로 분량을 정확하게 맞추는 방법입니다.",
+      "totalTime": "PT10S",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "텍스트 입력 및 붙여넣기",
+          "text": "입력창에 자기소개서나 블로그 원고를 작성하거나 복사해서 붙여넣으면 0.1초 만에 공백 포함/제외 글자수와 바이트가 계산됩니다."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "목표 글자수 및 바이트 기준 선택",
+          "text": "500자, 700자, 1,000자, 1,500자 퀵 버튼을 누르거나 목표치를 직접 입력하고, 필요 시 한글 2Byte/3Byte 토글을 전환합니다."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "원클릭 텍스트 정리 및 복사",
+          "text": "줄바꿈 제거, 이중 공백 정리 버튼으로 불필요한 공백을 정리한 뒤 전체 복사 버튼으로 한 번에 복사합니다."
+        }
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "자소서 글자수는 공백 포함인가요, 공백 제외인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대부분의 국내 대기업·공기업 채용 사이트(사람인, 잡코리아, 자체 채용 페이지)는 별도 표기가 없으면 '공백 포함' 글자수를 기준으로 삼습니다. 다만 일부 기업이나 공무원 원서는 '공백 제외'를 기준으로 하므로 공고 문구를 꼭 확인하고 상단 목표 기준 토글로 맞춰보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "한글 바이트(Byte)는 2Byte인가요, 3Byte인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "웹 표준(UTF-8)과 최신 DB에서는 한글 1글자를 3Byte로 계산하지만, 구형 채용 시스템이나 관공서·금융권(EUC-KR/MS949)에서는 한글 1글자를 2Byte로 계산합니다. 합격의 글자수 판독기에서는 두 기준을 토글로 즉시 전환해 확인할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "줄바꿈(엔터)도 글자수에 포함되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반적으로 공백 포함 글자수에는 띄어쓰기와 줄바꿈(엔터)이 1글자(또는 2바이트)로 포함됩니다. 채용 사이트마다 줄바꿈 처리 방식이 다를 수 있어 본 툴에서는 줄바꿈 포함/제외 옵션을 제공합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "작성한 자소서 내용이 서버로 전송되거나 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 입력하신 모든 텍스트는 외부 서버로 전혀 전송되지 않으며, 오직 사용자의 브라우저(LocalStorage)에만 안전하게 임시 저장됩니다."
+          }
+        }
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "K-스낵게임즈",
+          "item": "https://ksnackgames.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tool(도구)",
+          "item": "https://ksnackgames.com/?cat=tool"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "합격의 글자수 판독기",
+          "item": "https://ksnackgames.com/tools/char-counter"
+        }
+      ]
+    }
+  </script>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/tools/char-counter/styles.css" />
+
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- K-Snack Games Unified Analytics -->
+  <script>
+    (function(){var s=document.createElement("script");s.defer=true;s.setAttribute("data-game","tool-char-counter");s.src=(location.hostname==="localhost"||location.hostname==="127.0.0.1")?"http://localhost:3005/analytics/sdk.js":"https://ksnackgames.com/analytics/sdk.js";document.head.appendChild(s);})();
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-wrap">
+        <a href="https://ksnackgames.com" class="brand-link" aria-label="K-스낵게임즈 홈으로 이동">
+          <span class="brand-badge">K-스낵게임즈</span>
+        </a>
+        <span class="brand-divider">|</span>
+        <span class="brand-tool">✍️ 스낵 툴즈</span>
+      </div>
+      <div class="header-actions">
+        <span id="saveStatusBadge" class="save-badge" aria-live="polite">💾 자동저장</span>
+        <button id="clearAllBtn" class="text-btn" type="button">초기화</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Hero Intro -->
+      <section class="hero-intro">
+        <div class="hero-pill">⚡ 로딩 0.1초 · 로그인 없는 초고속 카운터</div>
+        <h1 class="hero-title">합격의 글자수 판독기</h1>
+        <p class="hero-sub">자소서·블로그 글자수 &amp; 바이트 계산부터 원클릭 텍스트 정리까지!</p>
+      </section>
+
+      <!-- Sticky Real-time Dashboard -->
+      <section class="dashboard-sticky" aria-label="실시간 글자수 대시보드">
+        <div class="dash-top-row">
+          <div class="dash-stat primary-stat">
+            <span class="stat-label">공백 포함</span>
+            <div class="stat-value-row">
+              <strong id="withSpaceCount" class="stat-num">0</strong>
+              <span class="stat-unit">자</span>
+            </div>
+            <span id="withSpaceByte" class="stat-byte">0 Byte</span>
+          </div>
+          <div class="dash-divider"></div>
+          <div class="dash-stat">
+            <span class="stat-label">공백 제외</span>
+            <div class="stat-value-row">
+              <strong id="withoutSpaceCount" class="stat-num">0</strong>
+              <span class="stat-unit">자</span>
+            </div>
+            <span id="withoutSpaceByte" class="stat-byte">0 Byte</span>
+          </div>
+        </div>
+
+        <div class="dash-sub-row">
+          <span>단어 <strong id="wordCount">0</strong></span>
+          <span class="dot">·</span>
+          <span>줄 <strong id="lineCount">0</strong></span>
+          <span class="dot">·</span>
+          <span>읽기 <strong id="readTime">0초</strong></span>
+          <button id="byteModeBtn" type="button" class="byte-toggle-btn" title="한글 바이트 계산 방식 전환">
+            한글 <strong id="byteModeLabel">3Byte</strong> <span class="toggle-hint">(UTF-8)</span>
+          </button>
+        </div>
+
+        <!-- Goal Progress Bar -->
+        <div class="goal-box">
+          <div class="goal-info-row">
+            <span id="goalStatusText" class="goal-status">목표 글자수를 선택하거나 바로 입력하세요</span>
+            <span id="goalPercentText" class="goal-percent">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalProgressBar">
+            <div id="goalProgressFill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Wit Diagnosis Badge -->
+        <div id="witBadge" class="wit-badge state-idle">
+          <span class="wit-icon">💬</span>
+          <span id="witText">첫 문장만 쓰면 반은 끝난 겁니다. 화이팅!</span>
+        </div>
+      </section>
+
+      <!-- Target Goal Controls -->
+      <section class="card goal-card" aria-label="목표 글자수 설정">
+        <div class="card-header-compact">
+          <h2 class="card-title-sm">🎯 목표 글자수</h2>
+          <div class="basis-toggle" role="group" aria-label="목표 기준 선택">
+            <button type="button" class="basis-btn active" data-basis="with">공백 포함</button>
+            <button type="button" class="basis-btn" data-basis="without">공백 제외</button>
+          </div>
+        </div>
+        <div class="preset-row" role="group" aria-label="목표 글자수 퀵 버튼">
+          <button type="button" class="preset-btn" data-target="500">500자</button>
+          <button type="button" class="preset-btn" data-target="700">700자</button>
+          <button type="button" class="preset-btn active" data-target="1000">1,000자</button>
+          <button type="button" class="preset-btn" data-target="1500">1,500자</button>
+          <button type="button" class="preset-btn" data-target="2000">2,000자</button>
+          <div class="custom-target-wrap">
+            <input id="customTargetInput" type="number" min="1" max="99999" inputmode="numeric" placeholder="직접 입력" aria-label="목표 글자수 직접 입력" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Multi-Slot Tabs & Editor Card -->
+      <section class="card editor-card" aria-label="텍스트 입력 및 정리">
+        <div class="slot-bar">
+          <div class="slot-tabs" role="tablist" aria-label="문항 슬롯">
+            <button type="button" class="slot-tab active" data-slot="0" role="tab" aria-selected="true">문항 1</button>
+            <button type="button" class="slot-tab" data-slot="1" role="tab" aria-selected="false">문항 2</button>
+            <button type="button" class="slot-tab" data-slot="2" role="tab" aria-selected="false">문항 3</button>
+          </div>
+          <label class="newline-option" title="체크 해제 시 줄바꿈(엔터)을 글자수에서 제외합니다">
+            <input type="checkbox" id="includeNewlineCheck" checked />
+            <span>엔터 포함</span>
+          </label>
+        </div>
+
+        <textarea
+          id="textInput"
+          class="char-textarea"
+          placeholder="여기에 자기소개서, 블로그 원고, SNS 글을 입력하거나 붙여넣으세요.&#10;입력하는 즉시 0.1초 만에 글자수와 바이트가 계산되며 브라우저에 자동 저장됩니다."
+          spellcheck="false"
+          aria-label="글자수 계산할 텍스트 입력창"
+        ></textarea>
+
+        <!-- One-click Cleaners & Actions -->
+        <div class="cleaner-grid">
+          <button id="cleanNewlineBtn" type="button" class="tool-btn" title="줄바꿈(엔터)을 모두 제거합니다">
+            ↵ 줄바꿈 제거
+          </button>
+          <button id="cleanSpaceBtn" type="button" class="tool-btn" title="두 번 이상 연속된 공백을 한 칸으로 줄입니다">
+            ␣ 이중공백 정리
+          </button>
+          <button id="undoBtn" type="button" class="tool-btn" disabled title="직전 정리 작업 되돌리기">
+            ↩ 되돌리기
+          </button>
+          <a href="https://search.naver.com/search.naver?query=%EB%A7%9E%EC%B6%A4%EB%B2%95+%EA%B2%80%EC%82%AC%EA%B8%B0" target="_blank" rel="noopener noreferrer" class="tool-btn link-tool-btn">
+            🔍 맞춤법 검사
+          </a>
+        </div>
+
+        <div class="primary-actions">
+          <button id="copyTextBtn" type="button" class="cta-btn">
+            📋 전체 텍스트 복사
+          </button>
+          <button id="copySummaryBtn" type="button" class="secondary-btn" title="글자수 요약 결과 복사">
+            📊 요약 복사
+          </button>
+        </div>
+      </section>
+
+      <!-- AdSense Optimization Slot (Right below editor & copy buttons) -->
+      <div class="ad-slot" aria-label="스폰서 영역">
+        <span class="ad-badge">AD</span>
+        <div class="ad-placeholder-text">
+          반응형 디스플레이 광고 슬롯 (텍스트 편집·복사 직후 시선이 머무는 최적 위치)
+        </div>
+      </div>
+
+      <!-- K-SnackGames Cross Promotion -->
+      <section class="cross-promo">
+        <h3 class="cross-promo-title">🎮 자소서 쓰다 머리 식히고 싶다면?</h3>
+        <div class="promo-grid">
+          <a href="https://ksnackgames.com/life" class="promo-card promo-featured">
+            <span class="promo-emoji">🏢</span>
+            <div class="promo-info">
+              <div class="promo-name">대한민국 인생 시뮬레이터</div>
+              <div class="promo-desc">내 인생 스펙 시뮬레이션 돌리고 0.1% 재벌 도전!</div>
+            </div>
+            <span class="promo-arrow">→</span>
+          </a>
+          <a href="https://ksnackgames.com/exit" class="promo-card">
+            <span class="promo-emoji">💮</span>
+            <div class="promo-info">
+              <div class="promo-name">5시 50분의 결재 도장</div>
+              <div class="promo-desc">합격 후 직장 생활 칼퇴 미리 체험하기</div>
+            </div>
+            <span class="promo-arrow">→</span>
+          </a>
+          <a href="https://ksnackgames.com/tools/leave-calculator" class="promo-card">
+            <span class="promo-emoji">📅</span>
+            <div class="promo-info">
+              <div class="promo-name">K-직장인 생존 달력</div>
+              <div class="promo-desc">다음 공휴일 D-Day · 연차 · 만 나이 계산기</div>
+            </div>
+            <span class="promo-arrow">→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SEO FAQ Accordion -->
+      <section class="faq-section" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="faq-heading">자주 묻는 질문 (글자수 · 바이트 가이드)</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-q">Q. 자소서 글자수는 공백 포함인가요, 공백 제외인가요?</summary>
+            <div class="faq-a">
+              대부분의 국내 기업 채용 사이트(사람인, 잡코리아, 대기업 자체 시스템)는 별도 안내가 없다면 <strong>공백 포함</strong> 글자수를 기준으로 합니다. 공고에 "(공백 제외)"라고 명시된 경우 상단 목표 기준 토글을 <strong>공백 제외</strong>로 전환해 맞춰보세요.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Q. 한글 바이트(Byte) 2Byte와 3Byte 차이는 무엇인가요?</summary>
+            <div class="faq-a">
+              최신 웹 표준인 <strong>UTF-8</strong> 환경에서는 한글 1글자를 <strong>3Byte</strong>로 계산합니다. 반면 구형 인사 시스템, 공공기관, 금융권(<strong>EUC-KR / MS949</strong>)에서는 한글 1글자를 <strong>2Byte</strong>로 계산합니다. 영문·숫자·공백은 두 방식 모두 1Byte입니다.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Q. 줄바꿈(엔터)도 글자수에 포함되나요?</summary>
+            <div class="faq-a">
+              네, 일반적인 웹 입력창과 사람인·잡코리아 기준에서는 줄바꿈(Enter)도 1글자로 카운트됩니다. 문단 구분이 많은 경우 글자수가 부족해 보일 수 있으므로 <strong>엔터 포함</strong> 옵션을 켜고 끄며 확인하세요.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Q. 창을 실수로 닫았는데 작성하던 글이 날아가나요?</summary>
+            <div class="faq-a">
+              걱정하지 마세요. 작성 중인 모든 문항(문항 1~3)은 입력과 동시에 내 브라우저의 <code>LocalStorage</code>에 자동 저장됩니다. 외부 서버에는 전혀 전송되지 않으므로 개인정보 유출 걱정 없이 안전합니다.
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="tool-footer">
+      <div class="footer-links">
+        <a href="https://ksnackgames.com">🍿 K-스낵게임즈 홈</a>
+        <a href="https://ksnackgames.com/tools/calculator">🧮 스낵 만능 계산기</a>
+        <a href="https://ksnackgames.com/tools/leave-calculator">📅 연차·공휴일 계산기</a>
+        <a href="https://ksnackgames.com/nbbang">🧾 N빵의 신</a>
+        <a href="https://ksnackgames.com/imageresizer">🖼️ 이미지 변환기</a>
+      </div>
+      <p class="footer-copy">© 2026 K-Snack Games · ksnackgames.com/tools/char-counter</p>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/tools/char-counter/app.js"></script>
+</body>
+</html>

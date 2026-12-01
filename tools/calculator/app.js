@@ -29,12 +29,12 @@
 
   const soundToggleBtn = document.getElementById("soundToggleBtn");
   const memoryIndicator = document.getElementById("memoryIndicator");
-  const copyResultBtn = document.getElementById("copyResultBtn");
+  const copyResultTrigger = document.getElementById("copyResultTrigger");
+  const copyHintBadge = document.getElementById("copyHintBadge");
   const lastFormulaLabel = document.getElementById("lastFormulaLabel");
   const expressionDisplay = document.getElementById("expressionDisplay");
   const liveResultDisplay = document.getElementById("liveResultDisplay");
   const koreanUnitDisplay = document.getElementById("koreanUnitDisplay");
-  const backspaceBtn = document.getElementById("backspaceBtn");
 
   const historyList = document.getElementById("historyList");
   const copyHistoryBtn = document.getElementById("copyHistoryBtn");
@@ -79,10 +79,17 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toastEl.classList.add("hidden");
-    }, 2000);
+    }, 1800);
+  }
+
+  function triggerHaptic() {
+    if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+      navigator.vibrate(8);
+    }
   }
 
   function playClickSound(isEq = false) {
+    triggerHaptic();
     if (!soundEnabled) return;
     try {
       if (!audioCtx) {
@@ -188,11 +195,9 @@
 
   function evaluateExpression(expr) {
     if (!expr || expr === "-") return 0;
-    // Trim trailing operators for live preview
     let trimmed = expr.replace(/[+\-*/×÷.(]+$/, "");
     if (!trimmed) return 0;
 
-    // Auto-close open parentheses for live preview
     const openCount = (trimmed.match(/\(/g) || []).length;
     const closeCount = (trimmed.match(/\)/g) || []).length;
     if (openCount > closeCount) {
@@ -302,7 +307,6 @@
     if (expression === "0" && d !== ".") {
       expression = d === "00" ? "0" : d;
     } else {
-      // Prevent multiple dots in the same number segment
       if (d === ".") {
         const lastSegment = expression.split(/[+\-×÷*/()%]/).pop() || "";
         if (lastSegment.includes(".")) return;
@@ -391,7 +395,6 @@
       const prettyExpr = formatExpressionForDisplay(expression);
       lastFormula = `${prettyExpr} =`;
 
-      // Only push to history if it has an operator or isn't identical to top item
       const hasOperator = /[+\-×÷*/%()]/.test(expression);
       const top = historyItems[0];
       if (hasOperator && (!top || top.expr !== prettyExpr || top.result !== val)) {
@@ -457,7 +460,7 @@
   // --- Memory Functions ---
   function updateMemoryUI() {
     if (memoryVal !== 0) {
-      memoryIndicator.textContent = `M: ${formatNumber(memoryVal)}`;
+      memoryIndicator.textContent = `M ${formatNumber(memoryVal)}`;
       memoryIndicator.classList.remove("hidden");
     } else {
       memoryIndicator.classList.add("hidden");
@@ -470,7 +473,7 @@
     if (action === "MC") {
       memoryVal = 0;
       updateMemoryUI();
-      showToast("메모리를 초기화했습니다.");
+      showToast("메모리를 비웠습니다.");
       return;
     }
     if (action === "MR") {
@@ -481,7 +484,7 @@
     }
     try {
       const current = evaluateExpression(expression);
-      memoryVal = cleanFloat(action === "M+" ? memoryVal + current : memoryVal - current);
+      memoryVal = cleanFloat(memoryVal + current);
       updateMemoryUI();
       showToast(`메모리 저장: ${formatNumber(memoryVal)}`);
     } catch {
@@ -492,7 +495,7 @@
   // --- History Rendering ---
   function renderHistory() {
     if (historyItems.length === 0) {
-      historyList.innerHTML = `<li class="history-empty">아직 저장된 계산이 없습니다. 수식을 입력하고 <strong>=</strong> 버튼을 눌러보세요!</li>`;
+      historyList.innerHTML = `<li class="history-empty"><code>=</code> 또는 <code>Enter</code>를 누르면 계산 기록이 자동 저장됩니다.</li>`;
       selectedIds.clear();
       updateSelectedSum();
       return;
@@ -532,13 +535,13 @@
         justEvaluated = false;
         updateDisplay();
         switchMode("basic");
-        showToast("결과값을 계산기로 불러왔습니다.");
+        showToast("결과값을 불러왔습니다.");
       });
 
       const memoInput = document.createElement("input");
       memoInput.type = "text";
       memoInput.className = "history-memo-input";
-      memoInput.placeholder = "메모 (예: 점심)";
+      memoInput.placeholder = "메모";
       memoInput.maxLength = 20;
       memoInput.value = item.memo || "";
       memoInput.setAttribute("aria-label", "계산 항목 메모");
@@ -547,9 +550,23 @@
         saveHistory();
       });
 
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "history-del-btn";
+      delBtn.textContent = "×";
+      delBtn.title = "이 항목 삭제";
+      delBtn.setAttribute("aria-label", "기록 삭제");
+      delBtn.addEventListener("click", () => {
+        historyItems = historyItems.filter((h) => h.id !== item.id);
+        selectedIds.delete(item.id);
+        saveHistory();
+        renderHistory();
+      });
+
       li.appendChild(cb);
       li.appendChild(body);
       li.appendChild(memoInput);
+      li.appendChild(delBtn);
       historyList.appendChild(li);
     });
 
@@ -580,8 +597,9 @@
       .replace(/"/g, "&quot;");
   }
 
-  // --- Mode Switching ---
-  function switchMode(mode) {
+  // --- Mode Switching + Deep Link Sync ---
+  function switchMode(mode, syncUrl = true) {
+    if (!panels[mode]) mode = "basic";
     modeTabs.forEach((tab) => {
       const isTarget = tab.dataset.mode === mode;
       tab.classList.toggle("active", isTarget);
@@ -590,6 +608,12 @@
     Object.entries(panels).forEach(([key, panel]) => {
       panel.classList.toggle("hidden", key !== mode);
     });
+    if (syncUrl && window.history && window.history.replaceState) {
+      const url = new URL(window.location.href);
+      if (mode === "basic") url.searchParams.delete("mode");
+      else url.searchParams.set("mode", mode);
+      window.history.replaceState(null, "", url.toString());
+    }
   }
 
   modeTabs.forEach((tab) => {
@@ -608,17 +632,19 @@
     });
   });
 
-  backspaceBtn.addEventListener("click", () => {
-    playClickSound();
-    handleBackspace();
-  });
-
-  document.querySelectorAll(".mem-btn").forEach((btn) => {
+  document.querySelectorAll(".mem-mini-btn").forEach((btn) => {
     btn.addEventListener("click", () => handleMemory(btn.dataset.mem));
   });
 
   document.querySelectorAll(".quick-chip").forEach((btn) => {
-    btn.addEventListener("click", () => applyQuickOp(btn.dataset.quick));
+    btn.addEventListener("click", () => {
+      if (btn.dataset.key) {
+        playClickSound();
+        handleKeyInput(btn.dataset.key);
+      } else if (btn.dataset.quick) {
+        applyQuickOp(btn.dataset.quick);
+      }
+    });
   });
 
   function handleKeyInput(key) {
@@ -634,11 +660,12 @@
     }
   }
 
-  // --- Keyboard Support ---
+  // --- Keyboard & Paste Support ---
   document.addEventListener("keydown", (e) => {
     const tag = (e.target && e.target.tagName) || "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     if (panels.basic.classList.contains("hidden")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
 
     let mappedKey = null;
     if (/^[0-9.]$/.test(e.key)) mappedKey = e.key;
@@ -671,6 +698,30 @@
     }
   });
 
+  document.addEventListener("paste", (e) => {
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (panels.basic.classList.contains("hidden")) return;
+    const raw = (e.clipboardData && e.clipboardData.getData("text")) || "";
+    const cleaned = raw
+      .replace(/[,원₩\s]/g, "")
+      .replace(/[xX*]/g, "×")
+      .replace(/\//g, "÷")
+      .replace(/[^0-9.+\-×÷()%]/g, "");
+    if (!cleaned) return;
+    e.preventDefault();
+    try {
+      evaluateExpression(cleaned);
+      expression = cleaned;
+      justEvaluated = false;
+      updateDisplay();
+      playClickSound();
+      showToast("붙여넣은 수식을 입력했습니다.");
+    } catch {
+      showToast("수식으로 인식할 수 없는 텍스트입니다.");
+    }
+  });
+
   // --- Sound Toggle ---
   function updateSoundUI() {
     soundToggleBtn.textContent = soundEnabled ? "🔊 효과음" : "🔇 무음";
@@ -689,13 +740,28 @@
     try {
       await navigator.clipboard.writeText(text);
       showToast(msg);
+      return true;
     } catch {
       showToast("복사에 실패했습니다.");
+      return false;
     }
   }
 
-  copyResultBtn.addEventListener("click", () => {
-    copyToClipboard(liveResultDisplay.textContent.replace(/,/g, ""), "결과값을 복사했습니다!");
+  let copyBadgeTimer = null;
+  copyResultTrigger.addEventListener("click", async () => {
+    const ok = await copyToClipboard(
+      liveResultDisplay.textContent.replace(/,/g, ""),
+      "결과값을 복사했습니다!"
+    );
+    if (ok) {
+      copyHintBadge.textContent = "복사됨 ✓";
+      copyHintBadge.classList.add("copied");
+      clearTimeout(copyBadgeTimer);
+      copyBadgeTimer = setTimeout(() => {
+        copyHintBadge.textContent = "클릭 복사";
+        copyHintBadge.classList.remove("copied");
+      }, 1500);
+    }
   });
 
   document.querySelectorAll(".mini-copy-btn[data-copy-target]").forEach((btn) => {
@@ -864,7 +930,7 @@
       defaultLeft: 100,
       toRight: (v) => v / 2.54,
       toLeft: (v) => v * 2.54,
-      ref: "참고: 1인치 = 2.54cm / 27인치 모니터 가로·대각선 약 68.6cm",
+      ref: "참고: 1인치 = 2.54cm / 27인치 모니터 대각선 ≈ 68.6cm",
     },
     weight: {
       leftLabel: "킬로그램 (kg)",
@@ -915,6 +981,10 @@
   unitRightInput.addEventListener("input", syncUnitFromRight);
 
   // --- Initial Boot ---
+  const initialMode = new URLSearchParams(window.location.search).get("mode");
+  if (initialMode && panels[initialMode]) {
+    switchMode(initialMode, false);
+  }
   updateSoundUI();
   updateMemoryUI();
   updateDisplay();

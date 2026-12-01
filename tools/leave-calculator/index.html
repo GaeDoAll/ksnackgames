@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>연차 계산기 &amp; 다음 공휴일 D-Day, 만 나이 계산기 | K-직장인 생존 달력 - K-스낵툴즈</title>
+  <meta name="description" content="입사일만 넣으면 근로기준법 기준 총 연차·잔여 연차·근속일수를 1초 만에 계산! 다음 빨간날(공휴일) 디데이, 황금연휴 징검다리 추천, 만 나이·띠·별자리 계산과 단톡방 생존 진단 영수증 공유까지 한 번에!" />
+  <meta name="keywords" content="연차 계산기,입사일 연차 계산,다음 공휴일 디데이,빨간날 디데이,만 나이 계산기,퇴사일 계산기,황금연휴,대체공휴일,2027 공휴일,근속일수 계산기,K-스낵게임즈,K-스낵툴즈" />
+  <meta name="robots" content="index, follow" />
+  <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://ksnackgames.com/tools/leave-calculator" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="naver-site-verification" content="1e028e5666eaa5512a6a4ee69cf47e7341553395" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="K-직장인 생존 달력 | 연차 계산기 · 다음 공휴일 D-Day · 만 나이 계산기" />
+  <meta property="og:description" content="올해 합법적으로 쉴 수 있는 날이 며칠 남았을까? 연차·공휴일·만 나이를 1초 만에 계산하고 생존 진단 영수증을 뽑아보세요!" />
+  <meta property="og:url" content="https://ksnackgames.com/tools/leave-calculator" />
+  <meta property="og:site_name" content="K-스낵게임즈 (K-Snack Games)" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://ksnackgames.com/analytics/api/og?game=portal" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="K-직장인 생존 달력 - 연차·공휴일·만 나이 계산기" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="K-직장인 생존 달력 | 연차 · 공휴일 D-Day · 만 나이 계산기" />
+  <meta name="twitter:description" content="입사일 연차 계산, 다음 빨간날 디데이, 황금연휴 추천, 만 나이 계산까지 3-in-1 무료 스낵 툴!" />
+  <meta name="twitter:image" content="https://ksnackgames.com/analytics/api/og?game=portal" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "K-직장인 생존 달력 - 연차·공휴일·만 나이 계산기",
+      "alternateName": "K-Snack Leave & Holiday Calculator",
+      "url": "https://ksnackgames.com/tools/leave-calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "inLanguage": "ko",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "근로기준법 기반 입사일 및 회계연도 기준 연차 자동 계산",
+        "1년 미만 신입사원 월차(최대 11일) 자동 반영",
+        "대한민국 법정 공휴일 및 대체공휴일 D-Day 카운터",
+        "연차 1개로 4일 쉬는 황금연휴 징검다리 추천",
+        "만 나이·연 나이·세는 나이 및 태어난 지 D+일수·띠·별자리 계산",
+        "직장인 생존 진단 영수증 단톡방 텍스트 복사 및 링크 공유"
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "K-직장인 생존 달력으로 내 연차와 다음 공휴일 확인하는 방법",
+      "description": "입사일과 사용한 연차를 입력해 잔여 연차, 근속일수, 다음 빨간날 D-Day와 생존 진단 영수증을 확인하는 방법입니다.",
+      "totalTime": "PT10S",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "입사일 및 사용 연차 입력",
+          "text": "입사일을 선택하고 올해 사용한 연차(반차 0.5일 단위 포함)를 입력합니다. 회사 규정에 따라 입사일 기준 또는 회계연도 기준을 선택할 수 있습니다."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "생존 진단 영수증 확인 및 공유",
+          "text": "총 발생 연차, 잔여 연차, 근속일수(D+일)와 다음 연차 발생일을 확인하고 단톡방용 영수증으로 공유합니다."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "공휴일 D-Day 및 만 나이 탭 활용",
+          "text": "공휴일 D-Day 탭에서 황금연휴 징검다리 추천을 보고, 만 나이 탭에서 법적 만 나이와 띠·별자리를 확인합니다."
+        }
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "입사 1년 미만 신입사원 연차는 몇 개 발생하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "근로기준법에 따라 입사 후 1년 미만 기간 동안에는 1개월을 개근할 때마다 1일의 유급휴가(월차)가 발생해 최대 11일까지 사용할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입사 1년 차 만근 시 받는 15개와 1년 미만 월차 11개는 별도인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 별도입니다. 1년 미만 기간에 발생한 최대 11일의 월차와 별개로, 입사 1주년이 되는 날(80% 이상 출근 시) 15일의 연차가 새롭게 발생합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴사할 때 남은 연차는 수당으로 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 퇴직으로 인해 사용하지 못하고 남은 미사용 연차 유급휴가는 퇴직 시 연차미사용수당으로 정산해 받을 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "만 나이와 연 나이 계산법은 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "만 나이는 현재 연도에서 출생 연도를 뺀 뒤 생일이 지나지 않았으면 1살을 더 빼는 법적 공식 나이입니다. 연 나이는 생일과 무관하게 현재 연도에서 출생 연도를 뺀 나이입니다."
+          }
+        }
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "K-스낵게임즈",
+          "item": "https://ksnackgames.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tool(도구)",
+          "item": "https://ksnackgames.com/?cat=tool"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "K-직장인 생존 달력",
+          "item": "https://ksnackgames.com/tools/leave-calculator"
+        }
+      ]
+    }
+  </script>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/tools/leave-calculator/styles.css" />
+
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- K-Snack Games Unified Analytics -->
+  <script>
+    (function(){var s=document.createElement("script");s.defer=true;s.setAttribute("data-game","tool-leave-calculator");s.src=(location.hostname==="localhost"||location.hostname==="127.0.0.1")?"http://localhost:3005/analytics/sdk.js":"https://ksnackgames.com/analytics/sdk.js";document.head.appendChild(s);})();
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-wrap">
+        <a href="https://ksnackgames.com" class="brand-link" aria-label="K-스낵게임즈 홈으로 이동">
+          <span class="brand-badge">K-스낵게임즈</span>
+        </a>
+        <span class="brand-divider">|</span>
+        <span class="brand-tool">📅 스낵 툴즈</span>
+      </div>
+      <div class="header-actions">
+        <button id="resetBtn" class="text-btn" type="button">초기화</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Hero Intro -->
+      <section class="hero-intro">
+        <div class="hero-pill">🏢 연차 · 빨간날 · 만 나이 3-in-1</div>
+        <h1 class="hero-title">K-직장인 생존 달력</h1>
+        <p class="hero-sub">내가 올해 합법적으로 쉴 수 있는 날이 며칠 남았는지 1초 만에 확인하세요!</p>
+      </section>
+
+      <!-- Always-Visible Next Holiday Mini Banner -->
+      <section class="holiday-top-banner" id="holidayTopBanner" aria-label="가장 가까운 공휴일">
+        <div class="holiday-top-left">
+          <span class="holiday-top-tag">다음 빨간날</span>
+          <strong id="topNextHolidayName" class="holiday-top-name">성탄절</strong>
+          <span id="topNextHolidayDate" class="holiday-top-date">12월 25일 (금)</span>
+        </div>
+        <div id="topNextHolidayDday" class="holiday-top-dday">D-24</div>
+      </section>
+
+      <!-- 3-in-1 Navigation Tabs -->
+      <nav class="tab-nav" role="tablist" aria-label="생존 달력 기능 탭">
+        <button type="button" class="tab-btn active" data-tab="leave" role="tab" aria-selected="true">
+          🏖️ 연차·퇴사
+        </button>
+        <button type="button" class="tab-btn" data-tab="holiday" role="tab" aria-selected="false">
+          🗓️ 공휴일 D-Day
+        </button>
+        <button type="button" class="tab-btn" data-tab="age" role="tab" aria-selected="false">
+          🎂 만 나이·띠
+        </button>
+      </nav>
+
+      <!-- TAB 1: Leave & Resignation Calculator -->
+      <section id="tab-leave" class="tab-panel" role="tabpanel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📋 내 근무 정보 입력</h2>
+            <div class="basis-toggle" role="group" aria-label="연차 산정 기준">
+              <button type="button" class="basis-btn active" data-basis="join">입사일 기준</button>
+              <button type="button" class="basis-btn" data-basis="fiscal">회계연도(1/1)</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="joinDateInput" class="field-label">입사일</label>
+              <input id="joinDateInput" type="date" class="field-input" />
+              <div class="quick-date-row">
+                <button type="button" class="mini-chip" data-join-offset="180">6개월 차</button>
+                <button type="button" class="mini-chip" data-join-offset="450">2년 차</button>
+                <button type="button" class="mini-chip" data-join-offset="1150">4년 차</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="usedLeaveInput" class="field-label">사용한 연차 (일)</label>
+              <div class="stepper-row">
+                <input id="usedLeaveInput" type="number" min="0" max="60" step="0.5" value="0" inputmode="decimal" class="field-input" />
+                <button type="button" class="step-btn" data-used-delta="-0.5">-0.5</button>
+                <button type="button" class="step-btn" data-used-delta="0.5">+0.5</button>
+                <button type="button" class="step-btn" data-used-delta="1">+1</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="exitDateInput" class="field-label">목표 퇴사일 / 희망 휴가일 <span class="opt-tag">(선택)</span></label>
+              <input id="exitDateInput" type="date" class="field-input" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Leave Summary Gauge Card -->
+        <div class="card result-card">
+          <div class="kpi-grid">
+            <div class="kpi-box kpi-primary">
+              <span class="kpi-label">잔여 연차</span>
+              <strong id="remainLeaveVal" class="kpi-num">0일</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">총 발생 연차</span>
+              <strong id="totalLeaveVal" class="kpi-num">0일</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">근속 일수</span>
+              <strong id="tenureDaysVal" class="kpi-num">D+0</strong>
+            </div>
+          </div>
+
+          <div class="gauge-wrap">
+            <div class="gauge-label-row">
+              <span>연차 소진율</span>
+              <strong id="burnRateText">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="burnRateFill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="sub-info-list">
+            <div class="sub-info-row">
+              <span>⏳ 다음 연차 발생까지</span>
+              <strong id="nextLeaveInfo">-</strong>
+            </div>
+            <div id="exitInfoRow" class="sub-info-row hidden">
+              <span>🚀 목표일까지 남은 날</span>
+              <strong id="exitInfoVal">-</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- K-SnackGames Survival Diagnosis Receipt -->
+        <article class="receipt-card" aria-label="직장인 생존 진단 영수증">
+          <div class="receipt-teeth-top"></div>
+          <div class="receipt-body">
+            <div class="receipt-head">
+              <span class="receipt-brand">K-SNACK SURVIVAL RECEIPT</span>
+              <h3 class="receipt-title">🧾 직장인 생존 진단서</h3>
+              <p id="receiptDateLine" class="receipt-sub">2026.12.01 발급</p>
+            </div>
+
+            <div class="receipt-divider"></div>
+
+            <div class="receipt-rows">
+              <div class="r-row"><span>입사 경과일</span><strong id="rTenure">D+0일 (0년 0개월)</strong></div>
+              <div class="r-row"><span>발생 / 사용 연차</span><strong id="rLeaveSummary">0일 / 0일</strong></div>
+              <div class="r-row"><span>남은 합법적 휴가</span><strong id="rRemain" class="r-highlight">0일</strong></div>
+              <div class="r-row"><span>다음 빨간날</span><strong id="rNextHoliday">D-0</strong></div>
+            </div>
+
+            <div class="receipt-divider"></div>
+
+            <div id="diagnosisBox" class="diagnosis-box">
+              <span class="diag-label">종합 생존 판정</span>
+              <p id="diagnosisText" class="diag-text">[진단: 아직 버틸 만합니다 ☕]</p>
+            </div>
+
+            <div class="receipt-barcode">
+              <div class="barcode-bars" aria-hidden="true"></div>
+              <span class="barcode-caption">ksnackgames.com/tools/leave-calculator</span>
+            </div>
+          </div>
+          <div class="receipt-teeth-bottom"></div>
+        </article>
+
+        <div class="share-panel">
+          <button id="copyReceiptBtn" type="button" class="share-btn kakao-btn">
+            📋 단톡방용 영수증 복사
+          </button>
+          <button id="copyShareLinkBtn" type="button" class="share-btn link-btn">
+            🔗 내 결과 링크 공유
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: Korean Holidays D-Day & Golden Holiday -->
+      <section id="tab-holiday" class="tab-panel hidden" role="tabpanel">
+        <div class="card holiday-hero-card">
+          <div class="holiday-hero-badge">🔥 가장 가까운 빨간날</div>
+          <div id="heroHolidayDday" class="holiday-hero-dday">D-24</div>
+          <h2 id="heroHolidayName" class="holiday-hero-name">성탄절</h2>
+          <p id="heroHolidayMeta" class="holiday-hero-meta">2026년 12월 25일 (금) · 3일 연휴 가능!</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🗓️ 다가오는 공휴일 &amp; 황금연휴</h2>
+            <span class="count-badge" id="holidayCountBadge">0개</span>
+          </div>
+          <p class="card-desc">연차 1~2개로 4~9일 쉬는 <strong>징검다리 황금연휴</strong>를 미리 선점하세요!</p>
+          <ul id="holidayList" class="holiday-list"></ul>
+        </div>
+      </section>
+
+      <!-- TAB 3: International Age, Zodiac & Birth D-Day -->
+      <section id="tab-age" class="tab-panel hidden" role="tabpanel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🎂 생년월일 입력</h2>
+          </div>
+          <div class="field-group">
+            <label for="birthDateInput" class="field-label">생년월일 (양력)</label>
+            <input id="birthDateInput" type="date" class="field-input" />
+            <div class="quick-date-row">
+              <button type="button" class="mini-chip" data-birth="1992-05-15">1992년생</button>
+              <button type="button" class="mini-chip" data-birth="1996-08-20">1996년생</button>
+              <button type="button" class="mini-chip" data-birth="2000-01-01">2000년생</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="kpi-grid">
+            <div class="kpi-box kpi-primary">
+              <span class="kpi-label">만 나이 (공식)</span>
+              <strong id="manAgeVal" class="kpi-num">-</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">연 나이</span>
+              <strong id="yearAgeVal" class="kpi-num">-</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">세는 나이</span>
+              <strong id="koreanAgeVal" class="kpi-num">-</strong>
+            </div>
+          </div>
+
+          <div class="age-detail-grid">
+            <div class="age-pill-card">
+              <span class="age-pill-label">🐾 띠</span>
+              <strong id="zodiacVal" class="age-pill-val">-</strong>
+            </div>
+            <div class="age-pill-card">
+              <span class="age-pill-label">⭐ 별자리</span>
+              <strong id="starSignVal" class="age-pill-val">-</strong>
+            </div>
+          </div>
+
+          <div class="sub-info-list">
+            <div class="sub-info-row">
+              <span>🎉 태어난 지</span>
+              <strong id="livedDaysVal">-</strong>
+            </div>
+            <div class="sub-info-row">
+              <span>🎁 다음 생일까지</span>
+              <strong id="nextBirthdayVal">-</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AdSense Optimization Slot -->
+      <div class="ad-slot" aria-label="스폰서 영역">
+        <span class="ad-badge">AD</span>
+        <div class="ad-placeholder-text">
+          반응형 디스플레이 광고 슬롯 (생존 진단 영수증 확인 직후 자연스러운 노출)
+        </div>
+      </div>
+
+      <!-- K-SnackGames Cross Promotion -->
+      <section class="cross-promo">
+        <h3 class="cross-promo-title">🎮 연차도 없고 빨간날도 멀었다면?</h3>
+        <div class="promo-grid">
+          <a href="https://ksnackgames.com/exit" class="promo-card promo-featured">
+            <span class="promo-emoji">💮</span>
+            <div class="promo-info">
+              <div class="promo-name">5시 50분의 결재 도장</div>
+              <div class="promo-desc">업무 폭탄 쳐내고 칼퇴 대리만족하기!</div>
+            </div>
+            <span class="promo-arrow">→</span>
+          </a>
+          <a href="https://ksnackgames.com/lunch" class="promo-card">
+            <span class="promo-emoji">🍱</span>
+            <div class="promo-info">
+              <div class="promo-name">점심의 제왕</div>
+              <div class="promo-desc">직장인 최대 난제 '오늘 뭐 먹지?' 10초 해결</div>
+            </div>
+            <span class="promo-arrow">→</span>
+          </a>
+          <a href="https://ksnackgames.com/nbbang" class="promo-card">
+            <span class="promo-emoji">🧾</span>
+            <div class="promo-info">
+              <div class="promo-name">N빵의 신</div>
+              <div class="promo-desc">회식 1차·2차 정산 &amp; 커피 내기 룰렛</div>
+            </div>
+            <span class="promo-arrow">→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SEO FAQ Accordion -->
+      <section class="faq-section" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="faq-heading">자주 묻는 질문 (연차 · 공휴일 · 만 나이)</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-q">Q. 입사 1년 미만 신입사원 연차는 몇 개 발생하나요?</summary>
+            <div class="faq-a">
+              근로기준법 제60조 제2항에 따라 입사일로부터 1년 미만 기간 동안에는 <strong>1개월 개근 시 1일</strong>의 유급휴가(월차)가 발생합니다. 최대 <strong>11일</strong>까지 발생하며, 입사 1주년이 되는 날(80% 이상 출근 시)에는 이와 별도로 <strong>15일</strong>의 연차가 새롭게 주어집니다.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Q. 입사일 기준과 회계연도(1월 1일) 기준의 차이는 무엇인가요?</summary>
+            <div class="faq-a">
+              <strong>입사일 기준</strong>은 개인의 입사일을 기준으로 매년 연차가 발생하며, <strong>회계연도 기준</strong>은 전 직원이 매년 1월 1일에 일괄적으로 연차를 부여받는 방식입니다. 중도 입사자의 경우 1월 1일에 전년도 재직일수에 비례해 연차가 부여됩니다.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Q. 3년 이상 근속하면 연차가 얼마나 늘어나나요?</summary>
+            <div class="faq-a">
+              계속 근로 연수가 3년 이상인 경우, 최초 1년을 초과하는 매 2년마다 <strong>1일씩 가산</strong>됩니다(3년 차 16일, 5년 차 17일 ... 최대 25일 한도).
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Q. 만 나이와 연 나이는 어떻게 다른가요?</summary>
+            <div class="faq-a">
+              <strong>만 나이</strong>는 생일이 지났는지 여부를 따져 계산하는 대한민국 공식 법적 나이이며, <strong>연 나이</strong>는 생일과 관계없이 (현재 연도 - 출생 연도)로 계산합니다(병역법, 청소년보호법 등 일부 법률에서 사용).
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="tool-footer">
+      <div class="footer-links">
+        <a href="https://ksnackgames.com">🍿 K-스낵게임즈 홈</a>
+        <a href="https://ksnackgames.com/tools/calculator">🧮 스낵 만능 계산기</a>
+        <a href="https://ksnackgames.com/tools/char-counter">✍️ 글자수 세기</a>
+        <a href="https://ksnackgames.com/nbbang">🧾 N빵의 신</a>
+        <a href="https://ksnackgames.com/imageresizer">🖼️ 이미지 변환기</a>
+      </div>
+      <p class="footer-copy">© 2026 K-Snack Games · ksnackgames.com/tools/leave-calculator</p>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/tools/leave-calculator/app.js"></script>
+</body>
+</html>
