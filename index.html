@@ -555,12 +555,30 @@
         <a href="/guides" class="primary-nav-link">📖 공략</a>
       </nav>
       <div class="header-actions">
+        <button id="btnOpenSnackRoom" class="btn-snack-room" type="button" title="마이 스낵룸 · 코인 · 챌린지">
+          <span id="headerSnackBadge">🐣</span>
+          <span id="headerSnackCoins">150 SC</span>
+        </button>
         <button id="btnInstallApp" class="btn-icon" type="button" title="홈 화면에 추가 (앱처럼 쓰기)" aria-label="홈 화면에 추가" hidden>📲</button>
         <button id="btnThemeToggle" class="btn-icon" type="button" title="라이트/다크 모드 전환" aria-label="테마 전환">🌙</button>
         <button id="btnOpenModal" class="btn-header-cta" type="button">💡 신작 알림 · 제보</button>
       </div>
     </div>
   </header>
+
+  <!-- 실시간 배틀 전광판 (Live Ticker) -->
+  <div class="snack-ticker-bar" aria-label="실시간 스낵 전광판">
+    <div class="container snack-ticker-inner">
+      <span class="ticker-pill">LIVE</span>
+      <div class="ticker-viewport">
+        <div class="ticker-track" id="snackTickerTrack">
+          <span>🔥 [Lv.5 탕비실 실세] 판교 개발자 #21님이 오늘의 3단 콤보 올클리어! (+300 SC)</span>
+          <span>⚡ [Lv.3 월급루팡] 여의도 막내 #88님이 《오늘도 한탕주의》 14,200점 신기록 달성!</span>
+          <span>💸 [Lv.7 야근 브레이커] 성수동 팝업러 #04님이 《대한민국 인생 시뮬레이터》 재벌 엔딩 해금!</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <main class="container main-content">
     <!-- 브랜드 슬로건 & 스낵 도감 현황판 -->
@@ -578,6 +596,54 @@
           <div id="dexBarFill" class="dex-bar-fill" style="width: 0%"></div>
         </div>
         <div class="dex-stamps" id="dexStamps"></div>
+      </div>
+    </section>
+
+    <!-- 포털 통합 스낵 패스 · 오늘의 3단 챌린지 · 하이브리드 랭킹 -->
+    <section class="snack-pass-hub" id="snackPassHub" aria-label="스낵 패스 및 오늘의 챌린지">
+      <div class="sph-grid">
+        <!-- 좌측: 마이 스낵 패스 & 스낵 코인 -->
+        <div class="sph-card sph-profile-card">
+          <div class="sph-prof-top">
+            <div class="sph-prof-id">
+              <span class="sph-avatar" id="sphAvatar">🐣</span>
+              <div>
+                <div class="sph-nick-row">
+                  <strong id="sphNickname">로딩 중…</strong>
+                  <button type="button" id="sphEditNickBtn" class="sph-mini-link">수정</button>
+                </div>
+                <div class="sph-level-line" id="sphLevelLine">Lv.1 뽀시래기 · 150 SC</div>
+              </div>
+            </div>
+            <button type="button" id="sphCheckInBtn" class="sph-btn-gold">📅 출석 +50 SC</button>
+          </div>
+          <div class="sph-xp-track">
+            <div class="sph-xp-fill" id="sphXpFill" style="width: 10%"></div>
+          </div>
+          <div class="sph-prof-actions">
+            <button type="button" id="sphOpenShopBtn" class="sph-btn-sec">🛒 스낵 상점</button>
+            <button type="button" id="sphOpenSaveBtn" class="sph-btn-sec">💾 세이브 코드 백업/이전</button>
+          </div>
+        </div>
+
+        <!-- 중앙: 오늘의 스낵 챌린지 3단 콤보 -->
+        <div class="sph-card sph-missions-card">
+          <div class="sph-card-head">
+            <span>🎯 오늘의 스낵 챌린지 (3단 콤보)</span>
+            <strong id="sphMissionCount">0 / 3</strong>
+          </div>
+          <div class="sph-mission-list" id="sphMissionList"></div>
+        </div>
+
+        <!-- 우측: 서버리스 하이브리드 랭킹 & 도전장 -->
+        <div class="sph-card sph-rank-card">
+          <div class="sph-card-head">
+            <span>🏆 오늘의 통합 랭킹</span>
+            <strong id="sphMyRankBadge">-위 / 51명</strong>
+          </div>
+          <div class="sph-rank-list" id="sphRankList"></div>
+          <button type="button" id="sphChallengeBtn" class="sph-btn-primary">⚔️ 내 순위로 도전장 보내기 (+50 SC)</button>
+        </div>
       </div>
     </section>
 
@@ -1110,6 +1176,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script defer src="illustrations.js"></script>
+  <script defer src="ksnack-pass.js"></script>
   <script defer src="app.js"></script>
 </body>
 </html>

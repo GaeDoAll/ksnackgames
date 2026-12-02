@@ -372,6 +372,9 @@
     try {
       localStorage.setItem(STORAGE_LAST_PLAYED, JSON.stringify({ id: gameId, at: Date.now() }));
     } catch (_) {}
+    if (window.KSnackPass) {
+      window.KSnackPass.recordGamePlay(gameId, { silent: true });
+    }
   }
 
   function markPlayed(gameId) {
@@ -880,5 +883,146 @@
     }
   });
 
+  function renderSnackPassHub() {
+    const sdk = window.KSnackPass;
+    if (!sdk) return;
+    const p = sdk.getProfile();
+
+    const hBadge = document.getElementById("headerSnackBadge");
+    const hCoins = document.getElementById("headerSnackCoins");
+    if (hBadge) hBadge.textContent = p.badgeEmoji;
+    if (hCoins) hCoins.textContent = `${p.coins.toLocaleString()} SC`;
+
+    const avatar = document.getElementById("sphAvatar");
+    const nick = document.getElementById("sphNickname");
+    const lvLine = document.getElementById("sphLevelLine");
+    const xpFill = document.getElementById("sphXpFill");
+    const checkBtn = document.getElementById("sphCheckInBtn");
+    const mCount = document.getElementById("sphMissionCount");
+    const mList = document.getElementById("sphMissionList");
+    const rBadge = document.getElementById("sphMyRankBadge");
+    const rList = document.getElementById("sphRankList");
+
+    if (avatar) avatar.textContent = p.badgeEmoji;
+    if (nick) nick.textContent = p.nickname;
+    if (lvLine) lvLine.textContent = `Lv.${p.level} ${p.title} · 🪙 ${p.coins.toLocaleString()} SC · ${p.streak}일 연속`;
+    if (xpFill) xpFill.style.width = `${Math.max(6, p.levelProgress)}%`;
+    if (checkBtn) {
+      checkBtn.disabled = p.checkedInToday;
+      checkBtn.textContent = p.checkedInToday ? "출석 완료 ✓" : "📅 출석 +50 SC";
+    }
+    if (mCount) mCount.textContent = `${p.missionsDoneCount} / 3`;
+
+    if (mList) {
+      mList.innerHTML = p.dailyMissions
+        .map((m, idx) => {
+          const done = !!p.missionsDone[idx];
+          return `
+            <a class="sph-m-item ${done ? "done" : ""}" href="${escapeHtml(m.url)}" data-sph-stage="${m.stage}">
+              <span class="sph-m-left">
+                <span class="sph-m-tier">${escapeHtml(m.tierLabel)}</span>
+                <span class="sph-m-title">${escapeHtml(m.emoji)} ${escapeHtml(m.title)}</span>
+              </span>
+              <span class="sph-m-reward">${done ? "✅ 완료" : `+${m.rewardCoins} SC`}</span>
+            </a>
+          `;
+        })
+        .join("");
+
+      mList.querySelectorAll("[data-sph-stage='1']").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          if (!p.missionsDone[0]) {
+            e.preventDefault();
+            sdk.openSnackRoom("missions");
+          }
+        });
+      });
+    }
+
+    if (rList && rBadge) {
+      const board = sdk.getVirtualLeaderboard("portal");
+      rBadge.textContent = `${board.myRank}위 / ${board.totalCount}명`;
+      const top4 = board.list.slice(0, 4);
+      const meRow = board.list[board.myRank - 1];
+      const rows = top4.some((r) => r.isMe) ? top4 : [...top4.slice(0, 3), meRow];
+      rList.innerHTML = rows
+        .filter(Boolean)
+        .map(
+          (r) => `
+          <div class="sph-r-row ${r.isMe ? "me" : ""}">
+            <span>#${r.rank} ${escapeHtml(r.emoji)} ${escapeHtml(r.nickname)}${r.isMe ? " (나)" : ""}</span>
+            <span style="color:var(--amber-light)">${r.score.toLocaleString()}점</span>
+          </div>
+        `
+        )
+        .join("");
+    }
+  }
+
+  async function loadLiveTicker() {
+    const trackEl = document.getElementById("snackTickerTrack");
+    if (!trackEl) return;
+    const fallback = [
+      "🔥 [Lv.5 탕비실 실세] 판교 개발자 #21님이 오늘의 3단 콤보 올클리어! (+300 SC)",
+      "⚡ [Lv.3 월급루팡] 여의도 막내 #88님이 《오늘도 한탕주의》 14,200점 신기록 달성!",
+      "💸 [Lv.7 야근 브레이커] 성수동 팝업러 #04님이 《대한민국 인생 시뮬레이터》 재벌 엔딩 해금!",
+      "🎲 [Lv.4 간식 헌터] 강남역 지박령 #19님이 《단톡방 용병단》 10강 신화 소환 성공!"
+    ];
+    let items = fallback;
+    try {
+      const res = await fetch("/api/snack-board", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && Array.isArray(data.ticker) && data.ticker.length > 0) {
+          const liveLines = data.ticker.slice(0, 8).map((t) => t.line);
+          items = [...liveLines, ...fallback.slice(0, Math.max(0, 4 - liveLines.length))];
+        }
+      }
+    } catch (_) {}
+    const html = items.map((line) => `<span>${escapeHtml(line)}</span>`).join("");
+    trackEl.innerHTML = html + html;
+  }
+
+  function wireSnackPassEvents() {
+    const sdk = window.KSnackPass;
+    if (!sdk) return;
+    const openBtn = document.getElementById("btnOpenSnackRoom");
+    const editBtn = document.getElementById("sphEditNickBtn");
+    const checkBtn = document.getElementById("sphCheckInBtn");
+    const shopBtn = document.getElementById("sphOpenShopBtn");
+    const saveBtn = document.getElementById("sphOpenSaveBtn");
+    const chBtn = document.getElementById("sphChallengeBtn");
+
+    if (openBtn) openBtn.addEventListener("click", () => sdk.openSnackRoom("missions"));
+    if (editBtn) {
+      editBtn.addEventListener("click", () => {
+        const cur = sdk.getProfile().nickname;
+        const next = prompt("새 닉네임을 입력하세요 (최대 18자)", cur);
+        if (next) sdk.setNickname(next);
+      });
+    }
+    if (checkBtn) checkBtn.addEventListener("click", () => sdk.checkInDaily());
+    if (shopBtn) shopBtn.addEventListener("click", () => sdk.openSnackRoom("shop"));
+    if (saveBtn) saveBtn.addEventListener("click", () => sdk.openSnackRoom("save"));
+    if (chBtn) {
+      chBtn.addEventListener("click", () => {
+        const board = sdk.getVirtualLeaderboard("portal");
+        const url = sdk.createChallengeUrl("portal", board.myScore);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).catch(() => {});
+        }
+        sdk.addReward({ coins: 50, xp: 20, score: 50, reason: "⚔️ 도전장 링크 복사 완료!" });
+      });
+    }
+
+    window.addEventListener("ksnack:pass-updated", () => {
+      renderSnackPassHub();
+      renderSnackDex();
+    });
+    renderSnackPassHub();
+    loadLiveTicker();
+  }
+
+  wireSnackPassEvents();
   init();
 })();

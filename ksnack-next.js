@@ -28,6 +28,28 @@
       return [];
     }
   }
+  function ensurePassSdk(cb) {
+    if (window.KSnackPass) {
+      if (cb) cb(window.KSnackPass);
+      return;
+    }
+    var src = (location.hostname === "ksnackgames.com" ? "" : PORTAL) + "/ksnack-pass.js";
+    var existing = document.querySelector('script[src*="ksnack-pass.js"]');
+    if (!existing) {
+      var sc = document.createElement("script");
+      sc.src = src;
+      sc.async = true;
+      sc.onload = function () {
+        if (window.KSnackPass && cb) cb(window.KSnackPass);
+      };
+      document.head.appendChild(sc);
+    } else if (cb) {
+      existing.addEventListener("load", function () {
+        if (window.KSnackPass) cb(window.KSnackPass);
+      });
+    }
+  }
+
   function markPlayed(id) {
     if (!id) return;
     try {
@@ -38,6 +60,9 @@
       }
       localStorage.setItem(STORAGE_LAST, JSON.stringify({ id: id, at: Date.now() }));
     } catch (_) {}
+    ensurePassSdk(function (pass) {
+      pass.recordGamePlay(id);
+    });
   }
   function absUrl(url) {
     if (!url) return PORTAL + "/";
@@ -167,6 +192,7 @@
   }
 
   function init() {
+    ensurePassSdk();
     var cur = document.querySelector("[data-ksnack-next][data-current]");
     var currentId = (cur && cur.getAttribute("data-current")) || document.documentElement.getAttribute("data-ksnack-game");
     markPlayed(currentId);
