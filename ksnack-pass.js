@@ -102,7 +102,7 @@
   ];
 
   var GAME_CATALOG = {
-    "calculator": { title: "스낵 만능 계산기", url: "/tools/calculator", emoji: "🧮", cat: "tool" },
+    "calculator": { title: "스낵 만능 웹 계산기", url: "/tools/calculator", emoji: "🧮", cat: "tool" },
     "char-counter": { title: "합격의 글자수 판독기", url: "/tools/char-counter", emoji: "✍️", cat: "tool" },
     "leave-calculator": { title: "K-직장인 생존 달력", url: "/tools/leave-calculator", emoji: "📅", cat: "tool" },
     "nbbang": { title: "N빵의 신 정산기", url: "/nbbang", emoji: "💸", cat: "tool" },
