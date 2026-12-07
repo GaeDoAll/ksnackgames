@@ -1,5 +1,31 @@
 [
   {
+    "id": "count-gacha-masters",
+    "title": "COUNT GACHA MASTERS : 레어리티 군단 러너",
+    "category": "quick",
+    "categoryLabel": "군단·가챠",
+    "status": "live",
+    "badge": "NEW",
+    "featured": true,
+    "popularity": 107,
+    "releasedAt": "2026-12-07",
+    "playTime": "1~3분",
+    "tags": ["#군단러너", "#영웅가챠", "#레어리티", "#수학게이트", "#보스격파"],
+    "summary": "수학 게이트(+/×)로 스틱맨 군단을 불리고 가챠로 신화·전설 영웅을 소환하라! 인게임 미스터리 가챠 게이트와 10회 천장 시스템이 결합된 중독성 2.5D 러너!",
+    "url": "/gacha",
+    "thumbTheme": "purple",
+    "thumbEmoji": "🏃",
+    "thumbSub": "COUNT GACHA MASTERS",
+    "guide": {
+      "worldview": "숫자 게이트를 통과하며 군단을 기하급수적으로 늘리고, 가챠로 뽑은 일반~신화 레어리티 영웅들과 함께 적 군단과 거대 보스를 돌파하는 크라우드 러너 게임입니다.",
+      "tips": [
+        "파란색(+/×) 게이트와 무지개빛 미스터리 가챠 게이트(🎰)를 노려 레어~신화 정예 병력을 즉시 합류시키세요.",
+        "스테이지 보상으로 얻은 젬과 골드로 10연차 가챠(10회 천장 에픽↑ 확정)를 돌리고, 중복 획득으로 ★성급을 올리세요.",
+        "병영/도감에서 보유한 영웅을 최대 4종까지 출격 덱에 편성하면 오라와 전투력 배율이 군단 전체에 적용됩니다."
+      ]
+    }
+  },
+  {
     "id": "chaos-battle",
     "title": "오늘도 한탕주의 : 리얼타임 카오스 배틀",
     "category": "quick",
