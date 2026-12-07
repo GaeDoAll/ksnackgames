@@ -3,6 +3,7 @@
   const STORAGE_THEME = "ksnack_theme";
   const STORAGE_IDEAS = "ksnack_ideas";
   const STORAGE_LAST_PLAYED = "ksnack_last_played";
+  const STORAGE_FAVORITES = "ksnack_favorite_games";
 
   function escapeHtml(s) {
     return String(s == null ? "" : s)
@@ -26,7 +27,7 @@
       playTime: "3~5분",
       tags: ["#현실고증", "#엔딩수집", "#인생역전"],
       summary: "흙수저부터 재벌까지, 당신의 선택으로 결정되는 한국형 인생 역전 드라마",
-      url: "https://korea-life-sim.vercel.app/",
+      url: "/life",
       thumbTheme: "amber",
       thumbEmoji: "🏢",
       thumbSub: "K-LIFE SIMULATOR",
@@ -52,7 +53,7 @@
       playTime: "3~5분",
       tags: ["#MBTI과몰입", "#가면vs본능", "#48종시나리오"],
       summary: "내 MBTI 본능대로 살 것인가, 생존을 위해 사회화 가면을 쓸 것인가? 7턴 극한 딜레마!",
-      url: "https://mbti-survival-game.vercel.app/",
+      url: "/mbti",
       thumbTheme: "purple",
       thumbEmoji: "🧠",
       thumbSub: "MBTI SURVIVAL",
@@ -68,9 +69,14 @@
   ];
 
   let games = [];
+  let gamePlayCounts = {};
   let activeCategory = "all";
   let activeSort = "popular";
   let searchQuery = "";
+  let activeMood = "";
+  let heroSlides = [];
+  let heroSlideIdx = 0;
+  let heroAutoTimer = null;
 
   const el = {
     gamesGrid: document.getElementById("gamesGrid"),
@@ -153,8 +159,33 @@
     requestAnimationFrame(step);
   }
 
+  function syncGamePlayCounts(data) {
+    if (!data || typeof data !== "object") return;
+    const next = {};
+    if (data.gamePlayCounts && typeof data.gamePlayCounts === "object") {
+      for (const [id, count] of Object.entries(data.gamePlayCounts)) {
+        const n = Number(count || 0);
+        if (n > 0) next[id] = n;
+      }
+    } else if (Array.isArray(data.topGames)) {
+      for (const item of data.topGames) {
+        if (item && item.gameId) {
+          const n = Number(item.totalPlays || 0);
+          if (n > 0) next[item.gameId] = n;
+        }
+      }
+    }
+    if (JSON.stringify(gamePlayCounts) !== JSON.stringify(next)) {
+      gamePlayCounts = next;
+      if (activeSort === "popular") {
+        renderGames();
+      }
+    }
+  }
+
   function renderPortalAnalytics(data) {
     if (!data || !data.ok) return;
+    syncGamePlayCounts(data);
 
     // 방문자가 적을 때 공개 통계는 오히려 신뢰도를 떨어뜨리므로, 일정 규모 이상일 때만 노출합니다.
     const section = document.getElementById("portalAnalyticsSection");
@@ -294,9 +325,37 @@
     }
   }
 
+  function getSharedVisitorId() {
+    let fromCookie = "";
+    try {
+      const m = document.cookie.match(/(?:^|; )ksnack_vid=([^;]*)/);
+      if (m) fromCookie = decodeURIComponent(m[1]);
+    } catch (_) {}
+    let fromStorage = "";
+    try {
+      fromStorage = localStorage.getItem("ksnack_vid") || "";
+    } catch (_) {}
+    const vid =
+      fromCookie ||
+      fromStorage ||
+      `v_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+    try {
+      if (fromStorage !== vid) localStorage.setItem("ksnack_vid", vid);
+    } catch (_) {}
+    try {
+      if (fromCookie !== vid) {
+        const domainAttr = location.hostname.endsWith("ksnackgames.com")
+          ? "; domain=.ksnackgames.com"
+          : "";
+        document.cookie = `ksnack_vid=${encodeURIComponent(vid)}${domainAttr}; path=/; max-age=31536000; SameSite=Lax`;
+      }
+    } catch (_) {}
+    return vid;
+  }
+
   async function sendPortalAnalytics(type, extra = {}) {
     try {
-      const visitorId = getOrCreateAnalyticsId(localStorage, "ksnack_vid", "v");
+      const visitorId = getSharedVisitorId();
       const sessionId = getOrCreateAnalyticsId(sessionStorage, "ksnack_sid", "s");
       let isNewVisitor = false;
       if (type === "visit") {
@@ -392,20 +451,81 @@
 
     el.dexProgressText.textContent =
       conquered.length === total && total > 0
-        ? `${conquered.length} / ${total}개 정복 완료 🏆`
-        : `${conquered.length} / ${total}개 정복`;
+        ? `${conquered.length} / ${total} 완료`
+        : `${conquered.length} / ${total} (${pct}%)`;
     el.dexBarFill.style.width = `${pct}%`;
 
-    // 안 해본 게임을 앞에 보여주고, 도장을 누르면 바로 해당 게임으로 이동
+    const dexRingFill = document.getElementById("dexRingFill");
+    if (dexRingFill) {
+      const circumference = 94.25;
+      dexRingFill.style.strokeDashoffset = String(circumference * (1 - pct / 100));
+    }
+
+    const dexMiniPreview = document.getElementById("dexMiniPreview");
+    if (dexMiniPreview) {
+      const previewSource = conquered.length > 0 ? conquered.slice(-3) : liveGames.slice(0, 3);
+      dexMiniPreview.innerHTML = previewSource
+        .map((g) => `<span class="dex-mini-dot">${escapeHtml(g.thumbEmoji || "🎮")}</span>`)
+        .join("");
+    }
+
+    const dexCard = document.getElementById("snackDexCard");
+    const dexToggleBtn = document.getElementById("dexToggleBtn");
+    const dexExpandPanel = document.getElementById("dexExpandPanel");
+    const dexCloseBtn = document.getElementById("dexCloseBtn");
+    if (dexCard && dexToggleBtn && dexExpandPanel && !dexToggleBtn.dataset.wired) {
+      dexToggleBtn.dataset.wired = "1";
+      const setDexOpen = (open) => {
+        dexCard.classList.toggle("is-open", open);
+        dexExpandPanel.hidden = !open;
+        dexToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+      dexToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setDexOpen(dexExpandPanel.hidden);
+      });
+      if (dexCloseBtn) {
+        dexCloseBtn.addEventListener("click", () => setDexOpen(false));
+      }
+      document.addEventListener("click", (e) => {
+        if (!dexExpandPanel.hidden && !dexCard.contains(e.target)) {
+          setDexOpen(false);
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !dexExpandPanel.hidden) {
+          setDexOpen(false);
+        }
+      });
+    }
+
     const ordered = [...liveGames].sort((a, b) => Number(played.includes(a.id)) - Number(played.includes(b.id)));
     el.dexStamps.innerHTML = ordered
       .map((g) => {
         const isDone = played.includes(g.id);
-        const label = escapeHtml(g.title.split(/[ :·(]/)[0]);
-        return `<a class="dex-stamp ${isDone ? "done" : ""}" href="${escapeHtml(g.url)}" data-dex-id="${escapeHtml(g.id)}" title="${escapeHtml(g.title)}">${isDone ? "✓" : "○"} ${label}</a>`;
+        return `<a class="dex-tile ${isDone ? "done" : ""}" href="${escapeHtml(g.url)}" data-dex-id="${escapeHtml(g.id)}" data-dex-title="${escapeHtml(g.title)}" data-dex-done="${isDone ? "1" : "0"}" title="${escapeHtml(g.title)}" aria-label="${escapeHtml(g.title)}">${escapeHtml(g.thumbEmoji || "🎮")}</a>`;
       })
       .join("");
+
+    let hoverInfo = document.getElementById("dexHoverInfo");
+    if (!hoverInfo && el.dexStamps.parentElement) {
+      hoverInfo = document.createElement("div");
+      hoverInfo.id = "dexHoverInfo";
+      hoverInfo.className = "dex-hover-info";
+      el.dexStamps.parentElement.appendChild(hoverInfo);
+    }
+    const defaultHint = "아이콘에 마우스를 올리면 게임 이름을, 클릭하면 바로 플레이할 수 있어요";
+    if (hoverInfo) hoverInfo.textContent = defaultHint;
+
     el.dexStamps.querySelectorAll("[data-dex-id]").forEach((a) => {
+      a.addEventListener("mouseenter", () => {
+        if (!hoverInfo) return;
+        const done = a.dataset.dexDone === "1";
+        hoverInfo.textContent = `${done ? "✅ 정복 완료" : "⚪ 미정복"} · ${a.dataset.dexTitle}`;
+      });
+      a.addEventListener("mouseleave", () => {
+        if (hoverInfo) hoverInfo.textContent = defaultHint;
+      });
       a.addEventListener("click", () => {
         recordPlayed(a.dataset.dexId);
         track("portal_play_click", { game_id: a.dataset.dexId, source: "dex" });
@@ -415,6 +535,60 @@
 
   // 애드센스 심사 중 '미완성(공사 중)' 사유를 피하기 위해 출시 예정(soon) 카드는 숨김 처리합니다.
   const HIDE_SOON_GAMES = true;
+
+  function getFavoriteIds() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_FAVORITES) || "[]");
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function updateFavBadge() {
+    const countStr = String(getFavoriteIds().length);
+    const badge = document.getElementById("favCountBadge");
+    if (badge) badge.textContent = countStr;
+    const menuBadge = document.getElementById("menuFavCount");
+    if (menuBadge) menuBadge.textContent = countStr;
+  }
+
+  function toggleFavorite(gameId) {
+    const favs = getFavoriteIds();
+    const idx = favs.indexOf(gameId);
+    let added = false;
+    if (idx >= 0) {
+      favs.splice(idx, 1);
+    } else {
+      favs.push(gameId);
+      added = true;
+    }
+    try {
+      localStorage.setItem(STORAGE_FAVORITES, JSON.stringify(favs));
+    } catch (_) {}
+    updateFavBadge();
+    renderGames();
+    const g = games.find((x) => x.id === gameId);
+    showToast(added ? `⭐ '${g ? g.title.split(/[:(]/)[0].trim() : "스낵"}' 즐겨찾기 추가!` : "즐겨찾기에서 해제했습니다.");
+    track("portal_favorite_toggle", { game_id: gameId, added });
+  }
+
+  function matchesMood(g, mood) {
+    if (!mood) return true;
+    if (mood === "favorites") return getFavoriteIds().includes(g.id);
+    if (mood === "commute") {
+      return /1~2분|1~3분|3~5분|0\.1초|1초|실시간/.test(g.playTime || "") && g.category !== "tool";
+    }
+    if (mood === "office") {
+      return g.category === "life" || g.category === "k-reality" || /직장|연차|개발자|마케터|퇴근/.test((g.title || "") + (g.summary || ""));
+    }
+    if (mood === "brain") {
+      return g.category === "mbti" || g.category === "strategy" || g.category === "tool" || /심리|MBTI|계산|글자수/.test(g.title || "");
+    }
+    if (mood === "party") {
+      return /밸런스|N빵|점심|궁합|카오스|금고/.test(g.title || "") || (g.tags || []).some((t) => /단톡방|회식|친구|팩폭/.test(t));
+    }
+    return true;
+  }
 
   function visibleGames() {
     return HIDE_SOON_GAMES ? games.filter((g) => g.status === "live") : games;
@@ -443,10 +617,12 @@
 
   function renderGames() {
     const played = getPlayedIds();
+    const favs = getFavoriteIds();
     const q = searchQuery.trim().toLowerCase();
     let list = visibleGames().filter((g) => {
       const catMatch = matchesCategory(g, activeCategory);
       if (!catMatch) return false;
+      if (activeMood && !matchesMood(g, activeMood)) return false;
       if (!q) return true;
       return (
         (g.title || "").toLowerCase().includes(q) ||
@@ -461,6 +637,9 @@
       const bLive = b.status === "live" ? 1 : 0;
       if (aLive !== bLive) return bLive - aLive;
       if (activeSort === "popular") {
+        const aPlays = gamePlayCounts[a.id] || 0;
+        const bPlays = gamePlayCounts[b.id] || 0;
+        if (bPlays !== aPlays) return bPlays - aPlays;
         return (b.popularity || 0) - (a.popularity || 0);
       }
       return String(b.releasedAt).localeCompare(String(a.releasedAt));
@@ -468,7 +647,11 @@
 
     if (list.length === 0) {
       updateFilterStatus(0);
-      el.gamesGrid.innerHTML = `<div class="empty-state">🔍 '${searchQuery}'에 맞는 게임이나 AI 앱을 찾지 못했어요.</div>`;
+      const emptyMsg =
+        activeMood === "favorites"
+          ? "⭐ 아직 즐겨찾기한 스낵이 없어요. 마음에 드는 카드의 별(★)을 눌러 담아보세요!"
+          : `🔍 '${searchQuery || activeMood}'에 맞는 게임이나 AI 앱을 찾지 못했어요.`;
+      el.gamesGrid.innerHTML = `<div class="empty-state">${escapeHtml(emptyMsg)}</div>`;
       return;
     }
 
@@ -478,13 +661,19 @@
       .map((g) => {
         const isLive = g.status === "live";
         const isPlayed = played.includes(g.id);
+        const isFav = favs.includes(g.id);
         const badgeClass =
           g.badge === "BEST" ? "badge-best" : g.badge === "NEW" ? "badge-new" : "badge-soon";
         const illusSvg = (window.GAME_ILLUSTRATIONS && window.GAME_ILLUSTRATIONS[g.id]) || "";
         const catClass = g.category === "ai" ? "card-cat card-cat-ai" : "card-cat";
+        const kindClass = g.category === "tool" ? "is-tool" : g.category === "ai" ? "is-ai" : "is-game";
+        const ctaLabel = g.category === "tool" ? "사용하기 ▶" : "바로 플레이 ▶";
+        const tagsHtml = (g.tags || [])
+          .map((t) => `<button type="button" class="card-tag-btn" data-tag-filter="${escapeHtml(t)}">${escapeHtml(t)}</button>`)
+          .join(" ");
 
         return `
-        <article class="game-card ${isLive ? "" : "is-soon"}">
+        <article class="game-card ${kindClass} ${isLive ? "" : "is-soon"}">
           <div class="card-thumb thumb-${g.thumbTheme || "amber"}">
             ${
               illusSvg
@@ -494,19 +683,21 @@
             <div class="thumb-scrim"></div>
             <span class="thumb-badge ${badgeClass}">${g.badge}</span>
             ${isPlayed ? `<span class="thumb-played-mark">✓ 정복 완료</span>` : ""}
+            <button type="button" class="card-fav-btn ${isFav ? "is-fav" : ""}" data-fav-id="${escapeHtml(g.id)}" title="${isFav ? "즐겨찾기 해제" : "즐겨찾기 추가"}" aria-label="${escapeHtml(g.title)} 즐겨찾기">${isFav ? "★" : "☆"}</button>
           </div>
           <div class="card-body">
             <div class="${catClass}">${g.categoryLabel}</div>
             <h3 class="card-title">${g.title}</h3>
             <p class="card-summary">${g.summary}</p>
-            <div class="card-meta">⏱ ${g.playTime} · ${(g.tags || []).join(" ")}</div>
+            <div class="card-meta">⏱ ${g.playTime} · ${tagsHtml}</div>
             ${
               isLive
                 ? `<div class="card-actions">
-                    <a href="${g.url}" class="card-btn card-btn-live" data-play-id="${g.id}">지금 바로 플레이 ▶</a>
-                    <button type="button" class="card-share-btn" data-share-id="${g.id}" data-share-title="${g.title}" data-share-url="${g.url}" title="링크 복사 및 공유">🔗</button>
+                    <a href="${g.url}" class="card-btn card-btn-live" data-play-id="${g.id}">${ctaLabel}</a>
+                    <button type="button" class="card-info-btn" data-preview-id="${escapeHtml(g.id)}" title="세계관·공략 팁 미리보기" aria-label="${escapeHtml(g.title)} 공략 미리보기">ℹ️</button>
+                    <button type="button" class="card-share-btn" data-share-id="${g.id}" data-share-title="${escapeHtml(g.title)}" data-share-url="${g.url}" title="링크 복사 및 공유" aria-label="${escapeHtml(g.title)} 공유하기">🔗</button>
                   </div>`
-                : `<button type="button" class="card-btn card-btn-soon" data-soon-title="${g.title}">출시 준비중 (알림 신청)</button>`
+                : `<button type="button" class="card-btn card-btn-soon" data-soon-title="${escapeHtml(g.title)}">출시 준비중 (알림 신청)</button>`
             }
           </div>
         </article>`;
@@ -518,6 +709,32 @@
         const id = link.dataset.playId;
         recordPlayed(id);
         track("portal_play_click", { game_id: id, source: "grid" });
+      });
+    });
+
+    el.gamesGrid.querySelectorAll("[data-fav-id]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleFavorite(btn.dataset.favId);
+      });
+    });
+
+    el.gamesGrid.querySelectorAll("[data-preview-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openQuickPreview(btn.dataset.previewId);
+      });
+    });
+
+    el.gamesGrid.querySelectorAll("[data-tag-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tag = btn.dataset.tagFilter || "";
+        if (!el.searchInput) return;
+        el.searchInput.value = tag;
+        searchQuery = tag;
+        if (el.searchClearBtn) el.searchClearBtn.hidden = false;
+        renderGames();
+        scrollToFilterBar();
       });
     });
 
@@ -547,6 +764,27 @@
         el.modalOverlay.classList.remove("hidden");
       });
     });
+
+    // 데스크톱 3D 틸트 & 커서 스포트라이트 글로우
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isFinePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+    if (!prefersReduced && isFinePointer) {
+      el.gamesGrid.querySelectorAll(".game-card").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rx = ((y / rect.height) - 0.5) * -5;
+          const ry = ((x / rect.width) - 0.5) * 5;
+          card.style.setProperty("--mx", `${x}px`);
+          card.style.setProperty("--my", `${y}px`);
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.transform = "";
+        });
+      });
+    }
   }
 
   function renderGuides() {
@@ -565,10 +803,16 @@
     el.guideAccordion.innerHTML = guided
       .map((g, idx) => {
         const guideUrl = GUIDE_URL_MAP[g.id];
+        const tipHeading =
+          g.category === "tool"
+            ? "기능 소개 &amp; 사용 팁"
+            : g.category === "ai"
+            ? "서비스 소개 &amp; 활용 팁"
+            : "세계관 &amp; 공략 팁";
         return `
       <div class="acc-item ${idx === 0 ? "open" : ""}">
         <button type="button" class="acc-trigger">
-          <span>${g.thumbEmoji} ${g.title} — 세계관 &amp; 공략 팁</span>
+          <span>${g.thumbEmoji} ${g.title} — ${tipHeading}</span>
           <span>${idx === 0 ? "▲" : "▼"}</span>
         </button>
         <div class="acc-panel">
@@ -603,23 +847,26 @@
     return Math.floor((Date.now() + 9 * 60 * 60 * 1000) / 86400000);
   }
 
-  // 매일(KST 자정 기준) 히어로의 '오늘의 추천 스낵'이 바뀌어 재방문할 이유를 만듭니다.
-  function renderDailyHero() {
-    const candidates = games
-      .filter((g) => g.status === "live" && g.url && g.category !== "tool" && g.category !== "ai")
-      .sort((a, b) => String(a.id).localeCompare(String(b.id)));
-    if (candidates.length === 0) return;
-    const pick = candidates[getKstDayIndex() % candidates.length];
+  function renderHeroSlide(idx) {
+    if (heroSlides.length === 0) return;
+    heroSlideIdx = ((idx % heroSlides.length) + heroSlides.length) % heroSlides.length;
+    const pick = heroSlides[heroSlideIdx];
 
-    const badge = document.querySelector(".hero-badge");
+    const badge = document.getElementById("heroBadge") || document.querySelector(".hero-badge");
     const title = document.getElementById("heroTitle");
     const desc = document.getElementById("heroDesc");
-    const meta = document.querySelector(".hero-meta");
+    const meta = document.getElementById("heroMeta") || document.querySelector(".hero-meta");
     const art = document.getElementById("heroArtContainer");
+    const previewBtn = document.getElementById("heroPreviewBtn");
     const kstNow = new Date(Date.now() + 9 * 60 * 60 * 1000);
     const dateLabel = `${kstNow.getUTCMonth() + 1}/${kstNow.getUTCDate()}`;
 
-    if (badge) badge.textContent = `오늘의 추천 스낵 🔥 ${dateLabel}`;
+    if (badge) {
+      badge.textContent =
+        heroSlideIdx === 0
+          ? `오늘의 추천 스낵 🔥 ${dateLabel}`
+          : `인기 추천 #${heroSlideIdx + 1} · ${pick.categoryLabel || "스낵"}`;
+    }
     if (title) title.textContent = pick.title;
     if (desc) desc.textContent = `"${pick.summary}"`;
     if (meta) {
@@ -627,12 +874,80 @@
     }
     el.heroPlayBtn.href = pick.url;
     el.heroPlayBtn.dataset.gameId = pick.id;
+    if (previewBtn) previewBtn.dataset.gameId = pick.id;
     if (art) {
       const svg = window.GAME_ILLUSTRATIONS && window.GAME_ILLUSTRATIONS[pick.id];
       art.innerHTML = svg
         ? svg
         : `<div class="art-glow"></div><span class="art-emoji">${escapeHtml(pick.thumbEmoji || "🎮")}</span><span class="art-label">${escapeHtml(pick.thumbSub || "K-SNACK")}</span>`;
     }
+
+    const dotsWrap = document.getElementById("heroDots");
+    if (dotsWrap) {
+      dotsWrap.querySelectorAll(".hero-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === heroSlideIdx);
+      });
+    }
+  }
+
+  // 매일(KST 자정 기준) 히어로의 '오늘의 추천 스낵'이 바뀌고, 4종 캐러셀로 탐색할 수 있습니다.
+  function renderDailyHero() {
+    const candidates = games
+      .filter((g) => g.status === "live" && g.url && g.category !== "tool" && g.category !== "ai")
+      .sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+    if (candidates.length === 0) return;
+
+    const dailyIdx = getKstDayIndex() % candidates.length;
+    const dailyPick = candidates[dailyIdx];
+    const rest = candidates.filter((g) => g.id !== dailyPick.id).slice(0, 3);
+    heroSlides = [dailyPick, ...rest];
+
+    const dotsWrap = document.getElementById("heroDots");
+    if (dotsWrap) {
+      dotsWrap.innerHTML = heroSlides
+        .map((_, i) => `<button type="button" class="hero-dot ${i === 0 ? "active" : ""}" data-hero-dot="${i}" aria-label="추천 ${i + 1}번 보기"></button>`)
+        .join("");
+      dotsWrap.querySelectorAll("[data-hero-dot]").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          renderHeroSlide(Number(dot.dataset.heroDot || 0));
+        });
+      });
+    }
+
+    const prevBtn = document.getElementById("heroPrevBtn");
+    const nextBtn = document.getElementById("heroNextBtn");
+    if (prevBtn) prevBtn.addEventListener("click", () => renderHeroSlide(heroSlideIdx - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => renderHeroSlide(heroSlideIdx + 1));
+
+    const previewBtn = document.getElementById("heroPreviewBtn");
+    if (previewBtn) {
+      previewBtn.addEventListener("click", () => {
+        const id = previewBtn.dataset.gameId || (heroSlides[heroSlideIdx] && heroSlides[heroSlideIdx].id);
+        if (id) openQuickPreview(id);
+      });
+    }
+
+    const heroSection = document.getElementById("heroSection");
+    if (heroAutoTimer) clearInterval(heroAutoTimer);
+    if (heroSlides.length > 1) {
+      heroAutoTimer = setInterval(() => {
+        if (document.visibilityState === "visible") renderHeroSlide(heroSlideIdx + 1);
+      }, 6500);
+      if (heroSection) {
+        heroSection.addEventListener("mouseenter", () => {
+          if (heroAutoTimer) { clearInterval(heroAutoTimer); heroAutoTimer = null; }
+        });
+        heroSection.addEventListener("mouseleave", () => {
+          if (!heroAutoTimer) {
+            heroAutoTimer = setInterval(() => {
+              if (document.visibilityState === "visible") renderHeroSlide(heroSlideIdx + 1);
+            }, 6500);
+          }
+        });
+      }
+    }
+
+    renderHeroSlide(0);
   }
 
   // 최근 3일 안에 하던 게임이 있으면 '이어하기' 바로가기를 보여줍니다.
@@ -687,7 +1002,7 @@
     applyTheme(savedTheme);
 
     try {
-      const res = await fetch("./games.json");
+      const res = await fetch("./games.json?v=20261203-2", { cache: "no-store" });
       if (!res.ok) throw new Error("fetch failed");
       games = await res.json();
     } catch (_) {
@@ -722,17 +1037,26 @@
     }, 60000);
   }
 
+  const MOOD_LABELS = {
+    commute: "출퇴근 3분 컷",
+    office: "K-직장인 과몰입",
+    brain: "두뇌·심리 테스트",
+    party: "팩폭·내깃거리",
+    favorites: "내 즐겨찾기",
+  };
+
   function updateFilterStatus(count) {
     if (!el.filterStatus) return;
     const activePill = el.categoryPills.querySelector(".pill.active");
     const rawLabel = activePill
       ? activePill.textContent.replace(/\(\d+\)\s*$/, "").trim()
       : "전체";
+    const moodSuffix = activeMood && MOOD_LABELS[activeMood] ? ` · ${MOOD_LABELS[activeMood]}` : "";
     const q = searchQuery.trim();
     if (q) {
-      el.filterStatus.innerHTML = `${rawLabel} · '<strong>${q.replace(/</g, "&lt;")}</strong>' 검색 결과 <strong>${count}</strong>개`;
+      el.filterStatus.innerHTML = `${rawLabel}${moodSuffix} · '<strong>${q.replace(/</g, "&lt;")}</strong>' 검색 결과 <strong>${count}</strong>개`;
     } else {
-      el.filterStatus.innerHTML = `${rawLabel} · 총 <strong>${count}</strong>개`;
+      el.filterStatus.innerHTML = `${rawLabel}${moodSuffix} · 총 <strong>${count}</strong>개`;
     }
   }
 
@@ -745,8 +1069,8 @@
     window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   }
 
-  // 상단 대표 카테고리 '게임' / 'Tool(도구)' 버튼 클릭 시 해당 필터 + 필터 바 위치로 정확히 스크롤
-  document.querySelectorAll("[data-nav-cat='game'], [data-nav-cat='tool']").forEach((btn) => {
+  // 상단 대표 카테고리 '게임' / '서비스' / 'Tool(도구)' 버튼 클릭 시 해당 필터 + 필터 바 위치로 정확히 스크롤
+  document.querySelectorAll("[data-nav-cat='game'], [data-nav-cat='ai'], [data-nav-cat='tool']").forEach((btn) => {
     btn.addEventListener("click", () => {
       const cat = btn.dataset.navCat;
       const targetPill = el.categoryPills.querySelector(`[data-cat='${cat}']`);
@@ -768,9 +1092,22 @@
       });
       pill.classList.add("active");
       pill.setAttribute("aria-selected", "true");
+      if (activeCategory === "all" && activeMood) {
+        activeMood = "";
+        const chipsWrap = document.getElementById("moodChips");
+        const hintEl = document.getElementById("moodPickerHint");
+        if (chipsWrap) {
+          chipsWrap.querySelectorAll("[data-mood]").forEach((b) => b.classList.remove("active"));
+        }
+        if (hintEl) {
+          hintEl.textContent = "버튼을 누르면 맞춤 스낵만 골라드려요";
+        }
+      }
       document.querySelectorAll(".primary-nav-link").forEach((nav) => {
         if (activeCategory === "tool") {
           nav.classList.toggle("active", nav.dataset.navCat === "tool");
+        } else if (activeCategory === "ai") {
+          nav.classList.toggle("active", nav.dataset.navCat === "ai");
         } else if (activeCategory === "game" || activeCategory === "all") {
           nav.classList.toggle("active", nav.dataset.navCat === "game");
         }
@@ -779,6 +1116,13 @@
       track("portal_category_filter", { category: activeCategory });
     });
   });
+
+  // URL 쿼리(?cat=tool 등)로 진입 시 해당 카테고리 자동 활성화
+  const urlCat = new URLSearchParams(window.location.search).get("cat");
+  if (urlCat) {
+    const initialPill = el.categoryPills.querySelector(`[data-cat='${urlCat}']`);
+    if (initialPill) initialPill.click();
+  }
 
   if (el.searchInput) {
     el.searchInput.addEventListener("input", () => {
@@ -807,15 +1151,7 @@
 
   if (el.heroRandomBtn) {
     el.heroRandomBtn.addEventListener("click", () => {
-      const liveGames = games.filter((g) => g.status === "live" && g.url);
-      if (liveGames.length === 0) return;
-      const pick = liveGames[Math.floor(Math.random() * liveGames.length)];
-      recordPlayed(pick.id);
-      track("portal_random_pick", { game_id: pick.id });
-      showToast(`🎲 오늘의 픽: ${pick.thumbEmoji} ${pick.title}!`);
-      setTimeout(() => {
-        window.location.href = pick.url;
-      }, 700);
+      openRouletteAndSpin();
     });
   }
 
@@ -832,11 +1168,17 @@
     track("portal_theme_toggle", { theme: next });
   });
 
-  el.btnOpenModal.addEventListener("click", () => el.modalOverlay.classList.remove("hidden"));
-  el.btnCloseModal.addEventListener("click", () => el.modalOverlay.classList.add("hidden"));
-  el.modalOverlay.addEventListener("click", (e) => {
-    if (e.target === el.modalOverlay) el.modalOverlay.classList.add("hidden");
-  });
+  if (el.btnOpenModal && el.modalOverlay) {
+    el.btnOpenModal.addEventListener("click", () => el.modalOverlay.classList.remove("hidden"));
+  }
+  if (el.btnCloseModal && el.modalOverlay) {
+    el.btnCloseModal.addEventListener("click", () => el.modalOverlay.classList.add("hidden"));
+  }
+  if (el.modalOverlay) {
+    el.modalOverlay.addEventListener("click", (e) => {
+      if (e.target === el.modalOverlay) el.modalOverlay.classList.add("hidden");
+    });
+  }
 
   el.ideaForm.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -883,6 +1225,15 @@
     }
   });
 
+  let currentHubRankScope = "alltime";
+
+  function medalForRank(rank) {
+    if (rank === 1) return "🥇";
+    if (rank === 2) return "🥈";
+    if (rank === 3) return "🥉";
+    return `#${rank}`;
+  }
+
   function renderSnackPassHub() {
     const sdk = window.KSnackPass;
     if (!sdk) return;
@@ -894,8 +1245,10 @@
     if (hCoins) hCoins.textContent = `${p.coins.toLocaleString()} SC`;
 
     const avatar = document.getElementById("sphAvatar");
+    const titleBadge = document.getElementById("sphTitleBadge");
     const nick = document.getElementById("sphNickname");
     const lvLine = document.getElementById("sphLevelLine");
+    const loadoutLine = document.getElementById("sphLoadoutLine");
     const xpFill = document.getElementById("sphXpFill");
     const checkBtn = document.getElementById("sphCheckInBtn");
     const mCount = document.getElementById("sphMissionCount");
@@ -904,14 +1257,62 @@
     const rList = document.getElementById("sphRankList");
 
     if (avatar) avatar.textContent = p.badgeEmoji;
+    if (titleBadge) {
+      const rarity = (sdk.RARITY_META && p.equippedTitle && sdk.RARITY_META[p.equippedTitle.rarity]) || {
+        color: "#fbbf24",
+        bg: "rgba(245,158,11,0.14)",
+        border: "rgba(245,158,11,0.4)"
+      };
+      titleBadge.textContent = `${p.badgeEmoji} ${p.title}`;
+      titleBadge.style.color = rarity.color;
+      titleBadge.style.background = rarity.bg;
+      titleBadge.style.borderColor = rarity.border;
+    }
     if (nick) nick.textContent = p.nickname;
-    if (lvLine) lvLine.textContent = `Lv.${p.level} ${p.title} · 🪙 ${p.coins.toLocaleString()} SC · ${p.streak}일 연속`;
+    const myTier = p.skillTier || (sdk.getSkillTier ? sdk.getSkillTier(p.totalScore || 0) : { name: "언랭크", color: "#94a3b8" });
+    if (lvLine) lvLine.textContent = `${myTier.name} · Lv.${p.level} · 🪙 ${p.coins.toLocaleString()} SC · ✨ ${p.fragments || 0} 가루 · ${p.streak}일 연속`;
+    if (loadoutLine) {
+      const eqNames = (p.equippedItems || []).map((id) => {
+        const it = (sdk.SHOP_ITEMS || []).find((x) => x.id === id);
+        if (!it) return id;
+        const lv = (p.itemLevels && p.itemLevels[id]) || 0;
+        return `${it.emoji}${lv > 0 ? "+" + lv : ""}`;
+      });
+      const b = p.activeBonuses || { scPct: 0, xpPct: 0 };
+      const eqText = eqNames.length > 0 ? `장착 ${eqNames.join(" ")}` : "장착 슬롯 비어있음";
+      const unlockedLen = (p.unlockedTitles || []).length;
+      const totalTitles = (p.titleCatalog || []).length;
+      loadoutLine.textContent = `🏷️ 칭호 ${unlockedLen}/${totalTitles} · 🎒 ${eqText} · 버프 SC+${b.scPct}% XP+${b.xpPct}%`;
+    }
     if (xpFill) xpFill.style.width = `${Math.max(6, p.levelProgress)}%`;
     if (checkBtn) {
       checkBtn.disabled = p.checkedInToday;
       checkBtn.textContent = p.checkedInToday ? "출석 완료 ✓" : "📅 출석 +50 SC";
     }
     if (mCount) mCount.textContent = `${p.missionsDoneCount} / 3`;
+
+    const dockAvatar = document.getElementById("sphDockAvatar");
+    const dockLevel = document.getElementById("sphDockLevel");
+    const dockXpFill = document.getElementById("sphDockXpFill");
+    const dockCheckBtn = document.getElementById("sphDockCheckBtn");
+    const dockCheckBadge = document.getElementById("sphDockCheckBadge");
+    const dockMissionBadge = document.getElementById("sphDockMissionBadge");
+    if (dockAvatar) dockAvatar.textContent = p.badgeEmoji;
+    if (dockLevel) dockLevel.textContent = myTier.name;
+    if (dockXpFill) dockXpFill.style.width = `${Math.max(8, p.levelProgress)}%`;
+    if (dockCheckBtn) {
+      dockCheckBtn.disabled = p.checkedInToday;
+      dockCheckBtn.setAttribute("data-tooltip", p.checkedInToday ? "오늘 출석 완료!" : "오늘 출석 (+50 SC)");
+    }
+    if (dockCheckBadge) {
+      dockCheckBadge.textContent = p.checkedInToday ? "✓" : "+50";
+      dockCheckBadge.classList.toggle("is-pulse", !p.checkedInToday);
+      dockCheckBadge.classList.toggle("is-done", p.checkedInToday);
+    }
+    if (dockMissionBadge) {
+      dockMissionBadge.textContent = `${p.missionsDoneCount}/3`;
+      dockMissionBadge.classList.toggle("is-done", p.missionsDoneCount >= 3);
+    }
 
     if (mList) {
       mList.innerHTML = p.dailyMissions
@@ -940,47 +1341,89 @@
     }
 
     if (rList && rBadge) {
-      const board = sdk.getVirtualLeaderboard("portal");
-      rBadge.textContent = `${board.myRank}위 / ${board.totalCount}명`;
+      const board = sdk.getLeaderboard ? sdk.getLeaderboard(currentHubRankScope, "portal") : sdk.getVirtualLeaderboard("portal");
+      const boardTier = sdk.getSkillTier ? sdk.getSkillTier(board.myScore) : { name: "언랭크" };
+      rBadge.textContent = `${boardTier.name} · ${board.myRank}위 / ${board.totalCount}명`;
+      const dockRankBadge = document.getElementById("sphDockRankBadge");
+      if (dockRankBadge) {
+        dockRankBadge.textContent = `${board.myRank}위`;
+      }
+      const mRankText = document.getElementById("sphMobileRankText");
+      if (mRankText) {
+        mRankText.textContent = `${boardTier.name} · ${board.myRank}위 / ${board.totalCount}명 (${board.myScore.toLocaleString()}점)`;
+      }
       const top4 = board.list.slice(0, 4);
       const meRow = board.list[board.myRank - 1];
       const rows = top4.some((r) => r.isMe) ? top4 : [...top4.slice(0, 3), meRow];
       rList.innerHTML = rows
         .filter(Boolean)
         .map(
-          (r) => `
+          (r) => {
+            const rTier = sdk.getSkillTier ? sdk.getSkillTier(r.score) : { name: `Lv.${r.level}`, color: "#94a3b8" };
+            return `
           <div class="sph-r-row ${r.isMe ? "me" : ""}">
-            <span>#${r.rank} ${escapeHtml(r.emoji)} ${escapeHtml(r.nickname)}${r.isMe ? " (나)" : ""}</span>
-            <span style="color:var(--amber-light)">${r.score.toLocaleString()}점</span>
+            <span class="sph-r-name">${medalForRank(r.rank)} ${escapeHtml(r.emoji)} <span class="sph-r-lv" style="color:${rTier.color}">${escapeHtml(rTier.name)}</span> ${escapeHtml(r.nickname)}${r.isMe ? " (나)" : ""}</span>
+            <span style="color:var(--amber-light);flex:none">${r.score.toLocaleString()}점</span>
           </div>
-        `
+        `;
+          }
         )
         .join("");
     }
   }
 
-  async function loadLiveTicker() {
+  function renderTickerFromBoard(data) {
     const trackEl = document.getElementById("snackTickerTrack");
     if (!trackEl) return;
-    const fallback = [
-      "🔥 [Lv.5 탕비실 실세] 판교 개발자 #21님이 오늘의 3단 콤보 올클리어! (+300 SC)",
-      "⚡ [Lv.3 월급루팡] 여의도 막내 #88님이 《오늘도 한탕주의》 14,200점 신기록 달성!",
-      "💸 [Lv.7 야근 브레이커] 성수동 팝업러 #04님이 《대한민국 인생 시뮬레이터》 재벌 엔딩 해금!",
-      "🎲 [Lv.4 간식 헌터] 강남역 지박령 #19님이 《단톡방 용병단》 10강 신화 소환 성공!"
-    ];
-    let items = fallback;
+    const rawTicker = data && Array.isArray(data.ticker) ? data.ticker : [];
+    if (rawTicker.length === 0) {
+      const emptyMsg = "📡 아직 오늘의 첫 기록이 없습니다. 게임을 플레이하고 실시간 전광판의 첫 주인공이 되어보세요!";
+      trackEl.innerHTML = `<span>${emptyMsg}</span><span>${emptyMsg}</span>`;
+      return;
+    }
+
+    const formatAge = (ts) => {
+      if (!ts) return "";
+      const diff = Math.max(0, Math.floor((Date.now() - Number(ts)) / 1000));
+      if (diff < 60) return "방금 전";
+      if (diff < 3600) return `${Math.floor(diff / 60)}분 전`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)}시간 전`;
+      return `${Math.floor(diff / 86400)}일 전`;
+    };
+
+    const html = rawTicker
+      .slice(0, 12)
+      .map((t) => {
+        const age = formatAge(t.at);
+        let line = String(t.line || "");
+        if (games.length > 0) {
+          line = line.replace(/《([a-z0-9-]+)》/gi, (m, slug) => {
+            const found = games.find((g) => g.id === slug);
+            return found ? `《${found.title.split(/[:(]/)[0].trim()}》` : m;
+          });
+        }
+        return `<span>${escapeHtml(line)}${age ? ` <em class="ticker-time">${escapeHtml(age)}</em>` : ""}</span>`;
+      })
+      .join("");
+    trackEl.innerHTML = html + html;
+  }
+
+  async function loadLiveTicker(force = false) {
+    const sdk = window.KSnackPass;
+    if (sdk && typeof sdk.fetchLiveBoard === "function") {
+      const data = await sdk.fetchLiveBoard(force);
+      if (data) {
+        renderTickerFromBoard(data);
+        return;
+      }
+    }
     try {
       const res = await fetch("/api/snack-board", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
-        if (data && Array.isArray(data.ticker) && data.ticker.length > 0) {
-          const liveLines = data.ticker.slice(0, 8).map((t) => t.line);
-          items = [...liveLines, ...fallback.slice(0, Math.max(0, 4 - liveLines.length))];
-        }
+        renderTickerFromBoard(data);
       }
     } catch (_) {}
-    const html = items.map((line) => `<span>${escapeHtml(line)}</span>`).join("");
-    trackEl.innerHTML = html + html;
   }
 
   function wireSnackPassEvents() {
@@ -989,11 +1432,17 @@
     const openBtn = document.getElementById("btnOpenSnackRoom");
     const editBtn = document.getElementById("sphEditNickBtn");
     const checkBtn = document.getElementById("sphCheckInBtn");
+    const titleBadgeBtn = document.getElementById("sphTitleBadge");
+    const titlesBtn = document.getElementById("sphOpenTitlesBtn");
+    const bagBtn = document.getElementById("sphOpenBagBtn");
     const shopBtn = document.getElementById("sphOpenShopBtn");
     const saveBtn = document.getElementById("sphOpenSaveBtn");
     const chBtn = document.getElementById("sphChallengeBtn");
 
     if (openBtn) openBtn.addEventListener("click", () => sdk.openSnackRoom("missions"));
+    if (titleBadgeBtn) titleBadgeBtn.addEventListener("click", () => sdk.openSnackRoom("titles"));
+    if (titlesBtn) titlesBtn.addEventListener("click", () => sdk.openSnackRoom("titles"));
+    if (bagBtn) bagBtn.addEventListener("click", () => sdk.openSnackRoom("inventory"));
     if (editBtn) {
       editBtn.addEventListener("click", () => {
         const cur = sdk.getProfile().nickname;
@@ -1006,7 +1455,7 @@
     if (saveBtn) saveBtn.addEventListener("click", () => sdk.openSnackRoom("save"));
     if (chBtn) {
       chBtn.addEventListener("click", () => {
-        const board = sdk.getVirtualLeaderboard("portal");
+        const board = sdk.getLeaderboard ? sdk.getLeaderboard(currentHubRankScope, "portal") : sdk.getVirtualLeaderboard("portal");
         const url = sdk.createChallengeUrl("portal", board.myScore);
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).catch(() => {});
@@ -1015,14 +1464,929 @@
       });
     }
 
+    const fullRankBtn = document.getElementById("sphOpenFullRankBtn");
+    if (fullRankBtn) {
+      fullRankBtn.addEventListener("click", () => sdk.openSnackRoom("ranking"));
+    }
+    const mobileRankBtn = document.getElementById("sphMobileRankBtn");
+    if (mobileRankBtn) {
+      mobileRankBtn.addEventListener("click", () => sdk.openSnackRoom("ranking"));
+    }
+
+    // 미니멀 아이콘 독 퀵 액션 바인딩
+    const dockCheckBtn = document.getElementById("sphDockCheckBtn");
+    const dockTitlesBtn = document.getElementById("sphDockTitlesBtn");
+    const dockBagBtn = document.getElementById("sphDockBagBtn");
+    const dockShopBtn = document.getElementById("sphDockShopBtn");
+    const dockSaveBtn = document.getElementById("sphDockSaveBtn");
+    const dockChallengeBtn = document.getElementById("sphDockChallengeBtn");
+    if (dockCheckBtn) dockCheckBtn.addEventListener("click", () => sdk.checkInDaily());
+    if (dockTitlesBtn) dockTitlesBtn.addEventListener("click", () => sdk.openSnackRoom("titles"));
+    if (dockBagBtn) dockBagBtn.addEventListener("click", () => sdk.openSnackRoom("inventory"));
+    if (dockShopBtn) dockShopBtn.addEventListener("click", () => sdk.openSnackRoom("shop"));
+    if (dockSaveBtn) dockSaveBtn.addEventListener("click", () => sdk.openSnackRoom("save"));
+    if (dockChallengeBtn && chBtn) dockChallengeBtn.addEventListener("click", () => chBtn.click());
+
+    // 확장 패널 토글 (프로필 / 오늘의 챌린지 / 실시간 랭킹)
+    const expandDrawer = document.getElementById("sphExpandDrawer");
+    const toggleBtns = document.querySelectorAll("[data-sph-toggle]");
+    const panelCards = document.querySelectorAll("[data-sph-card]");
+    let activePanel = null;
+
+    const setActivePanel = (nextName) => {
+      activePanel = nextName || null;
+      if (expandDrawer) expandDrawer.hidden = !activePanel;
+      panelCards.forEach((card) => {
+        card.hidden = card.getAttribute("data-sph-card") !== activePanel;
+      });
+      toggleBtns.forEach((btn) => {
+        const isOn = btn.getAttribute("data-sph-toggle") === activePanel;
+        btn.classList.toggle("is-active", isOn);
+        btn.setAttribute("aria-expanded", isOn ? "true" : "false");
+      });
+    };
+
+    toggleBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-sph-toggle");
+        setActivePanel(activePanel === target ? null : target);
+      });
+    });
+
+    document.querySelectorAll("[data-sph-close]").forEach((btn) => {
+      btn.addEventListener("click", () => setActivePanel(null));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && activePanel) {
+        setActivePanel(null);
+      }
+    });
+
+    document.querySelectorAll("[data-hub-rank-scope]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentHubRankScope = btn.getAttribute("data-hub-rank-scope") || "alltime";
+        document.querySelectorAll("[data-hub-rank-scope]").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+        renderSnackPassHub();
+      });
+    });
+
     window.addEventListener("ksnack:pass-updated", () => {
       renderSnackPassHub();
       renderSnackDex();
     });
+
+    window.addEventListener("ksnack:board-updated", (e) => {
+      if (e && e.detail) renderTickerFromBoard(e.detail);
+      renderSnackPassHub();
+    });
+
     renderSnackPassHub();
-    loadLiveTicker();
+    loadLiveTicker(true);
+
+    setInterval(() => {
+      if (document.visibilityState === "visible") {
+        loadLiveTicker(true);
+      }
+    }, 20000);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        loadLiveTicker(false);
+      }
+    });
   }
 
+  // ===== 1. 퀵 프리뷰 & 공략 모달 =====
+  const GUIDE_URL_MAP_QP = {
+    "korea-life-sim": "/guides/korea-life-sim",
+    "kakao-luck-defense": "/guides/kakao-luck-defense",
+    "mbti-survival-game": "/guides/mbti-survival",
+    "trade-game": "/guides/trade-game",
+    "battery-run-game": "/guides/exit-stamp",
+    "lunch-battle-game": "/guides/lunch-battle",
+    "balance-game": "/guides/balance-game",
+    "vault-king": "/guides/vault-king",
+    "mbti-match": "/guides/mbti-match",
+  };
+
+  function openQuickPreview(gameId) {
+    const g = games.find((x) => x.id === gameId);
+    const overlay = document.getElementById("quickPreviewOverlay");
+    if (!g || !overlay) return;
+
+    const emojiEl = document.getElementById("qpEmoji");
+    const catEl = document.getElementById("qpCatBadge");
+    const titleEl = document.getElementById("qpTitle");
+    const sumEl = document.getElementById("qpSummary");
+    const worldEl = document.getElementById("qpWorldview");
+    const tipsWrap = document.getElementById("qpTipsWrap");
+    const tipsList = document.getElementById("qpTipsList");
+    const tagsEl = document.getElementById("qpTags");
+    const playBtn = document.getElementById("qpPlayBtn");
+    const guideBtn = document.getElementById("qpGuideBtn");
+    const favBtn = document.getElementById("qpFavBtn");
+
+    if (emojiEl) emojiEl.textContent = g.thumbEmoji || "🎮";
+    if (catEl) catEl.textContent = `${g.categoryLabel || "스낵"} · ⏱ ${g.playTime || "5분"}`;
+    if (titleEl) titleEl.textContent = g.title;
+    if (sumEl) sumEl.textContent = g.summary || "";
+
+    const guide = g.guide || {};
+    if (worldEl) {
+      worldEl.textContent = guide.worldview || g.summary || "";
+      worldEl.classList.toggle("hidden", !guide.worldview);
+    }
+    if (tipsWrap && tipsList) {
+      const tips = Array.isArray(guide.tips) ? guide.tips : [];
+      tipsWrap.classList.toggle("hidden", tips.length === 0);
+      tipsList.innerHTML = tips.map((t) => `<li>${escapeHtml(t)}</li>`).join("");
+    }
+    if (tagsEl) {
+      tagsEl.innerHTML = (g.tags || []).map((t) => `<span class="qp-tag">${escapeHtml(t)}</span>`).join("");
+    }
+    if (playBtn) {
+      playBtn.href = g.url || "#";
+      playBtn.textContent = g.category === "tool" ? "바로 사용하기 ▶" : "지금 바로 플레이 ▶";
+      playBtn.onclick = () => {
+        recordPlayed(g.id);
+        track("portal_play_click", { game_id: g.id, source: "quick_preview" });
+      };
+    }
+    if (guideBtn) {
+      const gUrl = GUIDE_URL_MAP_QP[g.id];
+      guideBtn.classList.toggle("hidden", !gUrl);
+      if (gUrl) guideBtn.href = gUrl;
+    }
+    if (favBtn) {
+      const syncFavLabel = () => {
+        const isFav = getFavoriteIds().includes(g.id);
+        favBtn.textContent = isFav ? "★ 즐겨찾기됨" : "☆ 즐겨찾기";
+      };
+      syncFavLabel();
+      favBtn.onclick = () => {
+        toggleFavorite(g.id);
+        syncFavLabel();
+      };
+    }
+
+    overlay.classList.remove("hidden");
+    track("portal_quick_preview", { game_id: g.id });
+  }
+
+  function wireQuickPreview() {
+    const overlay = document.getElementById("quickPreviewOverlay");
+    const closeBtn = document.getElementById("btnCloseQuickPreview");
+    if (!overlay) return;
+    if (closeBtn) closeBtn.addEventListener("click", () => overlay.classList.add("hidden"));
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) overlay.classList.add("hidden");
+    });
+  }
+
+  // ===== 2. 도파민 랜덤 룰렛 =====
+  let rouletteTimer = null;
+  function openRouletteAndSpin() {
+    const overlay = document.getElementById("rouletteOverlay");
+    const stage = document.getElementById("rouletteStage");
+    const emojiEl = document.getElementById("rouletteEmoji");
+    const titleEl = document.getElementById("rouletteTitle");
+    const subEl = document.getElementById("rouletteSub");
+    const playBtn = document.getElementById("roulettePlayBtn");
+    const spinBtn = document.getElementById("rouletteSpinBtn");
+    const pool = games.filter((g) => g.status === "live" && g.url);
+    if (!overlay || pool.length === 0) return;
+
+    overlay.classList.remove("hidden");
+    if (rouletteTimer) clearInterval(rouletteTimer);
+    if (stage) stage.classList.add("spinning");
+    if (playBtn) playBtn.classList.add("hidden");
+    if (spinBtn) spinBtn.disabled = true;
+
+    let ticks = 0;
+    const maxTicks = 12;
+    rouletteTimer = setInterval(() => {
+      const sample = pool[Math.floor(Math.random() * pool.length)];
+      if (emojiEl) emojiEl.textContent = sample.thumbEmoji || "🎮";
+      if (titleEl) titleEl.textContent = sample.title.split(/[:(]/)[0].trim();
+      if (subEl) subEl.textContent = `${sample.categoryLabel || "스낵"} · ${sample.playTime || "5분"}`;
+      ticks += 1;
+
+      if (ticks >= maxTicks) {
+        clearInterval(rouletteTimer);
+        rouletteTimer = null;
+        const winner = pool[Math.floor(Math.random() * pool.length)];
+        if (stage) stage.classList.remove("spinning");
+        if (emojiEl) emojiEl.textContent = winner.thumbEmoji || "🎉";
+        if (titleEl) titleEl.textContent = `🎉 ${winner.title}`;
+        if (subEl) subEl.textContent = winner.summary || "";
+        if (playBtn) {
+          playBtn.href = winner.url;
+          playBtn.classList.remove("hidden");
+          playBtn.onclick = () => {
+            recordPlayed(winner.id);
+            track("portal_random_pick", { game_id: winner.id });
+          };
+        }
+        if (spinBtn) spinBtn.disabled = false;
+      }
+    }, 65);
+  }
+
+  function wireRouletteModal() {
+    const overlay = document.getElementById("rouletteOverlay");
+    const closeBtn = document.getElementById("btnCloseRoulette");
+    const spinBtn = document.getElementById("rouletteSpinBtn");
+    if (!overlay) return;
+    if (closeBtn) closeBtn.addEventListener("click", () => overlay.classList.add("hidden"));
+    if (spinBtn) spinBtn.addEventListener("click", openRouletteAndSpin);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) overlay.classList.add("hidden");
+    });
+  }
+
+  // ===== 3. 상황별 무드 피커 =====
+  function wireMoodPicker() {
+    const chipsWrap = document.getElementById("moodChips");
+    const hintEl = document.getElementById("moodPickerHint");
+    if (!chipsWrap) return;
+    updateFavBadge();
+
+    const MOOD_HINTS = {
+      commute: "🚇 지하철·버스에서 가볍게 한 판! 초고속 스낵만 모았어요.",
+      office: "💼 K-직장인 현실 공감! 유쾌한 생존 게임 모음",
+      brain: "🧠 심리·MBTI·두뇌 자극 & 스마트 생활 툴 모음",
+      party: "😂 친구·동료와 단톡방에 공유하기 좋은 팩폭·내기 게임",
+      favorites: "⭐ 내가 별표(★)로 찜해둔 나만의 스낵 모음",
+    };
+
+    chipsWrap.querySelectorAll("[data-mood]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mood = btn.dataset.mood || "";
+        activeMood = activeMood === mood ? "" : mood;
+        chipsWrap.querySelectorAll("[data-mood]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.mood === activeMood);
+        });
+        if (hintEl) {
+          hintEl.textContent = activeMood ? MOOD_HINTS[activeMood] : "버튼을 누르면 맞춤 스낵만 골라드려요";
+        }
+        renderGames();
+        track("portal_mood_filter", { mood: activeMood || "reset" });
+      });
+    });
+  }
+
+  // ===== 4. 커맨드 팔레트 (Ctrl+K / Cmd+K 빠른 검색) =====
+  let liveTrendsCache = null;
+  function wireCommandPalette() {
+    const overlay = document.getElementById("cmdPaletteOverlay");
+    const openBtn = document.getElementById("btnOpenCmdPalette");
+    const closeBtn = document.getElementById("btnCloseCmdPalette");
+    const input = document.getElementById("cmdPaletteInput");
+    const resultsEl = document.getElementById("cmdPaletteResults");
+    if (!overlay || !input || !resultsEl) return;
+
+    let selectedIdx = 0;
+    let currentItems = [];
+
+    const renderResults = (query) => {
+      const q = String(query || "").trim().toLowerCase();
+      const items = [];
+
+      games
+        .filter((g) => g.status === "live" && g.url)
+        .forEach((g) => {
+          const hay = `${g.title} ${g.summary} ${g.categoryLabel} ${(g.tags || []).join(" ")}`.toLowerCase();
+          if (!q || hay.includes(q)) {
+            items.push({
+              emoji: g.thumbEmoji || "🎮",
+              title: g.title,
+              sub: `${g.categoryLabel} · ⏱ ${g.playTime}`,
+              badge: g.category === "tool" ? "툴" : "플레이",
+              href: g.url,
+              id: g.id,
+            });
+          }
+        });
+
+      if (liveTrendsCache && Array.isArray(liveTrendsCache.integratedTop10)) {
+        liveTrendsCache.integratedTop10.forEach((t) => {
+          if (!q || (t.keyword || "").toLowerCase().includes(q)) {
+            items.push({
+              emoji: "🔥",
+              title: `실검 #${t.integratedRank} ${t.keyword}`,
+              sub: t.whyNow || "실시간 검색어 Top 10",
+              badge: "실검",
+              href: "/trends",
+            });
+          }
+        });
+      }
+
+      currentItems = items.slice(0, 12);
+      selectedIdx = 0;
+
+      if (currentItems.length === 0) {
+        resultsEl.innerHTML = `<div class="lpr-skeleton">검색 결과가 없습니다. 다른 키워드를 입력해 보세요.</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = currentItems
+        .map(
+          (item, idx) => `
+          <a href="${escapeHtml(item.href)}" class="cmd-item ${idx === 0 ? "active" : ""}" data-cmd-idx="${idx}">
+            <div class="cmd-item-left">
+              <span class="cmd-item-emoji">${escapeHtml(item.emoji)}</span>
+              <div style="min-width:0">
+                <span class="cmd-item-title">${escapeHtml(item.title)}</span>
+                <span class="cmd-item-sub">${escapeHtml(item.sub)}</span>
+              </div>
+            </div>
+            <span class="cmd-item-badge">${escapeHtml(item.badge)}</span>
+          </a>`
+        )
+        .join("");
+    };
+
+    const openPalette = () => {
+      overlay.classList.remove("hidden");
+      input.value = "";
+      renderResults("");
+      setTimeout(() => input.focus(), 20);
+      track("portal_cmd_palette_open", {});
+    };
+
+    const closePalette = () => overlay.classList.add("hidden");
+
+    if (openBtn) openBtn.addEventListener("click", openPalette);
+    if (closeBtn) closeBtn.addEventListener("click", closePalette);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closePalette();
+    });
+
+    input.addEventListener("input", () => renderResults(input.value));
+    input.addEventListener("keydown", (e) => {
+      if (currentItems.length === 0) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        selectedIdx = (selectedIdx + 1) % currentItems.length;
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        selectedIdx = (selectedIdx - 1 + currentItems.length) % currentItems.length;
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const picked = currentItems[selectedIdx];
+        if (picked && picked.href) {
+          if (picked.id) recordPlayed(picked.id);
+          window.location.href = picked.href;
+        }
+        return;
+      } else {
+        return;
+      }
+      resultsEl.querySelectorAll(".cmd-item").forEach((node, i) => {
+        node.classList.toggle("active", i === selectedIdx);
+        if (i === selectedIdx) node.scrollIntoView({ block: "nearest" });
+      });
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (overlay.classList.contains("hidden")) openPalette();
+        else closePalette();
+      } else if (e.key === "Escape") {
+        ["modalOverlay", "cmdPaletteOverlay", "quickPreviewOverlay", "rouletteOverlay"].forEach((id) => {
+          const m = document.getElementById(id);
+          if (m && !m.classList.contains("hidden")) m.classList.add("hidden");
+        });
+      }
+    });
+
+    const dockCmd = document.getElementById("dockCmdBtn");
+    if (dockCmd) dockCmd.addEventListener("click", openPalette);
+  }
+
+  // ===== 5. 스크롤 진행도 바 & 플로팅 퀵 독 =====
+  function wireScrollAndDock() {
+    const bar = document.getElementById("scrollProgressBar");
+    const topBtn = document.getElementById("dockTopBtn");
+    const rouletteBtn = document.getElementById("dockRouletteBtn");
+
+    if (rouletteBtn) rouletteBtn.addEventListener("click", openRouletteAndSpin);
+    if (topBtn) {
+      topBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+      if (bar) bar.style.width = `${pct.toFixed(1)}%`;
+      if (topBtn) topBtn.classList.toggle("hidden", window.scrollY < 380);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  // ===== 6. PC 전용 우측 실시간 검색어 · 뉴스 사이드바 (Live Pulse Rail) =====
+  function initLivePulseRail() {
+    const rail = document.getElementById("livePulseRail");
+    if (!rail) return;
+
+    const updatedEl = document.getElementById("lprUpdatedText");
+    const refreshBtn = document.getElementById("lprRefreshBtn");
+    const trendsPanel = document.getElementById("lprTrendsPanel");
+    const newsPanel = document.getElementById("lprNewsPanel");
+    const trendsListEl = document.getElementById("lprTrendsList");
+    const trendDetailEl = document.getElementById("lprTrendDetail");
+    const newsListEl = document.getElementById("lprNewsList");
+    const newsKwEl = document.getElementById("lprNewsKeywords");
+
+    let activeTab = "trends";
+    let activeGen = "all";
+    let activeNewsCat = "all";
+    let activeNewsKw = "";
+    let selectedTrendKw = "";
+    let newsDataCache = null;
+
+    const formatRelTime = (iso) => {
+      const ts = new Date(iso).getTime();
+      if (Number.isNaN(ts)) return "방금 전";
+      const min = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+      if (min < 1) return "방금 전";
+      if (min < 60) return `${min}분 전`;
+      const hr = Math.floor(min / 60);
+      return hr < 24 ? `${hr}시간 전` : `${Math.floor(hr / 24)}일 전`;
+    };
+
+    const renderTrends = () => {
+      if (!trendsListEl) return;
+      if (!liveTrendsCache) {
+        trendsListEl.innerHTML = `<div class="lpr-skeleton">실시간 검색어를 불러오지 못했습니다. <a href="/trends" style="color:var(--amber-light);text-decoration:underline;">/trends에서 보기</a></div>`;
+        return;
+      }
+      const list =
+        activeGen === "all"
+          ? liveTrendsCache.integratedTop10 || []
+          : (liveTrendsCache.byGeneration && liveTrendsCache.byGeneration[activeGen]) || [];
+
+      if (list.length === 0) {
+        trendsListEl.innerHTML = `<div class="lpr-skeleton">해당 세대의 검색어 데이터가 없습니다.</div>`;
+        return;
+      }
+
+      trendsListEl.innerHTML = list
+        .slice(0, 10)
+        .map((item, idx) => {
+          const rank = activeGen === "all" ? item.integratedRank || idx + 1 : idx + 1;
+          const status = item.status || "steady";
+          const deltaClass =
+            status === "surge"
+              ? "lpr-delta-surge"
+              : status === "up"
+              ? "lpr-delta-up"
+              : status === "new"
+              ? "lpr-delta-new"
+              : status === "down"
+              ? "lpr-delta-down"
+              : "";
+          const bars = Array.isArray(item.velocityBars) ? item.velocityBars.slice(0, 6) : [30, 45, 60, 75, 85, 95];
+          const sparkHtml = bars
+            .map((v) => `<i style="height:${Math.max(20, Math.min(100, Number(v) || 40))}%"></i>`)
+            .join("");
+          const isActive = selectedTrendKw === item.keyword;
+
+          return `
+            <button type="button" class="lpr-trend-item ${isActive ? "active" : ""}" data-trend-kw="${escapeHtml(item.keyword)}">
+              <span class="lpr-rank-num ${rank <= 3 ? "top3" : ""}">${rank}</span>
+              <span class="lpr-trend-main">
+                <span class="lpr-trend-kw">${escapeHtml(item.keyword)}</span>
+                <span class="lpr-trend-meta">
+                  <span class="${deltaClass}">${escapeHtml(item.rankDeltaLabel || "― 유지")}</span>
+                  <span>· ${escapeHtml(item.category || "이슈")}</span>
+                </span>
+              </span>
+              <span class="lpr-spark" aria-hidden="true">${sparkHtml}</span>
+            </button>`;
+        })
+        .join("");
+
+      trendsListEl.querySelectorAll("[data-trend-kw]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const kw = btn.dataset.trendKw || "";
+          if (selectedTrendKw === kw) {
+            selectedTrendKw = "";
+            if (trendDetailEl) trendDetailEl.classList.add("hidden");
+            renderTrends();
+            return;
+          }
+          selectedTrendKw = kw;
+          renderTrends();
+          const found = list.find((x) => x.keyword === kw);
+          if (found && trendDetailEl) {
+            const lines = Array.isArray(found.summary3Lines) ? found.summary3Lines.slice(0, 3) : [found.whyNow || ""];
+            const firstNews = Array.isArray(found.newsItems) && found.newsItems[0];
+            trendDetailEl.innerHTML = `
+              <div class="lpr-briefing-head">
+                <strong>⚡ ${escapeHtml(found.keyword)} 10초 브리핑</strong>
+                <button type="button" class="lpr-briefing-close" id="lprBriefingClose" aria-label="브리핑 닫기">✕</button>
+              </div>
+              <ul class="lpr-briefing-list">
+                ${lines.filter(Boolean).map((l) => `<li>${escapeHtml(l)}</li>`).join("")}
+              </ul>
+              ${
+                firstNews && firstNews.url
+                  ? `<a href="${escapeHtml(firstNews.url)}" target="_blank" rel="noopener noreferrer" class="lpr-briefing-news">📰 ${escapeHtml(firstNews.title)} ↗</a>`
+                  : ""
+              }`;
+            trendDetailEl.classList.remove("hidden");
+            const closeBtn = document.getElementById("lprBriefingClose");
+            if (closeBtn) {
+              closeBtn.addEventListener("click", () => {
+                selectedTrendKw = "";
+                trendDetailEl.classList.add("hidden");
+                renderTrends();
+              });
+            }
+          }
+        });
+      });
+    };
+
+    const renderNews = () => {
+      if (!newsListEl) return;
+      if (!newsDataCache || !Array.isArray(newsDataCache.articles)) {
+        newsListEl.innerHTML = `<div class="lpr-skeleton">실시간 뉴스를 불러오지 못했습니다. <a href="/news" style="color:var(--amber-light);text-decoration:underline;">/news에서 보기</a></div>`;
+        return;
+      }
+
+      if (newsKwEl && Array.isArray(newsDataCache.topKeywords)) {
+        newsKwEl.innerHTML = newsDataCache.topKeywords
+          .slice(0, 6)
+          .map((k) => {
+            const word = typeof k === "string" ? k : k.keyword || k.word || "";
+            if (!word) return "";
+            const active = activeNewsKw === word;
+            return `<button type="button" class="lpr-kw-pill ${active ? "active" : ""}" data-news-kw="${escapeHtml(word)}">#${escapeHtml(word)}</button>`;
+          })
+          .join("");
+        newsKwEl.querySelectorAll("[data-news-kw]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const w = btn.dataset.newsKw || "";
+            activeNewsKw = activeNewsKw === w ? "" : w;
+            renderNews();
+          });
+        });
+      }
+
+      let articles = newsDataCache.articles.filter((a) => !a.isClickbait);
+      if (activeNewsCat === "breaking") {
+        articles = articles.filter((a) => a.isBreaking || a.category === "breaking");
+      } else if (activeNewsCat !== "all") {
+        articles = articles.filter((a) => a.category === activeNewsCat);
+      }
+      if (activeNewsKw) {
+        const kwLower = activeNewsKw.toLowerCase();
+        articles = articles.filter((a) => (a.title || "").toLowerCase().includes(kwLower));
+      }
+
+      if (articles.length === 0) {
+        newsListEl.innerHTML = `<div class="lpr-skeleton">조건에 맞는 기사가 없습니다.</div>`;
+        return;
+      }
+
+      newsListEl.innerHTML = articles
+        .slice(0, 14)
+        .map(
+          (a) => `
+          <a href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer" class="lpr-news-item">
+            <div class="lpr-news-top">
+              <span class="lpr-news-press">${escapeHtml(a.press || "주요언론")}</span>
+              <span>${a.isBreaking ? `<em class="lpr-breaking-tag">속보</em> ` : ""}${escapeHtml(formatRelTime(a.pubDate))}</span>
+            </div>
+            <div class="lpr-news-title">${escapeHtml(a.title)}</div>
+          </a>`
+        )
+        .join("");
+    };
+
+    const fetchLivePulse = async () => {
+      if (refreshBtn) refreshBtn.classList.add("spinning");
+      const [trendsRes, newsRes] = await Promise.allSettled([
+        fetch("/trends/api/trends", { cache: "no-store" }),
+        fetch("/api/news", { cache: "no-store" }),
+      ]);
+
+      if (trendsRes.status === "fulfilled" && trendsRes.value.ok) {
+        try {
+          liveTrendsCache = await trendsRes.value.json();
+        } catch (_) {}
+      }
+      if (newsRes.status === "fulfilled" && newsRes.value.ok) {
+        try {
+          newsDataCache = await newsRes.value.json();
+        } catch (_) {}
+      }
+
+      if (updatedEl) {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        updatedEl.textContent = `${hh}:${mm} 기준`;
+      }
+      if (refreshBtn) refreshBtn.classList.remove("spinning");
+      renderTrends();
+      renderNews();
+    };
+
+    rail.querySelectorAll("[data-lpr-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.lprTab || "trends";
+        rail.querySelectorAll("[data-lpr-tab]").forEach((b) => {
+          const isAct = b === btn;
+          b.classList.toggle("active", isAct);
+          b.setAttribute("aria-selected", String(isAct));
+        });
+        if (trendsPanel) trendsPanel.classList.toggle("hidden", activeTab !== "trends");
+        if (newsPanel) newsPanel.classList.toggle("hidden", activeTab !== "news");
+        track("portal_lpr_tab", { tab: activeTab });
+      });
+    });
+
+    rail.querySelectorAll("[data-lpr-gen]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeGen = btn.dataset.lprGen || "all";
+        selectedTrendKw = "";
+        if (trendDetailEl) trendDetailEl.classList.add("hidden");
+        rail.querySelectorAll("[data-lpr-gen]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderTrends();
+      });
+    });
+
+    rail.querySelectorAll("[data-lpr-newscat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeNewsCat = btn.dataset.lprNewscat || "all";
+        rail.querySelectorAll("[data-lpr-newscat]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderNews();
+      });
+    });
+
+    if (refreshBtn) refreshBtn.addEventListener("click", fetchLivePulse);
+
+    // PC 뷰포트에서만 초기 로드 (모바일 데이터 절약)
+    const loadIfDesktop = () => {
+      if (window.innerWidth >= 1220 && !liveTrendsCache && !newsDataCache) {
+        fetchLivePulse();
+      }
+    };
+    loadIfDesktop();
+    window.addEventListener("resize", loadIfDesktop, { passive: true });
+    setInterval(() => {
+      if (window.innerWidth >= 1220 && document.visibilityState === "visible") {
+        fetchLivePulse();
+      }
+    }, 180000);
+  }
+
+  // ===== 7. 상단 저장 · 다시오기 메뉴 & 북마크 가이드 =====
+  function wireSaveMenu() {
+    const wrap = document.getElementById("headerSaveWrap");
+    const trigger = document.getElementById("btnSaveMenu");
+    const dropdown = document.getElementById("saveMenuDropdown");
+    const guideOverlay = document.getElementById("bookmarkGuideOverlay");
+    const guideCloseBtn = document.getElementById("btnCloseBookmarkGuide");
+    const guideInstallBtn = document.getElementById("bookmarkInstallBtn");
+    const guideCopyBtn = document.getElementById("bookmarkCopyBtn");
+    const guideUrlInput = document.getElementById("bookmarkUrlInput");
+    if (!wrap || !trigger || !dropdown) return;
+
+    const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "");
+    const shortcutLabel = isMac ? "⌘+D" : "Ctrl+D";
+    const menuKbd = document.getElementById("menuBookmarkKbd");
+    const guideKbd = document.getElementById("bookmarkGuideKbd");
+    const guideShortcutText = document.getElementById("bookmarkGuideShortcutText");
+    if (menuKbd) menuKbd.textContent = shortcutLabel;
+    if (guideKbd) guideKbd.textContent = isMac ? "⌘ + D" : "Ctrl + D";
+    if (guideShortcutText) guideShortcutText.textContent = isMac ? "⌘ + D" : "Ctrl + D";
+
+    const siteUrl = "https://www.ksnackgames.com";
+    if (guideUrlInput) guideUrlInput.value = siteUrl;
+
+    const setMenuOpen = (open) => {
+      wrap.classList.toggle("is-open", open);
+      trigger.setAttribute("aria-expanded", String(open));
+    };
+
+    const openGuideModal = () => {
+      if (!guideOverlay) return;
+      if (guideInstallBtn) {
+        guideInstallBtn.classList.toggle("hidden", !deferredInstallPrompt);
+      }
+      guideOverlay.classList.remove("hidden");
+    };
+
+    const closeGuideModal = () => {
+      if (guideOverlay) guideOverlay.classList.add("hidden");
+    };
+
+    const copySiteUrl = async () => {
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(siteUrl);
+          ok = true;
+        }
+      } catch (_) {}
+      if (!ok && guideUrlInput) {
+        try {
+          guideUrlInput.select();
+          ok = document.execCommand("copy");
+        } catch (_) {}
+      }
+      showToast(
+        ok
+          ? "🔗 주소가 복사되었어요! 카톡 '나에게 보내기'나 메모장에 저장해두세요."
+          : `🔗 주소: ${siteUrl} (직접 복사해 저장해 주세요!)`
+      );
+      track("portal_save_copy_url", { ok });
+    };
+
+    trigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const next = !wrap.classList.contains("is-open");
+      setMenuOpen(next);
+      if (next) track("portal_save_menu_open", {});
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!wrap.contains(e.target)) setMenuOpen(false);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        closeGuideModal();
+      }
+    });
+
+    const bookmarkBtn = document.getElementById("menuBookmarkBtn");
+    if (bookmarkBtn) {
+      bookmarkBtn.addEventListener("click", () => {
+        setMenuOpen(false);
+        openGuideModal();
+        showToast(`🔖 ${isMac ? "⌘ + D" : "Ctrl + D"} 를 누르면 바로 북마크에 추가됩니다!`);
+        track("portal_save_bookmark_guide", {});
+      });
+    }
+
+    const installMenuBtn = document.getElementById("menuInstallAppBtn");
+    if (installMenuBtn) {
+      installMenuBtn.addEventListener("click", async () => {
+        setMenuOpen(false);
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          try {
+            const choice = await deferredInstallPrompt.userChoice;
+            track("pwa_install_prompt", { outcome: choice && choice.outcome, source: "save_menu" });
+          } catch (_) {}
+          deferredInstallPrompt = null;
+          if (installBtn) installBtn.hidden = true;
+        } else {
+          openGuideModal();
+          track("portal_save_install_guide", {});
+        }
+      });
+    }
+
+    const copyMenuBtn = document.getElementById("menuCopyUrlBtn");
+    if (copyMenuBtn) {
+      copyMenuBtn.addEventListener("click", () => {
+        setMenuOpen(false);
+        copySiteUrl();
+      });
+    }
+
+    const shareMenuBtn = document.getElementById("menuShareBtn");
+    if (shareMenuBtn) {
+      shareMenuBtn.addEventListener("click", async () => {
+        setMenuOpen(false);
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: "K-스낵게임즈 | 무료 웹게임 & 유용한 웹 도구 놀이터",
+              text: "설치 없는 무료 웹게임, 시뮬레이터, 유용한 생활 웹 도구를 한곳에서 즐겨보세요! 🍿",
+              url: siteUrl,
+            });
+            track("portal_save_share", { method: "web_share" });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        await copySiteUrl();
+        track("portal_save_share", { method: "clipboard_fallback" });
+      });
+    }
+
+    const favMenuBtn = document.getElementById("menuFavoritesBtn");
+    if (favMenuBtn) {
+      favMenuBtn.addEventListener("click", () => {
+        setMenuOpen(false);
+        const favChip = document.querySelector('#moodChips [data-mood="favorites"]');
+        if (favChip) {
+          if (activeMood !== "favorites") favChip.click();
+          favChip.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else if (el.gamesGrid) {
+          el.gamesGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        track("portal_save_open_favorites", { count: getFavoriteIds().length });
+      });
+    }
+
+    const rouletteMenuBtn = document.getElementById("menuRouletteBtn");
+    if (rouletteMenuBtn) {
+      rouletteMenuBtn.addEventListener("click", () => {
+        setMenuOpen(false);
+        openRouletteAndSpin();
+        track("portal_save_open_roulette", {});
+      });
+    }
+
+    if (guideCloseBtn) guideCloseBtn.addEventListener("click", closeGuideModal);
+    if (guideOverlay) {
+      guideOverlay.addEventListener("click", (e) => {
+        if (e.target === guideOverlay) closeGuideModal();
+      });
+    }
+    if (guideCopyBtn) {
+      guideCopyBtn.addEventListener("click", copySiteUrl);
+    }
+    if (guideInstallBtn) {
+      guideInstallBtn.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        try {
+          const choice = await deferredInstallPrompt.userChoice;
+          track("pwa_install_prompt", { outcome: choice && choice.outcome, source: "guide_modal" });
+        } catch (_) {}
+        deferredInstallPrompt = null;
+        if (installBtn) installBtn.hidden = true;
+        closeGuideModal();
+      });
+    }
+  }
+
+  function wireLeftActionRail() {
+    const rouletteBtn = document.getElementById("leftRouletteBtn");
+    const kakaoBtn = document.getElementById("leftKakaoShareBtn");
+    const badgeEl = document.getElementById("leftKakaoShareBadge");
+
+    const syncShareBadge = () => {
+      if (!badgeEl) return;
+      try {
+        if (window.KSnackPass && typeof window.KSnackPass.getShareStatus === "function") {
+          const st = window.KSnackPass.getShareStatus();
+          badgeEl.textContent = `2 · 공유 보상 (${st.todayCount}/${st.maxCount})`;
+        }
+      } catch (_) {}
+    };
+
+    if (rouletteBtn) {
+      rouletteBtn.addEventListener("click", () => {
+        openRouletteAndSpin();
+        track("portal_left_rail_roulette", {});
+      });
+    }
+
+    if (kakaoBtn) {
+      kakaoBtn.addEventListener("click", () => {
+        if (window.KSnackKakao && typeof window.KSnackKakao.share === "function") {
+          window.KSnackKakao.share({ roomLabel: "좌측사이드카톡공유" });
+        } else {
+          copySiteUrl();
+        }
+        track("portal_left_rail_kakao_share", {});
+        setTimeout(syncShareBadge, 400);
+      });
+    }
+
+    syncShareBadge();
+    window.addEventListener("ksnack-pass-updated", syncShareBadge);
+  }
+
+  wireQuickPreview();
+  wireRouletteModal();
+  wireLeftActionRail();
+  wireMoodPicker();
+  wireSaveMenu();
+  wireCommandPalette();
+  wireScrollAndDock();
+  initLivePulseRail();
   wireSnackPassEvents();
   init();
 })();
