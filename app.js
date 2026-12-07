@@ -825,20 +825,20 @@
     track("portal_play_click", { game_id: id, source: "hero" });
   });
 
-  el.btnThemeToggle.addEventListener("click", () => {
+  el.btnThemeToggle?.addEventListener("click", () => {
     const cur = document.documentElement.getAttribute("data-theme") || "dark";
     const next = cur === "dark" ? "light" : "dark";
     applyTheme(next);
     track("portal_theme_toggle", { theme: next });
   });
 
-  el.btnOpenModal.addEventListener("click", () => el.modalOverlay.classList.remove("hidden"));
-  el.btnCloseModal.addEventListener("click", () => el.modalOverlay.classList.add("hidden"));
-  el.modalOverlay.addEventListener("click", (e) => {
+  el.btnOpenModal?.addEventListener("click", () => el.modalOverlay?.classList.remove("hidden"));
+  el.btnCloseModal?.addEventListener("click", () => el.modalOverlay?.classList.add("hidden"));
+  el.modalOverlay?.addEventListener("click", (e) => {
     if (e.target === el.modalOverlay) el.modalOverlay.classList.add("hidden");
   });
 
-  el.ideaForm.addEventListener("submit", async (e) => {
+  el.ideaForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const idea = el.ideaInput.value.trim();
     const contact = el.contactInput.value.trim();
