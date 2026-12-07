@@ -63,6 +63,8 @@
     { "source": "/exit/:path*", "destination": "https://exit.ksnackgames.com/:path*" },
     { "source": "/lunch", "destination": "https://lunch.ksnackgames.com/" },
     { "source": "/lunch/:path*", "destination": "https://lunch.ksnackgames.com/:path*" },
+    { "source": "/gacha", "destination": "https://count-gacha-masters.vercel.app/" },
+    { "source": "/gacha/:path*", "destination": "https://count-gacha-masters.vercel.app/:path*" },
     { "source": "/analytics", "destination": "https://ksnackgames-analytics.vercel.app/analytics" },
     { "source": "/analytics/:path*", "destination": "https://ksnackgames-analytics.vercel.app/analytics/:path*" },
     { "source": "/api/aiarcade-apps", "destination": "https://ksnackgames-analytics.vercel.app/analytics/api/aiarcade-apps" },
