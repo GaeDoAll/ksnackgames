@@ -687,7 +687,7 @@
     applyTheme(savedTheme);
 
     try {
-      const res = await fetch("./games.json");
+      const res = await fetch("./games.json", { cache: "no-store" });
       if (!res.ok) throw new Error("fetch failed");
       games = await res.json();
     } catch (_) {
