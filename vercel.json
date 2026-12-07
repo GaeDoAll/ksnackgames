@@ -8,66 +8,171 @@
     {
       "source": "/sw.js",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
-        { "key": "Service-Worker-Allowed", "value": "/" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
       ]
     },
     {
       "source": "/manifest.webmanifest",
-      "headers": [{ "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }]
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
+        }
+      ]
     },
     {
       "source": "/games.json",
       "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400" }
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=86400"
+        }
       ]
     },
     {
       "source": "/ksnack-next.js",
       "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Cache-Control", "value": "public, max-age=600, stale-while-revalidate=86400" }
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=600, stale-while-revalidate=86400"
+        }
       ]
     },
     {
       "source": "/ksnack-pass.js",
       "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Cache-Control", "value": "public, max-age=600, stale-while-revalidate=86400" }
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=600, stale-while-revalidate=86400"
+        }
       ]
     },
     {
       "source": "/icons/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     }
   ],
   "rewrites": [
-    { "source": "/tools/mbti-match/:pair", "destination": "/tools/mbti-match" },
-    { "source": "/defense", "destination": "https://defense.ksnackgames.com/" },
-    { "source": "/defense/:path*", "destination": "https://defense.ksnackgames.com/:path*" },
-    { "source": "/life", "destination": "https://life.ksnackgames.com/" },
-    { "source": "/life/:path*", "destination": "https://life.ksnackgames.com/:path*" },
-    { "source": "/mbti", "destination": "https://mbti.ksnackgames.com/" },
-    { "source": "/mbti/:path*", "destination": "https://mbti.ksnackgames.com/:path*" },
-    { "source": "/trade", "destination": "https://trade.ksnackgames.com/" },
-    { "source": "/trade/:path*", "destination": "https://trade.ksnackgames.com/:path*" },
-    { "source": "/exit", "destination": "https://exit.ksnackgames.com/" },
-    { "source": "/exit/:path*", "destination": "https://exit.ksnackgames.com/:path*" },
-    { "source": "/lunch", "destination": "https://lunch.ksnackgames.com/" },
-    { "source": "/lunch/:path*", "destination": "https://lunch.ksnackgames.com/:path*" },
-    { "source": "/gacha", "destination": "https://count-gacha-masters.vercel.app/" },
-    { "source": "/gacha/:path*", "destination": "https://count-gacha-masters.vercel.app/:path*" },
-    { "source": "/analytics", "destination": "https://ksnackgames-analytics.vercel.app/analytics" },
-    { "source": "/analytics/:path*", "destination": "https://ksnackgames-analytics.vercel.app/analytics/:path*" },
-    { "source": "/api/aiarcade-apps", "destination": "https://ksnackgames-analytics.vercel.app/analytics/api/aiarcade-apps" },
-    { "source": "/api/aiarcade-stats", "destination": "https://ksnackgames-analytics.vercel.app/analytics/api/aiarcade-stats" }
+    {
+      "source": "/tools/mbti-match/:pair",
+      "destination": "/tools/mbti-match"
+    },
+    {
+      "source": "/defense",
+      "destination": "https://defense.ksnackgames.com/"
+    },
+    {
+      "source": "/defense/:path*",
+      "destination": "https://defense.ksnackgames.com/:path*"
+    },
+    {
+      "source": "/life",
+      "destination": "https://life.ksnackgames.com/"
+    },
+    {
+      "source": "/life/:path*",
+      "destination": "https://life.ksnackgames.com/:path*"
+    },
+    {
+      "source": "/mbti",
+      "destination": "https://mbti.ksnackgames.com/"
+    },
+    {
+      "source": "/mbti/:path*",
+      "destination": "https://mbti.ksnackgames.com/:path*"
+    },
+    {
+      "source": "/trade",
+      "destination": "https://trade.ksnackgames.com/"
+    },
+    {
+      "source": "/trade/:path*",
+      "destination": "https://trade.ksnackgames.com/:path*"
+    },
+    {
+      "source": "/exit",
+      "destination": "https://exit.ksnackgames.com/"
+    },
+    {
+      "source": "/exit/:path*",
+      "destination": "https://exit.ksnackgames.com/:path*"
+    },
+    {
+      "source": "/lunch",
+      "destination": "https://lunch.ksnackgames.com/"
+    },
+    {
+      "source": "/lunch/:path*",
+      "destination": "https://lunch.ksnackgames.com/:path*"
+    },
+    {
+      "source": "/gacha",
+      "destination": "https://count-gacha-masters.vercel.app/"
+    },
+    {
+      "source": "/gacha/:path*",
+      "destination": "https://count-gacha-masters.vercel.app/:path*"
+    },
+    {
+      "source": "/analytics",
+      "destination": "https://ksnackgames-analytics.vercel.app/analytics"
+    },
+    {
+      "source": "/analytics/:path*",
+      "destination": "https://ksnackgames-analytics.vercel.app/analytics/:path*"
+    },
+    {
+      "source": "/api/aiarcade-apps",
+      "destination": "https://ksnackgames-analytics.vercel.app/analytics/api/aiarcade-apps"
+    },
+    {
+      "source": "/api/aiarcade-stats",
+      "destination": "https://ksnackgames-analytics.vercel.app/analytics/api/aiarcade-stats"
+    },
+    {
+      "source": "/bridge",
+      "destination": "https://bridge-commander-wheat.vercel.app/"
+    },
+    {
+      "source": "/bridge/:path*",
+      "destination": "https://bridge-commander-wheat.vercel.app/:path*"
+    }
   ]
 }
