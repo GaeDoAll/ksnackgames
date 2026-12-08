@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>K-스낵 뉴스 (K-Snack News) — 광고·낚시 없이 3분 만에 훑는 오늘의 핵심 헤드라인</title>
+  <meta name="description" content="포털 배너와 낚시성 기사 없이 공식 네이버 뉴스 API·구글 뉴스 RSS 헤드라인만 정제해 보여주는 3분 텍스트 중심 뉴스 큐레이터. 실시간 Top 8 키워드, 언론사별 비교, 시간대별 브리핑, 관심 키워드 하이라이트를 무료로 이용하세요." />
+  <meta name="keywords" content="K-스낵 뉴스,실시간 뉴스 헤드라인,오늘의 주요 뉴스,낚시성 기사 제외,이슈 클러스터링,경제 뉴스 요약,IT AI 뉴스,모닝 브리핑,이브닝 브리핑,K-스낵게임즈" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
+  <meta name="Yeti" content="index, follow" />
+  <meta name="naver-site-verification" content="1e028e5666eaa5512a6a4ee69cf47e7341553395" />
+  <meta name="theme-color" content="#edf0f5" />
+  <link rel="canonical" href="https://ksnackgames.com/news" />
+  <link rel="alternate" hreflang="ko" href="https://ksnackgames.com/news" />
+  <link rel="alternate" hreflang="x-default" href="https://ksnackgames.com/news" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="K-스낵 뉴스 — 광고·낚시 없이 3분 만에 훑는 오늘의 핵심 헤드라인" />
+  <meta property="og:description" content="실시간 Top 8 이슈 키워드, 언론사별 중복 기사 비교 묶음, 낚시성 제목 자동 필터링까지 한눈에 확인하세요." />
+  <meta property="og:url" content="https://ksnackgames.com/news" />
+  <meta property="og:site_name" content="K-스낵게임즈 (K-Snack Games)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:image" content="https://ksnackgames.com/analytics/api/og?game=news" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="K-스낵 뉴스 - 3분 헤드라인 큐레이터" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="K-스낵 뉴스 — 광고·낚시 없이 3분 만에 훑는 핵심 헤드라인" />
+  <meta name="twitter:description" content="공식 API/RSS 기반 텍스트 중심 실시간 뉴스 큐레이터. 키워드 클러스터링·시간대별 브리핑 지원." />
+  <meta name="twitter:image" content="https://ksnackgames.com/analytics/api/og?game=news" />
+
+  <!-- Google Analytics & AdSense -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VCTD53BS99"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VCTD53BS99');
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-5575082452554648" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5575082452554648" crossorigin="anonymous"></script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/news/styles.css" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://ksnackgames.com/news#webpage",
+          "name": "K-스낵 뉴스 (K-Snack News)",
+          "description": "공식 네이버 뉴스 검색 API 및 구글 뉴스 RSS 피드의 헤드라인 메타데이터를 정제하여 제공하는 텍스트 중심 실시간 뉴스 큐레이터",
+          "url": "https://ksnackgames.com/news",
+          "inLanguage": "ko",
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "K-스낵게임즈",
+            "url": "https://ksnackgames.com"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "K-스낵게임즈 홈", "item": "https://ksnackgames.com/" },
+            { "@type": "ListItem", "position": 2, "name": "K-스낵 뉴스", "item": "https://ksnackgames.com/news" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "K-스낵 뉴스는 기사 본문이나 요약을 왜 제공하지 않나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "저작권 및 언론사 권리 보호를 100% 준수하기 위해 공식 API와 RSS에 공개된 기사 원제목, 언론사명, 발행 시각, 원문 바로가기(target=_blank) 아웃링크만 제공합니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "낚시성 제목 제외 필터는 어떻게 작동하나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "‘충격’, ‘경악’, ‘결국…’, ‘알고 보니’ 등 어뷰징성 감정 과잉 문구나 과도한 특수기호가 포함된 헤드라인을 자동으로 감지해 피드에서 숨김 처리합니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "관심 키워드와 북마크는 회원가입 없이 저장되나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "네, 별도 로그인 없이 브라우저의 LocalStorage에 안전하게 저장되며, 등록한 키워드가 포함된 기사는 형광펜 하이라이트 및 피드 최상단 고정으로 표시됩니다."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+  <!-- ksnack:head-start -->
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <script>if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+  <!-- ksnack:head-end -->
+  <script defer src="https://ksnackgames.com/analytics/sdk.js" data-game="news"></script>
+</head>
+<body>
+  <header class="news-header">
+    <div class="container header-inner">
+      <a href="/news" class="brand-wrap">
+        <div class="brand-badge" aria-hidden="true">📰</div>
+        <div class="brand-text">
+          <span class="brand-title">K-스낵 뉴스</span>
+          <span class="brand-sub">K-SNACK NEWS · 3분 헤드라인 큐레이터</span>
+        </div>
+      </a>
+      <div class="header-controls">
+        <a href="/" class="icon-btn" title="K-스낵게임즈 홈으로">
+          🏠 <span class="btn-label">홈</span>
+        </a>
+        <div class="status-pill" id="api-status-pill" title="공식 API/RSS 정제 상태">
+          <span class="status-dot"></span>
+          <span id="api-status-text">불러오는 중...</span>
+        </div>
+        <button type="button" class="icon-btn" id="refresh-btn" title="최신 헤드라인 새로고침">
+          🔄 <span class="btn-label">새로고침</span>
+        </button>
+        <button type="button" class="icon-btn" id="open-bookmarks-btn" title="저장한 기사 보기">
+          🔖 <span id="bookmark-count">0</span>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle-btn" title="다크/라이트 테마 전환">
+          🌙 <span class="btn-label">다크</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-strip" aria-hidden="true">
+      <div class="progress-fill" id="snack-progress-fill"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero-bar">
+      <div class="hero-copy">
+        <h1>광고·낚시 없이 3분 만에 훑는 오늘의 핵심 헤드라인</h1>
+        <p>기사 원제목 · 언론사 · 발행 시각 · 원문 아웃링크만 제공합니다. (본문 저장·이미지 크롤링·AI 요약 없음)</p>
+      </div>
+      <div class="hero-actions">
+        <a href="https://www.ksnackgames.com/trends" class="cta-trends-btn">
+          📈 실시간 트렌드 보러가기 →
+        </a>
+        <div class="snack-meter" title="오늘 확인한 헤드라인 기준 3분 스낵 완독률">
+          <span>⚡ 3분 스낵 완독률</span>
+          <strong id="snack-progress-label">0% (0/10)</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ① 상단: 오늘의 핵심 키워드 바 (Top 8) -->
+    <section class="keyword-section" aria-label="오늘의 핵심 키워드 Top 8">
+      <div class="keyword-header">
+        <span>🔥 오늘의 핵심 키워드 Top 8 (클릭 시 관련 기사 필터)</span>
+        <button type="button" id="clear-kw-filter" style="font-size:13.5px;color:var(--accent-light);display:none;">
+          필터 초기화 ✕
+        </button>
+      </div>
+      <div class="keyword-list" id="top-keywords-list">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+
+    <!-- ①-2 중복 기사 묶음 (Issue Clustering) -->
+    <section aria-label="이슈 클러스터링">
+      <div class="section-head">
+        <h2 class="section-title">📌 이슈 클러스터링 · 언론사별 헤드라인 비교</h2>
+        <span class="section-desc">같은 이슈를 다룬 여러 매체의 제목 논조를 한눈에 비교하세요</span>
+      </div>
+      <div class="cluster-grid" id="cluster-grid">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+
+    <!-- ② 중단: 목적별 뉴스 피드 + ③ 우측 사이드바 -->
+    <div class="workspace-grid">
+      <!-- 피드 영역 -->
+      <section class="feed-panel" aria-label="카테고리별 실시간 뉴스 피드">
+        <div class="cat-tabs" id="cat-tabs" role="tablist">
+          <button type="button" class="cat-tab active" data-cat="all" role="tab" aria-selected="true">🔥 종합 속보 <span class="cat-count" id="cnt-all">0</span></button>
+          <button type="button" class="cat-tab" data-cat="economy" role="tab" aria-selected="false">📈 경제·금융 <span class="cat-count" id="cnt-economy">0</span></button>
+          <button type="button" class="cat-tab" data-cat="tech" role="tab" aria-selected="false">💻 IT·AI·테크 <span class="cat-count" id="cnt-tech">0</span></button>
+          <button type="button" class="cat-tab" data-cat="society" role="tab" aria-selected="false">🏢 사회·정책 <span class="cat-count" id="cnt-society">0</span></button>
+          <button type="button" class="cat-tab" data-cat="global" role="tab" aria-selected="false">🌍 글로벌 <span class="cat-count" id="cnt-global">0</span></button>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="search-input" placeholder="제목·언론사 초고속 검색..." aria-label="뉴스 제목 검색" />
+            <span class="search-kbd">/</span>
+          </div>
+          <div class="toggle-group">
+            <button type="button" class="filter-toggle" id="toggle-breaking" aria-pressed="false">
+              ⚡ 속보/단독만
+            </button>
+            <button type="button" class="filter-toggle on" id="toggle-no-clickbait" aria-pressed="true">
+              🧹 낚시성 제외 <span class="hidden-badge" id="clickbait-hidden-count">(0건 숨김)</span>
+            </button>
+            <button type="button" class="filter-toggle" id="toggle-my-kw" aria-pressed="false">
+              ⭐ 내 키워드만
+            </button>
+          </div>
+        </div>
+
+        <div class="news-list" id="news-list">
+          <!-- JS 렌더링 -->
+        </div>
+      </section>
+
+      <!-- 우측 사이드바 -->
+      <aside class="sidebar">
+        <!-- ③-1 시간대별 브리핑 -->
+        <section class="side-card" aria-label="시간대별 브리핑 스냅샷">
+          <div class="side-title">
+            <span>🕒 시간대별 스냅샷 브리핑</span>
+          </div>
+          <div class="slot-tabs" id="slot-tabs">
+            <button type="button" class="slot-tab" data-slot="morning">🌅 07:00<br />모닝</button>
+            <button type="button" class="slot-tab" data-slot="lunch">☀️ 12:00<br />런치</button>
+            <button type="button" class="slot-tab active" data-slot="evening">🌆 18:00<br />이브닝</button>
+          </div>
+          <div class="briefing-list" id="briefing-list">
+            <!-- JS 렌더링 -->
+          </div>
+        </section>
+
+        <!-- ③-2 관심 키워드 하이라이트 (LocalStorage) -->
+        <section class="side-card" aria-label="관심 키워드 하이라이트">
+          <div class="side-title">
+            <span>⭐ 나만의 관심 키워드</span>
+            <span style="font-size:12.5px;color:var(--text-muted);font-weight:600;">브라우저 저장</span>
+          </div>
+          <form class="kw-form" id="my-kw-form">
+            <input type="text" id="my-kw-input" maxlength="16" placeholder="예: 삼성전자, 청약, 엔비디아" aria-label="관심 키워드 입력" />
+            <button type="submit" class="kw-add-btn">추가</button>
+          </form>
+          <div class="my-kw-tags" id="my-kw-tags">
+            <!-- JS 렌더링 -->
+          </div>
+          <div class="preset-row">
+            <span>추천:</span>
+            <button type="button" class="preset-btn" data-preset="삼성전자">+ 삼성전자</button>
+            <button type="button" class="preset-btn" data-preset="엔비디아">+ 엔비디아</button>
+            <button type="button" class="preset-btn" data-preset="금리">+ 금리</button>
+            <button type="button" class="preset-btn" data-preset="청약">+ 청약</button>
+            <button type="button" class="preset-btn" data-preset="AI">+ AI</button>
+          </div>
+        </section>
+
+        <!-- ③-3 일간 뉴스 키워드 아카이브 -->
+        <section class="side-card" aria-label="일간 뉴스 키워드 아카이브">
+          <div class="side-title">
+            <span>📅 일간 키워드 아카이브</span>
+          </div>
+          <div class="archive-links" id="archive-links">
+            <a href="/news/2026-12-03" class="archive-link">
+              <span>2026-12-03 오늘의 Top 10 이슈</span>
+              <span>→</span>
+            </a>
+            <button type="button" class="archive-link" id="open-archive-preview">
+              <span>실시간 아카이브 스냅샷 보기</span>
+              <span>📋</span>
+            </button>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- 애드센스 '가치 있는 인벤토리' 충족용 고정 텍스트 영역 -->
+    <section class="seo-editorial" aria-label="시사·경제 용어 해설 및 뉴스 리터러시 가이드">
+      <article class="editorial-card">
+        <h2>📚 오늘의 시사·경제 핵심 용어 해설집</h2>
+        <div class="glossary-grid">
+          <div class="glossary-item">
+            <div class="glossary-term">기준금리 (Base Rate)</div>
+            <p class="glossary-desc">한국은행 금융통화위원회가 물가 안정과 경기 조절을 위해 결정하는 정책금리로, 시중 예금·대출 금리의 기준이 됩니다.</p>
+          </div>
+          <div class="glossary-item">
+            <div class="glossary-term">원·달러 환율 1,400원대 뉴노멀</div>
+            <p class="glossary-desc">미국 연준의 금리 기조와 글로벌 달러 강세 속에 수출 기업 채산성과 수입 물가에 직접적인 영향을 미치는 핵심 지표입니다.</p>
+          </div>
+          <div class="glossary-item">
+            <div class="glossary-term">AI 에이전트 (AI Agent)</div>
+            <p class="glossary-desc">단순 질의응답을 넘어 목표를 스스로 계획하고 외부 도구·API를 호출해 실제 업무를 완수하는 자율형 인공지능 시스템입니다.</p>
+          </div>
+          <div class="glossary-item">
+            <div class="glossary-term">HBM4 (고대역폭 메모리)</div>
+            <p class="glossary-desc">AI 가속기 연산 성능을 좌우하는 차세대 적층형 초고속 메모리로, 글로벌 반도체 기업의 핵심 경쟁 분야입니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="editorial-card">
+        <h2>🛡️ 낚시성·어뷰징 헤드라인 구별 4원칙</h2>
+        <ul class="literacy-list">
+          <li><strong>감정 과잉 수식어 경계:</strong> ‘충격’, ‘경악’, ‘발칵’, ‘초토화’ 등 구체적 수치 대신 자극적 형용사만 앞세운 제목은 클릭 유도형일 확률이 높습니다.</li>
+          <li><strong>말줄임표·의문형 미끼:</strong> ‘결국…’, ‘알고 보니…’, ‘???’처럼 핵심 주어나 결론을 숨겨 클릭을 강제하는 제목은 정보 밀도가 낮습니다.</li>
+          <li><strong>다수 매체 교차 확인:</strong> K-스낵 뉴스의 이슈 클러스터링으로 동일 사안을 다룬 3~5개 언론사의 제목을 비교하면 사실과 논조를 빠르게 구분할 수 있습니다.</li>
+          <li><strong>1차 출처 확인:</strong> 정부 부처, 한국은행, 기업 공시 등 원문 링크의 1차 발표 주체가 명시되어 있는지 확인하세요.</li>
+        </ul>
+      </article>
+
+      <article class="editorial-card full-span">
+        <h2>⚖️ 저작권 및 데이터 출처 고지</h2>
+        <p class="compliance-note">
+          <strong>K-스낵 뉴스(ksnackgames.com/news)</strong>는 네이버 뉴스 검색 공식 API 및 구글 뉴스 한국어 RSS 피드의 공개 메타데이터만을 정제하여 제공하는
+          <strong>텍스트 중심 아웃링크 큐레이션 서비스</strong>입니다. 모든 기사의 <strong>원제목, 언론사명, 발행 시각</strong>만 표시하며,
+          기사 본문 저장·노출, 기사 내 사진(썸네일) 크롤링, AI 본문 요약은 일체 수행하지 않습니다.
+          제목을 클릭하면 해당 언론사의 원문 페이지(<code>target="_blank"</code>)로 직접 연결됩니다.
+        </p>
+      </article>
+    </section>
+
+    <!-- 최소 동선 푸터 -->
+    <footer class="news-footer">
+      <div class="footer-tools">
+        <span>💡 뉴스 속 경제 기사 읽다 글자수 세기나 계산이 필요하다면?</span>
+        <div class="footer-tool-links">
+          <a href="/tools/char-counter" class="tool-pill">✍️ 글자수·바이트 계산기</a>
+          <a href="/tools/calculator" class="tool-pill">🧮 금융·퍼센트 계산기</a>
+          <a href="/tools/leave-calculator" class="tool-pill">📅 연차 계산기</a>
+          <a href="/" class="tool-pill">🍿 K-스낵게임즈 홈</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 K-스낵 뉴스 (K-Snack News) · ksnackgames.com/news</span>
+        <span>문의: <a href="mailto:contact@ksnackgames.com">contact@ksnackgames.com</a> · <a href="/privacy">개인정보처리방침</a></span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 북마크 / 아카이브 모달 -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <span id="modal-title">🔖 저장한 기사</span>
+        <button type="button" class="icon-btn" id="modal-close-btn">✕ 닫기</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- JS 렌더링 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Crawlable Semantic SEO Guide -->
+  <section class="seo-guide-wrap" aria-label="K-스낵 뉴스 소개 및 이용 가이드">
+    <details class="seo-guide-details">
+      <summary>
+        📰 K-스낵 뉴스 가이드 (광고·낚시 제외 3분 헤드라인 · 이슈 클러스터링)
+      </summary>
+      <div class="seo-guide-body">
+        <h2>포털 배너·낚시성 기사 없는 3분 텍스트 중심 뉴스 큐레이터</h2>
+        <p>
+          <strong>《K-스낵 뉴스》</strong>는 공식 네이버 뉴스 API와 구글 뉴스 RSS 헤드라인을 기반으로 광고와 자극적인 낚시성 제목을 걸러내고, 오늘 꼭 알아야 할 핵심 이슈만 3분 만에 훑어볼 수 있는 무료 <strong>실시간 뉴스 요약 서비스</strong>입니다.
+        </p>
+        <ul>
+          <li><strong>실시간 Top 8 이슈 키워드:</strong> 지금 가장 많이 보도되는 핵심 키워드와 언론사별 중복 기사 묶음을 한눈에 비교할 수 있습니다.</li>
+          <li><strong>모닝·이브닝 브리핑:</strong> 출근길·퇴근길 시간대별 주요 헤드라인과 관심 키워드 하이라이트, 북마크 저장 기능을 지원합니다.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <div style="max-width:960px;margin:16px auto;padding:0 16px">
+    <div data-ksnack-next data-current="k-snack-news" data-count="3"></div>
+  </div>
+  <script src="/news/app.js"></script>
+  <script defer src="/ksnack-next.js"></script>
+</body>
+</html>

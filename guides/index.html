@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,9 +11,37 @@
   <meta property="og:description" content="대한민국 인생 시뮬레이터, 단톡방 용병단, MBTI 서바이벌 등 K-스낵게임즈 전체 타이틀의 심층 공략과 확률 가이드를 제공합니다." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ksnackgames.com/guides" />
+  <meta property="og:image" content="https://ksnackgames.com/analytics/api/og?game=guides" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://ksnackgames.com/analytics/api/og?game=guides" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "게임 공략 & 세계관 가이드 아카이브 | K-스낵게임즈",
+        "url": "https://ksnackgames.com/guides",
+        "description": "K-스낵게임즈 오리지널 HTML5 웹게임 9종의 상세 공략, 숨겨진 엔딩 루트, 확률 및 시너지 테이블, 조작법과 생존 팁을 한눈에 확인하세요.",
+        "inLanguage": "ko",
+        "isPartOf": { "@type": "WebSite", "name": "K-스낵게임즈", "url": "https://ksnackgames.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ksnackgames.com/" },
+          { "@type": "ListItem", "position": 2, "name": "공략 & 세계관 가이드", "item": "https://ksnackgames.com/guides" }
+        ]
+      }
+    ]
+  }
+  </script>
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
-  <link rel="stylesheet" href="/guides/guides.css" />
+  <meta name="theme-color" content="#F2F4F6" />
+  <link rel="stylesheet" href="/preview-toss.css?v=20261208g" />
+  <link rel="stylesheet" href="/guides/guides.css?v=20261208d" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VCTD53BS99"></script>
   <script>
@@ -26,29 +54,41 @@
   <meta name="google-adsense-account" content="ca-pub-5575082452554648" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5575082452554648" crossorigin="anonymous"></script>
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
   <link rel="icon" href="/icons/logo.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <script>if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
   <!-- ksnack:head-end -->
+  <script defer src="https://ksnackgames.com/analytics/sdk.js" data-game="guides"></script>
 </head>
 <body>
-  <header class="sticky-header">
-    <div class="container header-inner">
-      <a href="/" class="logo-link">
-        <span class="logo-icon">🍿</span>
-        <div class="logo-text-wrap">
-          <span class="logo-title">K-스낵게임즈</span>
-          <span class="logo-sub">K-SNACK GAMES</span>
+  <header class="pt-header">
+    <div class="container pt-header-inner">
+      <a href="/" class="pt-logo">
+        <img src="/icons/icon-192.png" alt="K-스낵게임즈" />
+        <div class="pt-logo-text">
+          <span class="pt-logo-title">K-스낵게임즈</span>
+          <span class="pt-logo-sub">K-SNACK GAMES</span>
         </div>
       </a>
-      <div class="header-actions">
-        <a href="/" class="btn-header-cta">🏠 포털 홈으로</a>
+      <nav class="pt-nav" aria-label="안내 메뉴">
+        <a href="/" class="pt-nav-item">포털 홈</a>
+        <a href="/guides" class="pt-nav-item active">공략 가이드</a>
+        <a href="/about" class="pt-nav-item">소개</a>
+        <a href="/privacy" class="pt-nav-item">개인정보처리방침</a>
+        <a href="/terms" class="pt-nav-item">이용약관</a>
+        <a href="/contact" class="pt-nav-item">문의하기</a>
+      </nav>
+      <div class="pt-header-actions">
+        <a href="/" class="pt-btn pt-btn-ghost">🏠 포털 홈으로</a>
       </div>
     </div>
   </header>
 
-  <main class="container main-content guide-page">
+  <main class="container guide-page">
     <nav class="guide-breadcrumb" aria-label="현재 위치">
       <a href="/">홈</a>
       <span>›</span>
@@ -143,19 +183,16 @@
       </a>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>🍿 K-스낵게임즈 (K-Snack Games)</strong>
-        <p>Contact: <a href="mailto:contact@ksnackgames.com">contact@ksnackgames.com</a> · <a href="mailto:koreatownsale@gmail.com">koreatownsale@gmail.com</a></p>
-      </div>
-      <div class="footer-legal">
-        <a href="/">홈</a>
+  <footer class="pt-footer pt-footer--subpage">
+    <div class="container pt-footer-inner">
+      <span>© 2026 K-스낵게임즈 · 설치 없이 즐기는 5분 웹게임·웹도구 놀이터</span>
+      <div class="pt-footer-links">
         <a href="/guides">공략 가이드</a>
-        <a href="/about">서비스 소개</a>
+        <a href="/about">소개</a>
         <a href="/privacy">개인정보처리방침</a>
         <a href="/terms">이용약관</a>
+        <a href="/analytics">애널리틱스</a>
+        <a href="/contact">문의하기</a>
       </div>
     </div>
   </footer>

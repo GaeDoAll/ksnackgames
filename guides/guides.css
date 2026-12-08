@@ -1,4 +1,4 @@
-/* Guide Article & Index Styles for K-Snack Games */
+/* Guide Article & Index Styles for K-Snack Games (Light Theme) */
 .guide-page {
   padding: 28px 0 60px;
 }
@@ -9,12 +9,13 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: var(--text-muted, #94a3b8);
+  color: var(--ink-muted, #8B95A1);
   margin-bottom: 18px;
 }
 
 .guide-breadcrumb a {
-  color: var(--amber-light, #fbbf24);
+  color: var(--blue, #3182F6);
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -23,17 +24,21 @@
 }
 
 .guide-article {
-  background: var(--surface, #141923);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--border, #E5E8EB);
   border-radius: 20px;
-  padding: 32px 28px;
+  box-shadow: var(--shadow-sm, 0 2px 10px rgba(16, 24, 40, 0.05));
+  padding: 36px 32px;
   line-height: 1.8;
-  color: var(--text-main, #e2e8f0);
+  color: var(--ink-secondary, #4E5968);
 }
 
 @media (max-width: 640px) {
+  .guide-page {
+    padding: 20px 0 44px;
+  }
   .guide-article {
-    padding: 22px 18px;
+    padding: 24px 18px;
     border-radius: 16px;
   }
 }
@@ -44,8 +49,8 @@
   gap: 8px;
   align-items: center;
   margin-bottom: 14px;
-  font-size: 12px;
-  color: var(--text-muted, #94a3b8);
+  font-size: 12.5px;
+  color: var(--ink-muted, #8B95A1);
 }
 
 .guide-badge {
@@ -54,8 +59,8 @@
   gap: 4px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(245, 158, 11, 0.14);
-  color: var(--amber-light, #fbbf24);
+  background: var(--blue-soft, #E8F3FF);
+  color: var(--blue, #3182F6);
   font-weight: 700;
   font-size: 12px;
 }
@@ -65,19 +70,22 @@
   font-size: 28px;
   line-height: 1.35;
   font-weight: 800;
-  color: #ffffff;
+  letter-spacing: -0.02em;
+  color: var(--ink, #191F28);
 }
 
-[data-theme="light"] .guide-article h1 {
-  color: #0f172a;
+@media (max-width: 640px) {
+  .guide-article h1 {
+    font-size: 22px;
+  }
 }
 
 .guide-lead {
   font-size: 16px;
-  color: var(--text-muted, #cbd5e1);
+  color: var(--ink-secondary, #4E5968);
   margin: 0 0 24px;
   padding-bottom: 20px;
-  border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-bottom: 1px solid var(--border, #E5E8EB);
 }
 
 .guide-play-banner {
@@ -88,20 +96,21 @@
   gap: 14px;
   padding: 18px 20px;
   border-radius: 16px;
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(59, 130, 246, 0.1));
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: var(--blue-soft, #E8F3FF);
+  border: 1px solid rgba(49, 130, 246, 0.22);
   margin: 20px 0 28px;
 }
 
 .guide-play-banner strong {
   display: block;
   font-size: 15px;
+  color: var(--ink, #191F28);
   margin-bottom: 2px;
 }
 
 .guide-play-banner span {
   font-size: 13px;
-  color: var(--text-muted, #94a3b8);
+  color: var(--ink-secondary, #4E5968);
 }
 
 .guide-play-btn {
@@ -110,21 +119,22 @@
   gap: 6px;
   padding: 10px 18px;
   border-radius: 12px;
-  background: #f59e0b;
-  color: #0b0e14 !important;
-  font-weight: 800;
+  background: var(--blue, #3182F6);
+  color: #FFFFFF !important;
+  font-weight: 700;
   font-size: 14px;
   text-decoration: none !important;
   white-space: nowrap;
+  transition: background 0.15s ease;
 }
 
 .guide-play-btn:hover {
-  filter: brightness(1.06);
+  background: var(--blue-hover, #1B64DA);
 }
 
 .guide-toc {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: var(--surface-subtle, #F9FAFB);
+  border: 1px solid var(--border, #E5E8EB);
   border-radius: 14px;
   padding: 16px 20px;
   margin-bottom: 28px;
@@ -133,7 +143,7 @@
 .guide-toc-title {
   font-size: 13px;
   font-weight: 800;
-  color: var(--amber-light, #fbbf24);
+  color: var(--blue, #3182F6);
   margin: 0 0 8px;
 }
 
@@ -146,13 +156,14 @@
 }
 
 .guide-toc a {
-  color: var(--text-main, #e2e8f0);
+  color: var(--ink-secondary, #4E5968);
   text-decoration: none;
   font-size: 14px;
+  font-weight: 500;
 }
 
 .guide-toc a:hover {
-  color: var(--amber-light, #fbbf24);
+  color: var(--blue, #3182F6);
   text-decoration: underline;
 }
 
@@ -160,25 +171,23 @@
   margin: 32px 0 12px;
   font-size: 20px;
   font-weight: 800;
-  color: var(--amber-light, #fbbf24);
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  letter-spacing: -0.01em;
+  color: var(--ink, #191F28);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border, #E5E8EB);
 }
 
 .guide-article h3 {
   margin: 20px 0 8px;
   font-size: 16px;
   font-weight: 700;
-  color: #f8fafc;
-}
-
-[data-theme="light"] .guide-article h3 {
-  color: #1e293b;
+  color: var(--ink, #191F28);
 }
 
 .guide-article p {
   margin: 0 0 14px;
   font-size: 15px;
+  color: var(--ink-secondary, #4E5968);
 }
 
 .guide-article ul,
@@ -190,13 +199,31 @@
 .guide-article li {
   margin-bottom: 6px;
   font-size: 15px;
+  color: var(--ink-secondary, #4E5968);
+}
+
+.guide-article strong {
+  color: var(--ink, #191F28);
+  font-weight: 700;
+}
+
+.guide-article a {
+  color: var(--blue, #3182F6);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-article a:hover {
+  color: var(--blue-hover, #1B64DA);
 }
 
 .guide-table-wrap {
   overflow-x: auto;
   margin: 14px 0 22px;
   border-radius: 12px;
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--border, #E5E8EB);
+  background: var(--surface, #FFFFFF);
 }
 
 .guide-table {
@@ -209,12 +236,13 @@
 .guide-table th,
 .guide-table td {
   padding: 11px 14px;
-  border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-bottom: 1px solid var(--border, #E5E8EB);
+  color: var(--ink-secondary, #4E5968);
 }
 
 .guide-table th {
-  background: rgba(245, 158, 11, 0.1);
-  color: var(--amber-light, #fbbf24);
+  background: var(--surface-subtle, #F9FAFB);
+  color: var(--ink, #191F28);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -224,31 +252,32 @@
 }
 
 .guide-callout {
-  background: rgba(59, 130, 246, 0.08);
-  border-left: 4px solid #3b82f6;
+  background: var(--blue-soft, #E8F3FF);
+  border-left: 4px solid var(--blue, #3182F6);
   border-radius: 0 12px 12px 0;
   padding: 14px 18px;
   margin: 18px 0;
   font-size: 14px;
+  color: var(--ink, #191F28);
 }
 
 .guide-callout.is-tip {
-  background: rgba(16, 185, 129, 0.08);
-  border-left-color: #10b981;
+  background: var(--green-soft, #E6F8F0);
+  border-left-color: var(--green, #03B26C);
 }
 
 .guide-faq-item {
   padding: 14px 16px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: var(--surface-subtle, #F9FAFB);
+  border: 1px solid var(--border, #E5E8EB);
   margin-bottom: 10px;
 }
 
 .guide-faq-item strong {
   display: block;
   margin-bottom: 6px;
-  color: var(--amber-light, #fbbf24);
+  color: var(--ink, #191F28);
 }
 
 .guide-related-grid {
@@ -262,15 +291,17 @@
   display: block;
   padding: 14px 16px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: var(--surface-subtle, #F9FAFB);
+  border: 1px solid var(--border, #E5E8EB);
   text-decoration: none !important;
   color: inherit;
-  transition: border-color 0.2s, transform 0.2s;
+  transition: border-color 0.2s, transform 0.2s, background 0.2s, box-shadow 0.2s;
 }
 
 .guide-related-card:hover {
-  border-color: var(--amber-light, #fbbf24);
+  border-color: var(--blue, #3182F6);
+  background: var(--surface, #FFFFFF);
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(16, 24, 40, 0.04));
   transform: translateY(-2px);
 }
 
@@ -278,27 +309,46 @@
   display: block;
   font-size: 14px;
   margin-bottom: 4px;
-  color: var(--amber-light, #fbbf24);
+  color: var(--blue, #3182F6);
 }
 
 .guide-related-card span {
   font-size: 13px;
-  color: var(--text-muted, #94a3b8);
+  color: var(--ink-secondary, #4E5968);
 }
 
 /* Guides Index Grid */
 .guides-hero {
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--border, #E5E8EB);
+  border-radius: 20px;
+  padding: 28px 28px;
   margin-bottom: 24px;
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(16, 24, 40, 0.04));
 }
 
 .guides-hero h1 {
   margin: 0 0 8px;
-  font-size: 28px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink, #191F28);
 }
 
 .guides-hero p {
   margin: 0;
-  color: var(--text-muted, #94a3b8);
+  font-size: 15px;
+  color: var(--ink-secondary, #4E5968);
+}
+
+@media (max-width: 640px) {
+  .guides-hero {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+  .guides-hero h1 {
+    font-size: 22px;
+  }
 }
 
 .guides-grid {
@@ -313,37 +363,37 @@
   justify-content: space-between;
   padding: 20px;
   border-radius: 18px;
-  background: var(--surface, #141923);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--border, #E5E8EB);
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(16, 24, 40, 0.04));
   text-decoration: none;
   color: inherit;
-  transition: border-color 0.2s, transform 0.2s;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 .guide-index-card:hover {
-  border-color: var(--amber-light, #fbbf24);
+  border-color: var(--blue, #3182F6);
+  box-shadow: var(--shadow-sm, 0 2px 10px rgba(16, 24, 40, 0.05));
   transform: translateY(-2px);
 }
 
 .guide-index-card h2 {
   margin: 10px 0 8px;
   font-size: 18px;
-  color: #ffffff;
-}
-
-[data-theme="light"] .guide-index-card h2 {
-  color: #0f172a;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink, #191F28);
 }
 
 .guide-index-card p {
   margin: 0 0 14px;
   font-size: 14px;
-  color: var(--text-muted, #94a3b8);
+  color: var(--ink-secondary, #4E5968);
   line-height: 1.6;
 }
 
 .guide-index-more {
   font-size: 13px;
   font-weight: 700;
-  color: var(--amber-light, #fbbf24);
+  color: var(--blue, #3182F6);
 }

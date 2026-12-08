@@ -14,3 +14,4 @@ User-agent: Mediapartners-Google
 Allow: /
 
 Sitemap: https://ksnackgames.com/sitemap.xml
+Sitemap: https://ksnackgames.com/novel/sitemap.xml

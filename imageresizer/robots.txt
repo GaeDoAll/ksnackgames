@@ -1,11 +1,42 @@
 User-Agent: *
 Allow: /
 
+User-Agent: Googlebot
+Allow: /
+
+User-Agent: Google-Extended
+Allow: /
+
 User-Agent: Yeti
 Allow: /
 
-User-Agent: Googlebot
+User-Agent: Bingbot
+Allow: /
+
+User-Agent: Daum
+Allow: /
+
+User-Agent: GPTBot
+Allow: /
+
+User-Agent: OAI-SearchBot
+Allow: /
+
+User-Agent: ChatGPT-User
+Allow: /
+
+User-Agent: ClaudeBot
+Allow: /
+
+User-Agent: anthropic-ai
+Allow: /
+
+User-Agent: PerplexityBot
+Allow: /
+
+User-Agent: Applebot-Extended
 Allow: /
 
 Host: https://ksnackgames.com
 Sitemap: https://ksnackgames.com/sitemap.xml
+Sitemap: https://ksnackgames.com/imageresizer/sitemap.xml

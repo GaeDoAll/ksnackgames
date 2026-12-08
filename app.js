@@ -183,8 +183,117 @@
     }
   }
 
+  let latestPortalStatsData = null;
+  let latestGa4AllData = null;
+  let latestGa4TodayData = null;
+  let footerStatsMode = "visitors"; // "visitors" | "events" | "views"
+
+  function cycleFooterStatsMode() {
+    footerStatsMode =
+      footerStatsMode === "visitors"
+        ? "events"
+        : footerStatsMode === "events"
+          ? "views"
+          : "visitors";
+    if (latestPortalStatsData) renderFooterStats(latestPortalStatsData);
+  }
+
+  function fetchGa4FooterSummary() {
+    if (latestGa4AllData && latestGa4TodayData) return;
+    fetch("/analytics/api/analytics?range=all")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (json && json.overview) {
+          latestGa4AllData = json.overview;
+          if (latestPortalStatsData) renderFooterStats(latestPortalStatsData);
+        }
+      })
+      .catch(() => {});
+
+    fetch("/analytics/api/analytics?range=today")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (json && json.overview) {
+          latestGa4TodayData = json.overview;
+          if (latestPortalStatsData) renderFooterStats(latestPortalStatsData);
+        }
+      })
+      .catch(() => {});
+  }
+
+  function renderFooterStats(data) {
+    if (!data || !data.ok) return;
+    latestPortalStatsData = data;
+    fetchGa4FooterSummary();
+
+    ["fsModeToggle", "fsTodayBtn", "fsTotalBtn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && !el.dataset.bound) {
+        el.dataset.bound = "1";
+        el.addEventListener("click", cycleFooterStatsMode);
+      }
+    });
+
+    const liveEl = document.getElementById("fsLiveText");
+    const modeBtn = document.getElementById("fsModeToggle");
+    const todayValEl = document.getElementById("fsTodayVal");
+    const todaySubEl = document.getElementById("fsTodaySub");
+    const totalValEl = document.getElementById("fsTotalVal");
+    const totalSubEl = document.getElementById("fsTotalSub");
+
+    if (liveEl) {
+      liveEl.textContent = `LIVE ${Number(data.activeUsers ?? data.liveNow ?? 1).toLocaleString("ko-KR")}명 접속 중`;
+    }
+
+    const todayVisitors = Math.max(
+      Number(data.today?.visitors || 0),
+      Number(latestGa4TodayData?.activeUsers || 0)
+    );
+    const totalVisitors = Math.max(
+      Number(data.total?.visitors || 0),
+      Number(latestGa4AllData?.activeUsers || 0)
+    );
+    const todayViews = Math.max(
+      Number(data.today?.views || 0),
+      Number(latestGa4TodayData?.screenPageViews || 0)
+    );
+    const totalViews = Math.max(
+      Number(data.total?.views || 0),
+      Number(latestGa4AllData?.screenPageViews || 0)
+    );
+    const todayEvents = Math.max(
+      todayViews + Number(data.today?.plays || 0),
+      Number(latestGa4TodayData?.totalEvents || 0)
+    );
+    const totalEvents = Math.max(
+      totalViews + Number(data.total?.plays || 0),
+      Number(latestGa4AllData?.totalEvents || 0)
+    );
+
+    if (footerStatsMode === "events") {
+      if (modeBtn) modeBtn.textContent = "이벤트";
+      animateNumber(todayValEl, todayEvents, "건");
+      animateNumber(totalValEl, totalEvents, "건");
+      if (todaySubEl) todaySubEl.textContent = `페이지뷰 ${todayViews.toLocaleString("ko-KR")}회`;
+      if (totalSubEl) totalSubEl.textContent = `누적 뷰 ${totalViews.toLocaleString("ko-KR")}회`;
+    } else if (footerStatsMode === "views") {
+      if (modeBtn) modeBtn.textContent = "페이지뷰";
+      animateNumber(todayValEl, todayViews, "회");
+      animateNumber(totalValEl, totalViews, "회");
+      if (todaySubEl) todaySubEl.textContent = `이벤트 ${todayEvents.toLocaleString("ko-KR")}건`;
+      if (totalSubEl) totalSubEl.textContent = `누적 이벤트 ${totalEvents.toLocaleString("ko-KR")}건`;
+    } else {
+      if (modeBtn) modeBtn.textContent = "방문자";
+      animateNumber(todayValEl, todayVisitors, "명");
+      animateNumber(totalValEl, totalVisitors, "명");
+      if (todaySubEl) todaySubEl.textContent = `이벤트 ${todayEvents.toLocaleString("ko-KR")}건`;
+      if (totalSubEl) totalSubEl.textContent = `누적 이벤트 ${totalEvents.toLocaleString("ko-KR")}건`;
+    }
+  }
+
   function renderPortalAnalytics(data) {
     if (!data || !data.ok) return;
+    renderFooterStats(data);
     syncGamePlayCounts(data);
 
     // 방문자가 적을 때 공개 통계는 오히려 신뢰도를 떨어뜨리므로, 일정 규모 이상일 때만 노출합니다.
@@ -597,7 +706,19 @@
   function matchesCategory(g, cat) {
     if (cat === "all") return true;
     if (cat === "game") return g.category !== "ai" && g.category !== "tool";
-    return g.category === cat;
+    if (g.category === cat) return true;
+    if (Array.isArray(g.categories) && g.categories.includes(cat)) return true;
+    if (
+      cat === "sim" &&
+      g.id !== "xmas-pinggye" &&
+      g.id !== "six-oclock-survivors" &&
+      g.category !== "ai" &&
+      g.category !== "tool" &&
+      /시뮬|생존|살아남기/.test((g.title || "") + " " + (g.summary || ""))
+    ) {
+      return true;
+    }
+    return false;
   }
 
   function renderCategoryCounts() {
@@ -667,7 +788,7 @@
         const illusSvg = (window.GAME_ILLUSTRATIONS && window.GAME_ILLUSTRATIONS[g.id]) || "";
         const catClass = g.category === "ai" ? "card-cat card-cat-ai" : "card-cat";
         const kindClass = g.category === "tool" ? "is-tool" : g.category === "ai" ? "is-ai" : "is-game";
-        const ctaLabel = g.category === "tool" ? "사용하기 ▶" : "바로 플레이 ▶";
+        const ctaLabel = g.category === "tool" ? "바로 사용하기 ▶" : "지금 바로 플레이 ▶";
         const tagsHtml = (g.tags || [])
           .map((t) => `<button type="button" class="card-tag-btn" data-tag-filter="${escapeHtml(t)}">${escapeHtml(t)}</button>`)
           .join(" ");
@@ -743,18 +864,48 @@
         const id = btn.dataset.shareId;
         const title = btn.dataset.shareTitle;
         const rawUrl = btn.dataset.shareUrl || "";
+        const baseOrigin =
+          window.location.hostname === "www.ksnackgames.com" ||
+          window.location.hostname.endsWith(".vercel.app")
+            ? "https://ksnackgames.com"
+            : window.location.origin;
         const fullUrl = rawUrl.startsWith("http")
           ? rawUrl
-          : `${window.location.origin}${rawUrl.startsWith("/") ? "" : "/"}${rawUrl}`;
+          : `${baseOrigin}${rawUrl.startsWith("/") ? "" : "/"}${rawUrl}`;
+        const isKakaoInApp = /KAKAOTALK/i.test(navigator.userAgent || "");
+        if (isKakaoInApp && window.KSnackKakao && typeof window.KSnackKakao.share === "function") {
+          track("share", { game_id: id, source: "portal_card_kakao" });
+          window.KSnackKakao.share({
+            gameId: id,
+            title: title,
+            url: fullUrl,
+            imageUrl: `https://ksnackgames.com/analytics/api/og?game=${encodeURIComponent(id)}`
+          });
+          return;
+        }
         try {
           if (navigator.share) {
             await navigator.share({ title, url: fullUrl });
           } else if (navigator.clipboard) {
             await navigator.clipboard.writeText(fullUrl);
           }
-        } catch (_) {}
+        } catch (_) {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = fullUrl;
+            ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          } catch (__) {}
+        }
         track("share", { game_id: id, source: "portal_card" });
-        showToast(`🔗 '${title}' 링크가 복사되었습니다!`);
+        if (window.KSnackPass && typeof window.KSnackPass.awardSnsShareCard === "function") {
+          window.KSnackPass.awardSnsShareCard(id, title);
+        } else {
+          showToast(`🔗 '${title}' 링크가 복사되었습니다!`);
+        }
       });
     });
 
@@ -1002,7 +1153,7 @@
     applyTheme(savedTheme);
 
     try {
-      const res = await fetch("./games.json?v=20261203-2", { cache: "no-store" });
+      const res = await fetch("./games.json?v=20261208-1", { cache: "no-store" });
       if (!res.ok) throw new Error("fetch failed");
       games = await res.json();
     } catch (_) {
@@ -1037,26 +1188,17 @@
     }, 60000);
   }
 
-  const MOOD_LABELS = {
-    commute: "출퇴근 3분 컷",
-    office: "K-직장인 과몰입",
-    brain: "두뇌·심리 테스트",
-    party: "팩폭·내깃거리",
-    favorites: "내 즐겨찾기",
-  };
-
   function updateFilterStatus(count) {
     if (!el.filterStatus) return;
     const activePill = el.categoryPills.querySelector(".pill.active");
     const rawLabel = activePill
       ? activePill.textContent.replace(/\(\d+\)\s*$/, "").trim()
       : "전체";
-    const moodSuffix = activeMood && MOOD_LABELS[activeMood] ? ` · ${MOOD_LABELS[activeMood]}` : "";
     const q = searchQuery.trim();
     if (q) {
-      el.filterStatus.innerHTML = `${rawLabel}${moodSuffix} · '<strong>${q.replace(/</g, "&lt;")}</strong>' 검색 결과 <strong>${count}</strong>개`;
+      el.filterStatus.innerHTML = `${rawLabel} · '<strong>${q.replace(/</g, "&lt;")}</strong>' 검색 결과 <strong>${count}</strong>개`;
     } else {
-      el.filterStatus.innerHTML = `${rawLabel}${moodSuffix} · 총 <strong>${count}</strong>개`;
+      el.filterStatus.innerHTML = `${rawLabel} · 총 <strong>${count}</strong>개`;
     }
   }
 
@@ -1069,15 +1211,31 @@
     window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   }
 
+  function setActiveCategory(cat) {
+    activeCategory = cat || "all";
+    el.categoryPills.querySelectorAll(".pill").forEach((p) => {
+      const isMatch = p.dataset.cat === activeCategory;
+      p.classList.toggle("active", isMatch);
+      p.setAttribute("aria-selected", isMatch ? "true" : "false");
+    });
+    document.querySelectorAll(".primary-nav-link").forEach((nav) => {
+      if (activeCategory === "tool") {
+        nav.classList.toggle("active", nav.dataset.navCat === "tool");
+      } else if (activeCategory === "ai") {
+        nav.classList.toggle("active", nav.dataset.navCat === "ai");
+      } else {
+        nav.classList.toggle("active", nav.dataset.navCat === "game");
+      }
+    });
+    renderGames();
+    track("portal_category_filter", { category: activeCategory });
+  }
+
   // 상단 대표 카테고리 '게임' / '서비스' / 'Tool(도구)' 버튼 클릭 시 해당 필터 + 필터 바 위치로 정확히 스크롤
   document.querySelectorAll("[data-nav-cat='game'], [data-nav-cat='ai'], [data-nav-cat='tool']").forEach((btn) => {
     btn.addEventListener("click", () => {
       const cat = btn.dataset.navCat;
-      const targetPill = el.categoryPills.querySelector(`[data-cat='${cat}']`);
-      if (targetPill) targetPill.click();
-      document.querySelectorAll(".primary-nav-link").forEach((nav) => {
-        nav.classList.toggle("active", nav.dataset.navCat === cat);
-      });
+      setActiveCategory(cat);
       scrollToFilterBar();
     });
   });
@@ -1085,43 +1243,14 @@
   // 이벤트 바인딩
   el.categoryPills.querySelectorAll(".pill").forEach((pill) => {
     pill.addEventListener("click", () => {
-      activeCategory = pill.dataset.cat;
-      el.categoryPills.querySelectorAll(".pill").forEach((p) => {
-        p.classList.remove("active");
-        p.setAttribute("aria-selected", "false");
-      });
-      pill.classList.add("active");
-      pill.setAttribute("aria-selected", "true");
-      if (activeCategory === "all" && activeMood) {
-        activeMood = "";
-        const chipsWrap = document.getElementById("moodChips");
-        const hintEl = document.getElementById("moodPickerHint");
-        if (chipsWrap) {
-          chipsWrap.querySelectorAll("[data-mood]").forEach((b) => b.classList.remove("active"));
-        }
-        if (hintEl) {
-          hintEl.textContent = "버튼을 누르면 맞춤 스낵만 골라드려요";
-        }
-      }
-      document.querySelectorAll(".primary-nav-link").forEach((nav) => {
-        if (activeCategory === "tool") {
-          nav.classList.toggle("active", nav.dataset.navCat === "tool");
-        } else if (activeCategory === "ai") {
-          nav.classList.toggle("active", nav.dataset.navCat === "ai");
-        } else if (activeCategory === "game" || activeCategory === "all") {
-          nav.classList.toggle("active", nav.dataset.navCat === "game");
-        }
-      });
-      renderGames();
-      track("portal_category_filter", { category: activeCategory });
+      setActiveCategory(pill.dataset.cat);
     });
   });
 
   // URL 쿼리(?cat=tool 등)로 진입 시 해당 카테고리 자동 활성화
   const urlCat = new URLSearchParams(window.location.search).get("cat");
   if (urlCat) {
-    const initialPill = el.categoryPills.querySelector(`[data-cat='${urlCat}']`);
-    if (initialPill) initialPill.click();
+    setActiveCategory(urlCat);
   }
 
   if (el.searchInput) {
@@ -1225,7 +1354,7 @@
     }
   });
 
-  let currentHubRankScope = "alltime";
+  let currentHubRankScope = "daily";
 
   function medalForRank(rank) {
     if (rank === 1) return "🥇";
@@ -1279,7 +1408,10 @@
         return `${it.emoji}${lv > 0 ? "+" + lv : ""}`;
       });
       const b = p.activeBonuses || { scPct: 0, xpPct: 0 };
-      const eqText = eqNames.length > 0 ? `장착 ${eqNames.join(" ")}` : "장착 슬롯 비어있음";
+      const eqPreview = eqNames.length > 5
+        ? `${eqNames.slice(0, 5).join(" ")} 외 ${eqNames.length - 5}개`
+        : eqNames.join(" ");
+      const eqText = eqNames.length > 0 ? `장착 ${eqNames.length}/10 (${eqPreview})` : "장착 슬롯 비어있음 (0/10)";
       const unlockedLen = (p.unlockedTitles || []).length;
       const totalTitles = (p.titleCatalog || []).length;
       loadoutLine.textContent = `🏷️ 칭호 ${unlockedLen}/${totalTitles} · 🎒 ${eqText} · 버프 SC+${b.scPct}% XP+${b.xpPct}%`;
@@ -1342,7 +1474,23 @@
 
     if (rList && rBadge) {
       const board = sdk.getLeaderboard ? sdk.getLeaderboard(currentHubRankScope, "portal") : sdk.getVirtualLeaderboard("portal");
-      const boardTier = sdk.getSkillTier ? sdk.getSkillTier(board.myScore) : { name: "언랭크" };
+      const tiers = Array.isArray(sdk.LOL_TIERS) ? sdk.LOL_TIERS : [];
+      const myTierScore = typeof board.myTierScore === "number" ? board.myTierScore : Math.max(p.totalScore || 0, board.myScore || 0);
+      const boardTier = sdk.getSkillTier ? sdk.getSkillTier(myTierScore) : { id: "unranked", name: "언랭크", minScore: 0, color: "#94a3b8", bg: "rgba(148,163,184,0.16)", border: "rgba(148,163,184,0.35)" };
+      const getNextTier = (score) => {
+        const cur = sdk.getSkillTier ? sdk.getSkillTier(score) : boardTier;
+        const idx = tiers.findIndex((t) => t.id === cur.id);
+        return idx >= 0 && idx + 1 < tiers.length ? tiers[idx + 1] : null;
+      };
+      const formatRankAge = (ts) => {
+        if (!ts) return "";
+        const diff = Math.max(0, Math.floor((Date.now() - Number(ts)) / 1000));
+        if (diff < 60) return "방금 전";
+        if (diff < 3600) return `${Math.floor(diff / 60)}분 전`;
+        if (diff < 86400) return `${Math.floor(diff / 3600)}시간 전`;
+        return `${Math.floor(diff / 86400)}일 전`;
+      };
+
       rBadge.textContent = `${boardTier.name} · ${board.myRank}위 / ${board.totalCount}명`;
       const dockRankBadge = document.getElementById("sphDockRankBadge");
       if (dockRankBadge) {
@@ -1352,18 +1500,75 @@
       if (mRankText) {
         mRankText.textContent = `${boardTier.name} · ${board.myRank}위 / ${board.totalCount}명 (${board.myScore.toLocaleString()}점)`;
       }
+
+      const rSummary = document.getElementById("sphRankSummary");
+      if (rSummary) {
+        const myNextTier = getNextTier(myTierScore);
+        const pct = board.totalCount > 1 ? Math.max(1, Math.round((board.myRank / board.totalCount) * 100)) : 100;
+        const topScore = board.list[0] ? board.list[0].score : board.myScore;
+        const gapFirst = Math.max(0, topScore - board.myScore);
+        const tierSpan = myNextTier ? Math.max(1, myNextTier.minScore - (boardTier.minScore || 0)) : 1;
+        const tierProg = myNextTier
+          ? Math.max(4, Math.min(100, Math.round(((myTierScore - (boardTier.minScore || 0)) / tierSpan) * 100)))
+          : 100;
+        const nextTierMsg = myNextTier
+          ? `다음 <strong style="color:${myNextTier.color}">${escapeHtml(myNextTier.name)}</strong>까지 <strong>+${Math.max(0, myNextTier.minScore - myTierScore).toLocaleString()}점</strong>`
+          : `<strong style="color:${boardTier.color}">🏆 최고 티어 달성!</strong>`;
+        const gapMsg = board.myRank === 1
+          ? "👑 현재 1위!"
+          : `1위까지 +${gapFirst.toLocaleString()}점 · 앞 순위 +${board.nextGap.toLocaleString()}점`;
+
+        rSummary.innerHTML = `
+          <div class="sph-rank-summary-left">
+            <span class="sph-r-tier-pill" style="color:${boardTier.color};background:${boardTier.bg};border-color:${boardTier.border}">${escapeHtml(boardTier.name)}</span>
+            <div class="sph-rank-tier-prog">
+              <div class="sph-rank-tier-meta">${nextTierMsg} <span class="sph-rank-tier-pct">(${tierProg}%)</span></div>
+              <div class="sph-rank-tier-bar"><div class="sph-rank-tier-fill" style="width:${tierProg}%;background:${boardTier.color}"></div></div>
+            </div>
+          </div>
+          <div class="sph-rank-summary-right">
+            <span class="sph-r-stat-pill">상위 ${pct}%</span>
+            <span class="sph-r-stat-text">${gapMsg}</span>
+          </div>
+        `;
+      }
+
       const top4 = board.list.slice(0, 4);
       const meRow = board.list[board.myRank - 1];
       const rows = top4.some((r) => r.isMe) ? top4 : [...top4.slice(0, 3), meRow];
+      const firstScore = board.list[0] ? board.list[0].score : 0;
+
       rList.innerHTML = rows
         .filter(Boolean)
         .map(
           (r) => {
-            const rTier = sdk.getSkillTier ? sdk.getSkillTier(r.score) : { name: `Lv.${r.level}`, color: "#94a3b8" };
+            const rTierScore = typeof r.tierScore === "number" ? r.tierScore : r.score;
+            const rTier = sdk.getSkillTier ? sdk.getSkillTier(rTierScore) : { name: `Lv.${r.level}`, color: "#94a3b8", bg: "rgba(148,163,184,0.16)", border: "rgba(148,163,184,0.35)" };
+            const rNextTier = getNextTier(rTierScore);
+            const nextText = rNextTier
+              ? `${escapeHtml(rNextTier.name)}까지 -${Math.max(0, rNextTier.minScore - rTierScore).toLocaleString()}점`
+              : "최고 티어";
+            const ageText = formatRankAge(r.at);
+            const gapFromFirst = r.rank === 1
+              ? "👑 1위"
+              : (firstScore > r.score ? `1위 -${(firstScore - r.score).toLocaleString()}점` : "동점");
             return `
           <div class="sph-r-row ${r.isMe ? "me" : ""}">
-            <span class="sph-r-name">${medalForRank(r.rank)} ${escapeHtml(r.emoji)} <span class="sph-r-lv" style="color:${rTier.color}">${escapeHtml(rTier.name)}</span> ${escapeHtml(r.nickname)}${r.isMe ? " (나)" : ""}</span>
-            <span style="color:var(--amber-light);flex:none">${r.score.toLocaleString()}점</span>
+            <div class="sph-r-left">
+              <span class="sph-r-rank">${medalForRank(r.rank)}</span>
+              <span class="sph-r-emoji">${escapeHtml(r.emoji)}</span>
+              <span class="sph-r-name">${escapeHtml(r.nickname)}${r.isMe ? " <em>(나)</em>" : ""}</span>
+            </div>
+            <div class="sph-r-mid">
+              <span class="sph-r-tier-pill" style="color:${rTier.color};background:${rTier.bg};border-color:${rTier.border}">${escapeHtml(rTier.name)}</span>
+              <span class="sph-r-meta-chip">Lv.${r.level} · ${escapeHtml(r.title)}</span>
+              ${r.playedCount > 0 ? `<span class="sph-r-meta-chip">🎮 ${r.playedCount}종</span>` : ""}
+              <span class="sph-r-meta-sub">${nextText}${ageText ? ` · ${ageText}` : ""}</span>
+            </div>
+            <div class="sph-r-right">
+              <strong class="sph-r-score">${r.score.toLocaleString()}점</strong>
+              <span class="sph-r-gap">${gapFromFirst}</span>
+            </div>
           </div>
         `;
           }
@@ -1375,12 +1580,31 @@
   function renderTickerFromBoard(data) {
     const trackEl = document.getElementById("snackTickerTrack");
     if (!trackEl) return;
-    const rawTicker = data && Array.isArray(data.ticker) ? data.ticker : [];
+    const rawTicker = (data && Array.isArray(data.ticker) ? data.ticker : []).filter((t) => {
+      if (!t) return false;
+      if (/^life_/i.test(String(t.playerId || ""))) return false;
+      if (/만원\s*\(챌린저 티어\)\s*달성/.test(String(t.text || t.line || ""))) return false;
+      return true;
+    });
     if (rawTicker.length === 0) {
       const emptyMsg = "📡 아직 오늘의 첫 기록이 없습니다. 게임을 플레이하고 실시간 전광판의 첫 주인공이 되어보세요!";
       trackEl.innerHTML = `<span>${emptyMsg}</span><span>${emptyMsg}</span>`;
       return;
     }
+
+    const sdk = window.KSnackPass;
+    const scoreMap = new Map();
+    const addScores = (arr) => {
+      if (!Array.isArray(arr)) return;
+      for (const r of arr) {
+        if (!r) continue;
+        const s = Number(r.score) || 0;
+        if (r.playerId) scoreMap.set(r.playerId, Math.max(scoreMap.get(r.playerId) || 0, s));
+        if (r.nickname) scoreMap.set(`nick:${r.nickname}`, Math.max(scoreMap.get(`nick:${r.nickname}`) || 0, s));
+      }
+    };
+    addScores(data.allTimeRankers);
+    addScores(data.dailyRankers);
 
     const formatAge = (ts) => {
       if (!ts) return "";
@@ -1391,18 +1615,61 @@
       return `${Math.floor(diff / 86400)}일 전`;
     };
 
+    const resolveGameTitles = (txt) => {
+      let out = String(txt || "");
+      if (games.length > 0) {
+        out = out.replace(/《([a-z0-9-]+)》/gi, (m, slug) => {
+          const found = games.find((g) => g.id === slug);
+          return found ? `《${found.title.split(/[:(]/)[0].trim()}》` : m;
+        });
+      }
+      return out;
+    };
+
     const html = rawTicker
-      .slice(0, 12)
+      .slice(0, 15)
       .map((t) => {
         const age = formatAge(t.at);
-        let line = String(t.line || "");
-        if (games.length > 0) {
-          line = line.replace(/《([a-z0-9-]+)》/gi, (m, slug) => {
-            const found = games.find((g) => g.id === slug);
-            return found ? `《${found.title.split(/[:(]/)[0].trim()}》` : m;
-          });
+        const pid = String(t.playerId || "");
+        const rawNick = String(t.nickname || "익명 스낵러");
+        const tierScore = Math.max(
+          scoreMap.get(pid) || 0,
+          scoreMap.get(`nick:${rawNick}`) || 0,
+          Number(t.tierScore) || 0
+        );
+        const computedTier = sdk && typeof sdk.getSkillTier === "function"
+          ? sdk.getSkillTier(tierScore)
+          : null;
+        const tier = t.tier && t.tier.name
+          ? (computedTier && tierScore > 0 ? computedTier : t.tier)
+          : (computedTier || { name: "언랭크", color: "#64748b", bg: "rgba(100,116,139,.16)", border: "rgba(100,116,139,.4)" });
+
+        let displayNick = t.displayNick || rawNick;
+        let displayId = t.displayId || "";
+        if (!t.displayNick) {
+          const tagMatch = rawNick.match(/^(.*?)\s*(#\d{4})$/);
+          if (tagMatch && tagMatch[1].trim()) {
+            displayNick = tagMatch[1].trim();
+            displayId = tagMatch[2];
+          } else if (pid) {
+            displayId = `#${pid.slice(-6)}`;
+          }
         }
-        return `<span>${escapeHtml(line)}${age ? ` <em class="ticker-time">${escapeHtml(age)}</em>` : ""}</span>`;
+
+        const evIcon = t.prefix || "🎮";
+        let msg = t.text ? resolveGameTitles(t.text) : resolveGameTitles(String(t.line || ""));
+        if (!t.text && msg) {
+          msg = msg.replace(/^[^\[]*\[[^\]]+\]\s*/, "").replace(/^.*?님이\s*/, "");
+        }
+
+        return `<span class="ticker-item">`
+          + `<span class="ticker-ev" aria-hidden="true">${escapeHtml(evIcon)}</span>`
+          + `<span class="ticker-tier" style="color:${escapeHtml(tier.color)};background:${escapeHtml(tier.bg)};border-color:${escapeHtml(tier.border)}">${escapeHtml(tier.name)}</span>`
+          + `<span class="ticker-user"><strong class="ticker-nick">${escapeHtml(displayNick)}</strong>${displayId ? `<span class="ticker-id">${escapeHtml(displayId)}</span>` : ""}</span>`
+          + `<span class="ticker-sep" aria-hidden="true">·</span>`
+          + `<span class="ticker-msg">${escapeHtml(msg)}</span>`
+          + `${age ? `<em class="ticker-time">${escapeHtml(age)}</em>` : ""}`
+          + `</span>`;
       })
       .join("");
     trackEl.innerHTML = html + html;
@@ -1525,7 +1792,7 @@
 
     document.querySelectorAll("[data-hub-rank-scope]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        currentHubRankScope = btn.getAttribute("data-hub-rank-scope") || "alltime";
+        currentHubRankScope = btn.getAttribute("data-hub-rank-scope") || "daily";
         document.querySelectorAll("[data-hub-rank-scope]").forEach((b) => {
           b.classList.toggle("active", b === btn);
         });
@@ -1709,10 +1976,76 @@
 
   // ===== 3. 상황별 무드 피커 =====
   function wireMoodPicker() {
+    const strip = document.getElementById("moodPickerStrip");
+    const toggleBtn = document.getElementById("moodToggleBtn");
     const chipsWrap = document.getElementById("moodChips");
     const hintEl = document.getElementById("moodPickerHint");
     if (!chipsWrap) return;
     updateFavBadge();
+
+    if (toggleBtn && strip) {
+      toggleBtn.addEventListener("click", () => {
+        const isOpen = chipsWrap.hasAttribute("hidden");
+        if (isOpen) {
+          chipsWrap.removeAttribute("hidden");
+          strip.classList.remove("is-collapsed");
+          toggleBtn.setAttribute("aria-expanded", "true");
+          if (hintEl && !activeMood) hintEl.textContent = "버튼을 누르면 맞춤 스낵만 골라드려요 ▴";
+        } else {
+          chipsWrap.setAttribute("hidden", "");
+          strip.classList.add("is-collapsed");
+          toggleBtn.setAttribute("aria-expanded", "false");
+          if (hintEl && !activeMood) hintEl.textContent = "눌러서 상황별 추천 보기 ▾";
+        }
+      });
+    }
+
+    const dockMoreBtn = document.getElementById("sphDockMoreBtn");
+    const dockMoreWrap = document.getElementById("sphDockMoreWrap");
+    if (dockMoreBtn && dockMoreWrap) {
+      dockMoreBtn.addEventListener("click", () => {
+        const isOpen = dockMoreWrap.hasAttribute("hidden");
+        if (isOpen) {
+          dockMoreWrap.removeAttribute("hidden");
+          dockMoreBtn.classList.add("is-active");
+          dockMoreBtn.setAttribute("aria-expanded", "true");
+        } else {
+          dockMoreWrap.setAttribute("hidden", "");
+          dockMoreBtn.classList.remove("is-active");
+          dockMoreBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    const tickerBar = document.getElementById("snackTickerBar");
+    const tickerHideBtn = document.getElementById("tickerHideBtn");
+    const lprHideBtn = document.getElementById("lprHideBtn");
+
+    function applyLivePrefs() {
+      try {
+        const hideTicker = localStorage.getItem("ksnack_hide_ticker") === "1";
+        const hideLpr = localStorage.getItem("ksnack_hide_lpr") === "1";
+        if (tickerBar) {
+          if (hideTicker) tickerBar.setAttribute("hidden", "");
+          else tickerBar.removeAttribute("hidden");
+        }
+        document.body.classList.toggle("lpr-hidden", hideLpr);
+      } catch (_) {}
+    }
+    applyLivePrefs();
+
+    if (tickerHideBtn) {
+      tickerHideBtn.addEventListener("click", () => {
+        try { localStorage.setItem("ksnack_hide_ticker", "1"); } catch (_) {}
+        applyLivePrefs();
+      });
+    }
+    if (lprHideBtn) {
+      lprHideBtn.addEventListener("click", () => {
+        try { localStorage.setItem("ksnack_hide_lpr", "1"); } catch (_) {}
+        applyLivePrefs();
+      });
+    }
 
     const MOOD_HINTS = {
       commute: "🚇 지하철·버스에서 가볍게 한 판! 초고속 스낵만 모았어요.",
@@ -2345,6 +2678,13 @@
     const rouletteBtn = document.getElementById("leftRouletteBtn");
     const kakaoBtn = document.getElementById("leftKakaoShareBtn");
     const badgeEl = document.getElementById("leftKakaoShareBadge");
+    const openChatBtn = document.getElementById("leftOpenChatBtn");
+    const openChatOverlay = document.getElementById("openChatModalOverlay");
+    const openChatCloseBtn = document.getElementById("btnCloseOpenChatModal");
+    const openChatCancelBtn = document.getElementById("btnCancelOpenChat");
+    const openChatAcceptBtn = document.getElementById("btnAcceptOpenChat");
+
+    const KAKAO_OPEN_CHAT_URL = "https://open.kakao.com/o/gWQM5t0i";
 
     const syncShareBadge = () => {
       if (!badgeEl) return;
@@ -2372,6 +2712,48 @@
         }
         track("portal_left_rail_kakao_share", {});
         setTimeout(syncShareBadge, 400);
+      });
+    }
+
+    const openOpenChatModal = () => {
+      if (!openChatOverlay) return;
+      openChatOverlay.classList.remove("hidden");
+    };
+
+    const closeOpenChatModal = () => {
+      if (!openChatOverlay) return;
+      openChatOverlay.classList.add("hidden");
+    };
+
+    if (openChatBtn) {
+      openChatBtn.addEventListener("click", () => {
+        openOpenChatModal();
+        track("portal_left_rail_open_chat_click", {});
+      });
+    }
+
+    if (openChatCloseBtn) openChatCloseBtn.addEventListener("click", closeOpenChatModal);
+    if (openChatCancelBtn) openChatCancelBtn.addEventListener("click", closeOpenChatModal);
+    if (openChatOverlay) {
+      openChatOverlay.addEventListener("click", (e) => {
+        if (e.target === openChatOverlay) closeOpenChatModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !openChatOverlay.classList.contains("hidden")) {
+          closeOpenChatModal();
+        }
+      });
+    }
+
+    if (openChatAcceptBtn) {
+      openChatAcceptBtn.addEventListener("click", () => {
+        closeOpenChatModal();
+        if (KAKAO_OPEN_CHAT_URL) {
+          window.open(KAKAO_OPEN_CHAT_URL, "_blank", "noopener,noreferrer");
+          track("portal_left_rail_open_chat_accept", {});
+        } else {
+          alert("오픈채팅방 링크가 아직 설정되지 않았습니다.\napp.js의 KAKAO_OPEN_CHAT_URL에 오픈채팅방 링크를 입력해 주세요!");
+        }
       });
     }
 

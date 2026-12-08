@@ -22,6 +22,8 @@
   const modeTabs = document.querySelectorAll(".mode-tab");
   const panels = {
     basic: document.getElementById("panel-basic"),
+    salary: document.getElementById("panel-salary"),
+    loan: document.getElementById("panel-loan"),
     percent: document.getElementById("panel-percent"),
     tax: document.getElementById("panel-tax"),
     unit: document.getElementById("panel-unit"),
@@ -436,6 +438,18 @@
       } else if (type === "round-100") {
         next = Math.floor(current / 100) * 100;
         label = `${formatNumber(current)} (100원 절사)`;
+      } else if (type.startsWith("div-")) {
+        const n = Number(type.split("-")[1]);
+        if (!Number.isFinite(n) || n <= 0) return;
+        next = cleanFloat(current / n);
+        label = `${formatNumber(current)} ÷ ${n}명 (N빵)`;
+      } else if (type.startsWith("disc-")) {
+        const rate = Number(type.split("-")[1]);
+        if (!Number.isFinite(rate)) return;
+        next = cleanFloat(current * (1 - rate / 100));
+        label = `${formatNumber(current)} - ${rate}% 할인`;
+      } else {
+        return;
       }
 
       historyItems.unshift({
@@ -606,9 +620,10 @@
       tab.setAttribute("aria-selected", String(isTarget));
     });
     Object.entries(panels).forEach(([key, panel]) => {
-      panel.classList.toggle("hidden", key !== mode);
+      if (panel) panel.classList.toggle("hidden", key !== mode);
     });
-    if (syncUrl && window.history && window.history.replaceState) {
+    const isHub = document.documentElement.dataset.calcHub === "true";
+    if (syncUrl && isHub && window.history && window.history.replaceState) {
       const url = new URL(window.location.href);
       if (mode === "basic") url.searchParams.delete("mode");
       else url.searchParams.set("mode", mode);
@@ -643,6 +658,14 @@
         handleKeyInput(btn.dataset.key);
       } else if (btn.dataset.quick) {
         applyQuickOp(btn.dataset.quick);
+      }
+    });
+  });
+
+  document.querySelectorAll(".sub-tool-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.subOp) {
+        applyQuickOp(btn.dataset.subOp);
       }
     });
   });
@@ -698,18 +721,16 @@
     }
   });
 
-  document.addEventListener("paste", (e) => {
-    const tag = (e.target && e.target.tagName) || "";
-    if (tag === "INPUT" || tag === "TEXTAREA") return;
-    if (panels.basic.classList.contains("hidden")) return;
-    const raw = (e.clipboardData && e.clipboardData.getData("text")) || "";
-    const cleaned = raw
+  function applyPastedText(raw) {
+    const cleaned = String(raw || "")
       .replace(/[,원₩\s]/g, "")
       .replace(/[xX*]/g, "×")
       .replace(/\//g, "÷")
       .replace(/[^0-9.+\-×÷()%]/g, "");
-    if (!cleaned) return;
-    e.preventDefault();
+    if (!cleaned) {
+      showToast("붙여넣을 수식이 없습니다.");
+      return false;
+    }
     try {
       evaluateExpression(cleaned);
       expression = cleaned;
@@ -717,10 +738,38 @@
       updateDisplay();
       playClickSound();
       showToast("붙여넣은 수식을 입력했습니다.");
+      return true;
     } catch {
       showToast("수식으로 인식할 수 없는 텍스트입니다.");
+      return false;
     }
+  }
+
+  document.addEventListener("paste", (e) => {
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (panels.basic.classList.contains("hidden")) return;
+    const raw = (e.clipboardData && e.clipboardData.getData("text")) || "";
+    if (!raw.trim()) return;
+    e.preventDefault();
+    applyPastedText(raw);
   });
+
+  const pasteExprBtn = document.getElementById("pasteExprBtn");
+  if (pasteExprBtn) {
+    pasteExprBtn.addEventListener("click", async () => {
+      if (!navigator.clipboard || typeof navigator.clipboard.readText !== "function") {
+        showToast("Ctrl+V로 수식을 붙여넣어 주세요.");
+        return;
+      }
+      try {
+        const text = await navigator.clipboard.readText();
+        applyPastedText(text);
+      } catch {
+        showToast("클립보드 권한이 없어요. Ctrl+V를 이용해 주세요.");
+      }
+    });
+  }
 
   // --- Sound Toggle ---
   function updateSoundUI() {
@@ -980,8 +1029,296 @@
   unitLeftInput.addEventListener("input", syncUnitFromLeft);
   unitRightInput.addEventListener("input", syncUnitFromRight);
 
+  // --- PANEL 5: Salary & Take-Home Pay Calculator (2026 Korean 4대보험 & 간이세액 근사) ---
+  let salaryBasis = "annual"; // "annual" | "monthly"
+  let severanceMode = "excluded"; // "excluded" | "included"
+  const salaryBasisBtns = document.querySelectorAll(".seg-btn[data-salary-basis]");
+  const salarySeveranceBtns = document.querySelectorAll(".seg-btn[data-salary-sev]");
+  const salaryAmountInput = document.getElementById("salaryAmountInput");
+  const salaryInputLabel = document.getElementById("salaryInputLabel");
+  const salaryNonTaxInput = document.getElementById("salaryNonTaxInput");
+  const salaryDepSelect = document.getElementById("salaryDepSelect");
+  const salaryPresetBtns = document.querySelectorAll(".preset-chip[data-salary-preset]");
+
+  const salNetMonthOut = document.getElementById("salNetMonthOut");
+  const salNetYearOut = document.getElementById("salNetYearOut");
+  const salGrossMonthOut = document.getElementById("salGrossMonthOut");
+  const salPensionOut = document.getElementById("salPensionOut");
+  const salHealthOut = document.getElementById("salHealthOut");
+  const salCareOut = document.getElementById("salCareOut");
+  const salEmpOut = document.getElementById("salEmpOut");
+  const salIncomeTaxOut = document.getElementById("salIncomeTaxOut");
+  const salLocalTaxOut = document.getElementById("salLocalTaxOut");
+  const salTotalDedOut = document.getElementById("salTotalDedOut");
+  const copySalarySummaryBtn = document.getElementById("copySalarySummaryBtn");
+
+  function estimateMonthlyIncomeTax(taxableMonthly, dependents) {
+    if (taxableMonthly <= 1060000) return 0;
+    const annualTaxable = taxableMonthly * 12;
+    let earnedDeduction = 0;
+    if (annualTaxable <= 5000000) earnedDeduction = annualTaxable * 0.7;
+    else if (annualTaxable <= 15000000) earnedDeduction = 3500000 + (annualTaxable - 5000000) * 0.4;
+    else if (annualTaxable <= 45000000) earnedDeduction = 7500000 + (annualTaxable - 15000000) * 0.15;
+    else if (annualTaxable <= 100000000) earnedDeduction = 12000000 + (annualTaxable - 45000000) * 0.05;
+    else earnedDeduction = 14750000 + (annualTaxable - 100000000) * 0.02;
+
+    const personalDeduction = Math.max(1, dependents) * 1500000;
+    const pensionAndSpecial = Math.min(annualTaxable * 0.09, 4500000) + 1800000;
+    const taxBase = Math.max(0, annualTaxable - earnedDeduction - personalDeduction - pensionAndSpecial);
+
+    let calcTax = 0;
+    if (taxBase <= 14000000) calcTax = taxBase * 0.06;
+    else if (taxBase <= 50000000) calcTax = 840000 + (taxBase - 14000000) * 0.15;
+    else if (taxBase <= 88000000) calcTax = 6240000 + (taxBase - 50000000) * 0.24;
+    else if (taxBase <= 150000000) calcTax = 15360000 + (taxBase - 88000000) * 0.35;
+    else if (taxBase <= 300000000) calcTax = 37060000 + (taxBase - 150000000) * 0.38;
+    else calcTax = 94060000 + (taxBase - 300000000) * 0.4;
+
+    const taxCredit = calcTax <= 1300000 ? calcTax * 0.55 : 715000 + (calcTax - 1300000) * 0.3;
+    const cappedCredit = Math.min(taxCredit, annualTaxable <= 33000000 ? 740000 : annualTaxable <= 70000000 ? 660000 : 500000);
+    const finalAnnualTax = Math.max(0, calcTax - cappedCredit);
+    return Math.floor(finalAnnualTax / 12 / 10) * 10;
+  }
+
+  function updateSalaryCalculator() {
+    if (!salaryAmountInput || !salNetMonthOut) return;
+    const rawAmt = Math.max(0, Number(salaryAmountInput.value) || 0);
+    const nonTax = Math.max(0, Number(salaryNonTaxInput?.value) || 0);
+    const deps = Math.max(1, Number(salaryDepSelect?.value) || 1);
+
+    const divisor = salaryBasis === "annual" ? (severanceMode === "included" ? 13 : 12) : 1;
+    const grossMonth = Math.round(rawAmt / divisor);
+    const taxableMonth = Math.max(0, grossMonth - nonTax);
+
+    // 2026 4대보험 요율 (근로자 부담분)
+    const pensionBase = Math.min(taxableMonth, 6170000);
+    const pension = Math.floor((pensionBase * 0.045) / 10) * 10;
+    const health = Math.floor((taxableMonth * 0.03545) / 10) * 10;
+    const care = Math.floor((health * 0.1295) / 10) * 10;
+    const employment = Math.floor((taxableMonth * 0.009) / 10) * 10;
+    const incomeTax = estimateMonthlyIncomeTax(taxableMonth, deps);
+    const localTax = Math.floor((incomeTax * 0.1) / 10) * 10;
+
+    const totalDed = pension + health + care + employment + incomeTax + localTax;
+    const netMonth = Math.max(0, grossMonth - totalDed);
+
+    salGrossMonthOut.textContent = `${formatNumber(grossMonth)}원`;
+    salPensionOut.textContent = `${formatNumber(pension)}원`;
+    salHealthOut.textContent = `${formatNumber(health)}원`;
+    salCareOut.textContent = `${formatNumber(care)}원`;
+    salEmpOut.textContent = `${formatNumber(employment)}원`;
+    salIncomeTaxOut.textContent = `${formatNumber(incomeTax)}원`;
+    salLocalTaxOut.textContent = `${formatNumber(localTax)}원`;
+    salTotalDedOut.textContent = `${formatNumber(totalDed)}원`;
+    salNetMonthOut.textContent = `${formatNumber(netMonth)}원`;
+    salNetYearOut.textContent = `${formatNumber(netMonth * 12)}원`;
+  }
+
+  salaryBasisBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      salaryBasis = btn.dataset.salaryBasis;
+      salaryBasisBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      if (salaryInputLabel) {
+        salaryInputLabel.textContent = salaryBasis === "annual" ? "세전 연봉 (원)" : "세전 월급 (원)";
+      }
+      if (salaryAmountInput) {
+        salaryAmountInput.value = salaryBasis === "annual" ? "40000000" : "3500000";
+      }
+      updateSalaryCalculator();
+    });
+  });
+
+  salarySeveranceBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      severanceMode = btn.dataset.salarySev;
+      salarySeveranceBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      updateSalaryCalculator();
+    });
+  });
+
+  salaryPresetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!salaryAmountInput) return;
+      salaryAmountInput.value = btn.dataset.salaryPreset;
+      updateSalaryCalculator();
+    });
+  });
+
+  if (salaryAmountInput) salaryAmountInput.addEventListener("input", updateSalaryCalculator);
+  if (salaryNonTaxInput) salaryNonTaxInput.addEventListener("input", updateSalaryCalculator);
+  if (salaryDepSelect) salaryDepSelect.addEventListener("change", updateSalaryCalculator);
+
+  if (copySalarySummaryBtn) {
+    copySalarySummaryBtn.addEventListener("click", () => {
+      const text = `[2026 연봉·월급 실수령액]\n- 세전 월급: ${salGrossMonthOut.textContent}\n- 공제 합계: ${salTotalDedOut.textContent}\n- 월 예상 실수령액: ${salNetMonthOut.textContent}\n- 연 환산 실수령액: ${salNetYearOut.textContent}`;
+      copyToClipboard(text, "실수령액 내역을 복사했습니다!");
+    });
+  }
+
+  // --- PANEL 6: Loan & Savings Interest Calculator ---
+  let loanProductType = "loan"; // "loan" | "savings" | "deposit"
+  let loanRepayMethod = "equalPI"; // "equalPI" | "equalP" | "bullet"
+  let savingsTaxType = "normal"; // "normal" | "prefer" | "exempt"
+
+  const loanTypeBtns = document.querySelectorAll(".seg-btn[data-loan-type]");
+  const loanMethodBtns = document.querySelectorAll(".seg-btn[data-loan-method]");
+  const savingsTaxBtns = document.querySelectorAll(".seg-btn[data-savings-tax]");
+  const loanMethodRow = document.getElementById("loanMethodRow");
+  const savingsTaxRow = document.getElementById("savingsTaxRow");
+  const loanPrincipalLabel = document.getElementById("loanPrincipalLabel");
+  const loanPrincipalInput = document.getElementById("loanPrincipalInput");
+  const loanRateInput = document.getElementById("loanRateInput");
+  const loanMonthsInput = document.getElementById("loanMonthsInput");
+  const loanPresetBtns = document.querySelectorAll(".preset-chip[data-loan-preset]");
+
+  const loanMonthlyLabel = document.getElementById("loanMonthlyLabel");
+  const loanMonthlyOut = document.getElementById("loanMonthlyOut");
+  const loanInterestLabel = document.getElementById("loanInterestLabel");
+  const loanInterestOut = document.getElementById("loanInterestOut");
+  const loanTotalLabel = document.getElementById("loanTotalLabel");
+  const loanTotalOut = document.getElementById("loanTotalOut");
+  const copyLoanSummaryBtn = document.getElementById("copyLoanSummaryBtn");
+
+  function updateLoanCalculator() {
+    if (!loanPrincipalInput || !loanMonthlyOut) return;
+    const principal = Math.max(0, Number(loanPrincipalInput.value) || 0);
+    const annualRate = Math.max(0, Number(loanRateInput?.value) || 0) / 100;
+    const months = Math.max(1, Math.round(Number(loanMonthsInput?.value) || 1));
+    const r = annualRate / 12;
+
+    if (loanProductType === "loan") {
+      if (loanMethodRow) loanMethodRow.classList.remove("hidden");
+      if (savingsTaxRow) savingsTaxRow.classList.add("hidden");
+      if (loanInterestLabel) loanInterestLabel.textContent = "총 대출이자";
+      if (loanTotalLabel) loanTotalLabel.textContent = "총 상환금액";
+
+      if (loanRepayMethod === "equalPI") {
+        let monthly = 0;
+        if (r === 0) monthly = principal / months;
+        else {
+          const factor = Math.pow(1 + r, months);
+          monthly = (principal * r * factor) / (factor - 1);
+        }
+        const total = Math.round(monthly * months);
+        const totalInterest = Math.max(0, total - principal);
+        if (loanMonthlyLabel) loanMonthlyLabel.textContent = "매월 상환액 (원리금균등)";
+        loanMonthlyOut.textContent = `${formatNumber(Math.round(monthly))}원`;
+        loanInterestOut.textContent = `${formatNumber(totalInterest)}원`;
+        loanTotalOut.textContent = `${formatNumber(total)}원`;
+      } else if (loanRepayMethod === "equalP") {
+        const monthlyPrincipal = principal / months;
+        const firstMonth = monthlyPrincipal + principal * r;
+        const lastMonth = monthlyPrincipal + monthlyPrincipal * r;
+        const totalInterest = principal * r * ((months + 1) / 2);
+        const total = Math.round(principal + totalInterest);
+        if (loanMonthlyLabel) loanMonthlyLabel.textContent = "첫달 → 마지막달 상환액";
+        loanMonthlyOut.textContent = `${formatNumber(Math.round(firstMonth))}원 → ${formatNumber(Math.round(lastMonth))}원`;
+        loanInterestOut.textContent = `${formatNumber(Math.round(totalInterest))}원`;
+        loanTotalOut.textContent = `${formatNumber(total)}원`;
+      } else {
+        const monthlyInterest = principal * r;
+        const totalInterest = Math.round(monthlyInterest * months);
+        const total = Math.round(principal + totalInterest);
+        if (loanMonthlyLabel) loanMonthlyLabel.textContent = "매월 납입 이자 (만기일시)";
+        loanMonthlyOut.textContent = `${formatNumber(Math.round(monthlyInterest))}원`;
+        loanInterestOut.textContent = `${formatNumber(totalInterest)}원`;
+        loanTotalOut.textContent = `${formatNumber(total)}원`;
+      }
+    } else {
+      if (loanMethodRow) loanMethodRow.classList.add("hidden");
+      if (savingsTaxRow) savingsTaxRow.classList.remove("hidden");
+      const taxRate = savingsTaxType === "normal" ? 0.154 : savingsTaxType === "prefer" ? 0.095 : 0;
+
+      if (loanProductType === "savings") {
+        const totalPrincipal = principal * months;
+        const grossInterest = principal * r * ((months * (months + 1)) / 2);
+        const netInterest = Math.round(grossInterest * (1 - taxRate));
+        const maturity = Math.round(totalPrincipal + netInterest);
+        if (loanMonthlyLabel) loanMonthlyLabel.textContent = "총 납입 원금";
+        if (loanInterestLabel) loanInterestLabel.textContent = "세후 이자";
+        if (loanTotalLabel) loanTotalLabel.textContent = "만기 예상 수령액";
+        loanMonthlyOut.textContent = `${formatNumber(totalPrincipal)}원`;
+        loanInterestOut.textContent = `${formatNumber(netInterest)}원`;
+        loanTotalOut.textContent = `${formatNumber(maturity)}원`;
+      } else {
+        const grossInterest = principal * annualRate * (months / 12);
+        const netInterest = Math.round(grossInterest * (1 - taxRate));
+        const maturity = Math.round(principal + netInterest);
+        if (loanMonthlyLabel) loanMonthlyLabel.textContent = "예치 원금";
+        if (loanInterestLabel) loanInterestLabel.textContent = "세후 이자";
+        if (loanTotalLabel) loanTotalLabel.textContent = "만기 예상 수령액";
+        loanMonthlyOut.textContent = `${formatNumber(principal)}원`;
+        loanInterestOut.textContent = `${formatNumber(netInterest)}원`;
+        loanTotalOut.textContent = `${formatNumber(maturity)}원`;
+      }
+    }
+  }
+
+  loanTypeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      loanProductType = btn.dataset.loanType;
+      loanTypeBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      if (loanPrincipalLabel) {
+        loanPrincipalLabel.textContent =
+          loanProductType === "loan"
+            ? "대출 원금 (원)"
+            : loanProductType === "savings"
+              ? "월 적립금 (원)"
+              : "예금 예치금 (원)";
+      }
+      if (loanPrincipalInput) {
+        loanPrincipalInput.value =
+          loanProductType === "loan" ? "100000000" : loanProductType === "savings" ? "500000" : "30000000";
+      }
+      if (loanRateInput) {
+        loanRateInput.value = loanProductType === "loan" ? "4.2" : "3.5";
+      }
+      if (loanMonthsInput) {
+        loanMonthsInput.value = loanProductType === "loan" ? "360" : "12";
+      }
+      updateLoanCalculator();
+    });
+  });
+
+  loanMethodBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      loanRepayMethod = btn.dataset.loanMethod;
+      loanMethodBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      updateLoanCalculator();
+    });
+  });
+
+  savingsTaxBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      savingsTaxType = btn.dataset.savingsTax;
+      savingsTaxBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      updateLoanCalculator();
+    });
+  });
+
+  loanPresetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!loanPrincipalInput) return;
+      loanPrincipalInput.value = btn.dataset.loanPreset;
+      updateLoanCalculator();
+    });
+  });
+
+  if (loanPrincipalInput) loanPrincipalInput.addEventListener("input", updateLoanCalculator);
+  if (loanRateInput) loanRateInput.addEventListener("input", updateLoanCalculator);
+  if (loanMonthsInput) loanMonthsInput.addEventListener("input", updateLoanCalculator);
+
+  if (copyLoanSummaryBtn) {
+    copyLoanSummaryBtn.addEventListener("click", () => {
+      const text = `[이자 계산 결과]\n- ${loanMonthlyLabel.textContent}: ${loanMonthlyOut.textContent}\n- ${loanInterestLabel.textContent}: ${loanInterestOut.textContent}\n- ${loanTotalLabel.textContent}: ${loanTotalOut.textContent}`;
+      copyToClipboard(text, "이자 계산 결과를 복사했습니다!");
+    });
+  }
+
   // --- Initial Boot ---
-  const initialMode = new URLSearchParams(window.location.search).get("mode");
+  const urlMode = new URLSearchParams(window.location.search).get("mode");
+  const defaultMode = document.documentElement.dataset.calcMode || "basic";
+  const initialMode = urlMode && panels[urlMode] ? urlMode : defaultMode;
   if (initialMode && panels[initialMode]) {
     switchMode(initialMode, false);
   }
@@ -992,4 +1329,6 @@
   updatePercentCalculators();
   updateTaxCalculators();
   syncUnitFromLeft();
+  updateSalaryCalculator();
+  updateLoanCalculator();
 })();

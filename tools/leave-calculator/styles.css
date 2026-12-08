@@ -1,27 +1,27 @@
 :root {
-  --bg: #f4f6fb;
-  --surface: #ffffff;
-  --surface-alt: #f8fafc;
-  --text: #111827;
-  --text-muted: #6b7280;
-  --border: #e5e7eb;
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
-  --primary-soft: #eff6ff;
-  --accent: #ff5a36;
-  --accent-soft: #fff1ed;
+  --bg: #DCD8CE;
+  --surface: #EAE6DC;
+  --surface-alt: #D4CFC4;
+  --text: #1A1A20;
+  --text-muted: #5A5A66;
+  --border: rgba(26, 26, 32, 0.14);
+  --primary: #FF5E1A;
+  --primary-dark: #D9480F;
+  --primary-soft: rgba(255, 199, 0, 0.22);
+  --accent: #FF5E1A;
+  --accent-soft: rgba(255, 94, 26, 0.13);
   --kakao: #fee500;
   --kakao-text: #191919;
   --success: #059669;
   --success-soft: #ecfdf5;
   --danger: #dc2626;
   --danger-soft: #fef2f2;
-  --warning: #d97706;
-  --warning-soft: #fffbeb;
+  --warning: #B86E00;
+  --warning-soft: rgba(255, 199, 0, 0.2);
   --radius-lg: 18px;
   --radius-md: 12px;
   --radius-sm: 8px;
-  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+  --shadow-card: 0 6px 20px rgba(24, 22, 16, 0.08);
 }
 
 * {
@@ -32,7 +32,12 @@
 body {
   margin: 0;
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 85% 360px at 50% 0%, rgba(255, 199, 0, 0.1), transparent 70%),
+    radial-gradient(rgba(26, 26, 32, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+  background-repeat: no-repeat, repeat;
   color: var(--text);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -47,7 +52,7 @@ body {
   margin: 0 auto;
   min-height: 100dvh;
   background: var(--bg);
-  padding-bottom: 48px;
+  padding-bottom: 88px;
 }
 
 /* Header */
@@ -139,6 +144,16 @@ body {
   font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.hero-title-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.01em;
 }
 
 .hero-sub {
@@ -209,11 +224,12 @@ body {
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
-  padding: 10px 6px;
+  padding: 10px 4px;
   border-radius: 10px;
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.15s;
 }
 
@@ -797,6 +813,132 @@ body {
   font-size: 12px;
   color: #64748b;
   font-weight: 600;
+}
+
+/* Always-Visible SEO Guide Section */
+.seo-guide-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.guide-heading {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.guide-heading-spaced {
+  margin-top: 18px;
+}
+
+.guide-lead {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.guide-img-wrap {
+  margin-bottom: 12px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.guide-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.guide-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+
+.guide-table th,
+.guide-table td {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.guide-table th {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+  background: rgba(26, 26, 32, 0.04);
+}
+
+.guide-table tr:last-child td {
+  border-bottom: none;
+}
+
+.table-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.table-accent {
+  color: var(--primary);
+  font-size: 13px;
+}
+
+.apply-tip-btn {
+  border: 1px solid var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.apply-tip-btn:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.guide-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guide-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 11px 12px;
+}
+
+.guide-card h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.guide-card p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.55;
 }
 
 /* Cross Promotion */

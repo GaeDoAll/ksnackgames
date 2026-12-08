@@ -1,4 +1,4 @@
-param([string]$OutDir)
+param([string]$OutDir = (Join-Path $PSScriptRoot '..\icons'))
 Add-Type -AssemblyName System.Drawing
 
 function New-RoundRectPath([float]$x, [float]$y, [float]$w, [float]$h, [float]$r) {
@@ -13,53 +13,57 @@ function New-RoundRectPath([float]$x, [float]$y, [float]$w, [float]$h, [float]$r
   return $p
 }
 
-# Draws the logo on a 512 design grid. $radius = corner radius (0 = full bleed for maskable),
-# $inner = scale of the artwork (maskable keeps art inside the 80% safe zone).
-function Draw-Logo([int]$size, [float]$radius, [float]$inner, [string]$path) {
+$srcPath = Join-Path $OutDir 'logo-source.jpg'
+$srcImg = [System.Drawing.Image]::FromFile($srcPath)
+$bgColor = [System.Drawing.Color]::FromArgb(255, 89, 96, 229) # #5960E5
+
+# Emblem crop from 1024x1024 source: x=394..630 (236px), y=276..526 (250px)
+$emblemCrop = New-Object System.Drawing.Rectangle(394, 276, 236, 250)
+
+function Draw-IconFromSource([int]$size, [float]$radiusOn512, [float]$innerScale, [bool]$useFullLogo, [string]$outPath) {
   $bmp = New-Object System.Drawing.Bitmap($size, $size, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
   $g = [System.Drawing.Graphics]::FromImage($bmp)
-  $g.SmoothingMode = 'AntiAlias'; $g.TextRenderingHint = 'AntiAliasGridFit'; $g.InterpolationMode = 'HighQualityBicubic'
+  $g.SmoothingMode = 'AntiAlias'
+  $g.InterpolationMode = 'HighQualityBicubic'
+  $g.PixelOffsetMode = 'HighQuality'
   $g.Clear([System.Drawing.Color]::Transparent)
+
   $s = $size / 512.0
   $g.ScaleTransform($s, $s)
 
-  $bgRect = New-Object System.Drawing.RectangleF(0, 0, 512, 512)
-  $brush = New-Object System.Drawing.Drawing2D.LinearGradientBrush($bgRect, [System.Drawing.Color]::FromArgb(255, 255, 194, 77), [System.Drawing.Color]::FromArgb(255, 255, 122, 26), 45)
-  $bgPath = New-RoundRectPath 0 0 512 512 $radius
-  $g.FillPath($brush, $bgPath)
+  $clipPath = New-RoundRectPath 0 0 512 512 $radiusOn512
+  $g.SetClip($clipPath)
 
-  # scale artwork around center
-  $g.TranslateTransform(256, 256); $g.ScaleTransform($inner, $inner); $g.TranslateTransform(-256, -256)
+  $bgBrush = New-Object System.Drawing.SolidBrush($bgColor)
+  $g.FillRectangle($bgBrush, 0, 0, 512, 512)
 
-  $kernel = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 255, 248, 231))
-  foreach ($c in @(@(196,150,46), @(256,118,52), @(318,150,46), @(226,186,40), @(290,186,40))) {
-    $g.FillEllipse($kernel, $c[0]-$c[2], $c[1]-$c[2], $c[2]*2, $c[2]*2)
+  if ($useFullLogo) {
+    $destSize = 512.0 * $innerScale
+    $offset = (512.0 - $destSize) / 2.0
+    $g.DrawImage($srcImg, (New-Object System.Drawing.RectangleF($offset, $offset, $destSize, $destSize)), (New-Object System.Drawing.RectangleF(0, 0, $srcImg.Width, $srcImg.Height)), [System.Drawing.GraphicsUnit]::Pixel)
+  } else {
+    # Draw cropped emblem centered with balanced padding
+    $targetH = 380.0 * $innerScale
+    $targetW = $targetH * ($emblemCrop.Width / [double]$emblemCrop.Height)
+    $dx = (512.0 - $targetW) / 2.0
+    $dy = (512.0 - $targetH) / 2.0
+    $g.DrawImage($srcImg, (New-Object System.Drawing.RectangleF($dx, $dy, $targetW, $targetH)), $emblemCrop, [System.Drawing.GraphicsUnit]::Pixel)
   }
-  $dark = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 11, 14, 20))
-  $box = New-Object System.Drawing.Drawing2D.GraphicsPath
-  $box.AddPolygon([System.Drawing.PointF[]]@(
-    (New-Object System.Drawing.PointF(146,196)), (New-Object System.Drawing.PointF(366,196)),
-    (New-Object System.Drawing.PointF(338,425)), (New-Object System.Drawing.PointF(174,425))))
-  $g.FillPath($dark, $box)
-  $red = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 229, 72, 77))
-  $g.FillPolygon($red, [System.Drawing.PointF[]]@((New-Object System.Drawing.PointF(190,196)),(New-Object System.Drawing.PointF(218,196)),(New-Object System.Drawing.PointF(226,425)),(New-Object System.Drawing.PointF(204,425))))
-  $g.FillPolygon($red, [System.Drawing.PointF[]]@((New-Object System.Drawing.PointF(294,196)),(New-Object System.Drawing.PointF(322,196)),(New-Object System.Drawing.PointF(308,425)),(New-Object System.Drawing.PointF(286,425))))
 
-  $font = New-Object System.Drawing.Font('Segoe UI Black', 132, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
-  $amber = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 255, 194, 77))
-  $fmt = New-Object System.Drawing.StringFormat; $fmt.Alignment = 'Center'; $fmt.LineAlignment = 'Center'
-  $g.DrawString('K', $font, $amber, (New-Object System.Drawing.RectangleF(146, 222, 220, 190)), $fmt)
-
+  $bgBrush.Dispose()
+  $clipPath.Dispose()
   $g.Dispose()
-  $bmp.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
+  $bmp.Save($outPath, [System.Drawing.Imaging.ImageFormat]::Png)
   $bmp.Dispose()
 }
 
-Draw-Logo 512 112 1.0 (Join-Path $OutDir 'logo-512.png')
-Draw-Logo 192 112 1.0 (Join-Path $OutDir 'icon-192.png')
-Draw-Logo 512 0 0.78 (Join-Path $OutDir 'maskable-512.png')
-Draw-Logo 180 0 0.86 (Join-Path $OutDir 'apple-touch-icon.png')
-Draw-Logo 48 112 1.0 (Join-Path $OutDir 'favicon-48.png')
-Draw-Logo 32 112 1.0 (Join-Path $OutDir 'favicon-32.png')
-Draw-Logo 16 112 1.0 (Join-Path $OutDir 'favicon-16.png')
+Draw-IconFromSource 512 112 1.0 $true  (Join-Path $OutDir 'logo-512.png')
+Draw-IconFromSource 192 112 1.0 $false (Join-Path $OutDir 'icon-192.png')
+Draw-IconFromSource 512 0   0.78 $false (Join-Path $OutDir 'maskable-512.png')
+Draw-IconFromSource 180 0   0.88 $false (Join-Path $OutDir 'apple-touch-icon.png')
+Draw-IconFromSource 48  112 1.06 $false (Join-Path $OutDir 'favicon-48.png')
+Draw-IconFromSource 32  112 1.08 $false (Join-Path $OutDir 'favicon-32.png')
+Draw-IconFromSource 16  112 1.12 $false (Join-Path $OutDir 'favicon-16.png')
+
+$srcImg.Dispose()
 Get-ChildItem $OutDir -Filter *.png | Select-Object Name, Length

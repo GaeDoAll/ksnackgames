@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,8 +7,20 @@
   <meta name="description" content="K-스낵게임즈는 설치 없이 5분 만에 즐기는 K-웹게임 아카이브입니다. 제휴 및 버그 문의: contact@ksnackgames.com" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ksnackgames.com/about" />
+  <meta property="og:site_name" content="K-스낵게임즈 (K-Snack Games)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ksnackgames.com/about" />
+  <meta property="og:title" content="서비스 소개 & 문의 | K-스낵게임즈" />
+  <meta property="og:description" content="K-스낵게임즈는 설치 없이 5분 만에 즐기는 K-웹게임 아카이브입니다." />
+  <meta property="og:image" content="https://ksnackgames.com/og-portal.png?v=20261208" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://ksnackgames.com/og-portal.png?v=20261208" />
+  <meta name="theme-color" content="#F2F4F6" />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/preview-toss.css?v=20261208g" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VCTD53BS99"></script>
   <script>
@@ -21,6 +33,9 @@
   <meta name="google-adsense-account" content="ca-pub-5575082452554648" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5575082452554648" crossorigin="anonymous"></script>
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
   <link rel="icon" href="/icons/logo.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -28,59 +43,89 @@
   <!-- ksnack:head-end -->
 </head>
 <body>
-  <header class="sticky-header">
-    <div class="container header-inner">
-      <a href="/" class="logo-link">
-        <span class="logo-icon">🍿</span>
-        <div class="logo-text-wrap">
-          <span class="logo-title">K-스낵게임즈</span>
-          <span class="logo-sub">K-SNACK GAMES</span>
+  <header class="pt-header">
+    <div class="container pt-header-inner">
+      <a href="/" class="pt-logo">
+        <img src="/icons/icon-192.png" alt="K-스낵게임즈" />
+        <div class="pt-logo-text">
+          <span class="pt-logo-title">K-스낵게임즈</span>
+          <span class="pt-logo-sub">K-SNACK GAMES</span>
         </div>
       </a>
-      <div class="header-actions">
-        <a href="/" class="btn-header-cta">🏠 포털 홈으로</a>
+      <nav class="pt-nav" aria-label="안내 메뉴">
+        <a href="/" class="pt-nav-item">포털 홈</a>
+        <a href="/guides" class="pt-nav-item">공략 가이드</a>
+        <a href="/about" class="pt-nav-item active">소개</a>
+        <a href="/privacy" class="pt-nav-item">개인정보처리방침</a>
+        <a href="/terms" class="pt-nav-item">이용약관</a>
+        <a href="/contact" class="pt-nav-item">문의하기</a>
+      </nav>
+      <div class="pt-header-actions">
+        <a href="/" class="pt-btn pt-btn-ghost">🏠 포털 홈으로</a>
       </div>
     </div>
   </header>
 
-  <main class="container main-content legal-page">
+  <main class="container legal-page">
+    <nav class="legal-breadcrumb" aria-label="현재 위치">
+      <a href="/">홈</a><span>›</span>
+      <span>소개</span>
+    </nav>
     <article class="legal-card">
       <h1>🍿 K-스낵게임즈 소개 (About)</h1>
       <p>
-        <strong>K-스낵게임즈(K-Snack Games)</strong>는 출퇴근 지하철, 점심시간 등 짧은 틈새 시간에
-        앱 설치나 로그인 없이 바로 켜서 1~5분 만에 바삭하게 즐길 수 있는 한국형 HTML5 웹게임 포털입니다.
+        <strong>K-스낵게임즈(K-Snack Games)</strong>는 출퇴근 지하철, 점심시간, 잠깐의 휴식 시간에
+        앱 설치나 회원가입 없이 브라우저에서 바로 실행해 1~5분 만에 즐길 수 있는 한국형 HTML5 웹게임·생활 툴 포털입니다.
       </p>
 
-      <h2>🎮 서비스 중인 오리지널 게임</h2>
+      <h2>1. 우리의 목표와 콘텐츠 원칙</h2>
       <ul>
+        <li><strong>무설치·즉시 실행:</strong> 무거운 앱 다운로드나 번거로운 로그인 절차를 없애고, 모바일·PC 웹 어디서나 1초 만에 실행되는 가벼운 웹 경험을 제공합니다.</li>
+        <li><strong>한국형 공감 세계관:</strong> K-직장인 생존기, 점심 메뉴 배틀, 단톡방 용병단, 모의 거래소, 밸런스 게임 등 한국의 일상과 문화를 유쾌하게 풀어낸 오리지널 웹게임을 직접 제작·큐레이션합니다.</li>
+        <li><strong>실용적인 무료 웹 도구:</strong> 계산기, 글자수·바이트 세기, 연차·공휴일 계산기, 이미지·영상 변환 및 리사이징 도구까지 별도 서버 전송 없이 브라우저 내에서 안전하게 처리할 수 있도록 지원합니다.</li>
+        <li><strong>공략 및 세계관 가이드:</strong> 모든 주요 게임에 대해 플레이 방법, 확률 구조, 전략 팁, FAQ를 담은 <a href="/guides">상세 공략 가이드</a>를 함께 제공합니다.</li>
+      </ul>
+
+      <h2>2. 주요 오리지널 게임 &amp; 웹 도구</h2>
+      <ul>
+        <li><a href="https://ksnackgames.com/bridge">🪖 브릿지 커맨더</a> — 전술 스쿼드 슈팅 러너 &amp; 보스전</li>
+        <li><a href="https://ksnackgames.com/sixoclocksurvivors">🏃 퇴근길 서바이버즈: 6시 땡!</a> — K-직장인 뱀서라이크 생존 액션</li>
+        <li><a href="https://ksnackgames.com/marketer-survival">📈 마케터로 살아남기: ROAS 100%의 사투</a> — 인턴부터 CMO까지 실무 생존 로그라이크</li>
         <li><a href="https://ksnackgames.com/defense">🎲 단톡방 용병단: 5분 운빨 디펜스</a> — 30웨이브 가챠 디펜스 &amp; 카톡 도전장</li>
         <li><a href="https://ksnackgames.com/life">🏢 대한민국 인생 시뮬레이터</a> — 흙수저부터 0.1% 재벌까지 인생 로그라이트</li>
         <li><a href="https://ksnackgames.com/mbti">🧠 과몰입 성향 생존기 (MBTI 서바이벌)</a> — 48종 극한 딜레마 생존기</li>
         <li><a href="https://ksnackgames.com/trade">📉 인간 지표 판독기 : K-모의 거래소</a> — 떡상/떡락 양방향 모의 투자</li>
         <li><a href="https://ksnackgames.com/exit">🪫 5시 50분의 결재 도장</a> — 배터리 연동 초고속 업무 분류 &amp; 칼퇴 러시</li>
-        <li><a href="https://ksnackgames.com/lunch">🍱 점심의 제왕 : 런치 배틀 아레나</a> — 위치 기반 10초 점메추 링아웃 배틀</li>
+        <li><a href="https://ksnackgames.com/balance">⚖️ 극한 밸런스 게임 500+</a> — 528종 질문 &amp; 텔레파시 싱크로율 대결</li>
+        <li><a href="https://ksnackgames.com/tools/calculator">🧮 스낵 만능 웹 계산기 &amp; 생활 툴</a> — 계산기, 글자수, 연차, N빵, 이미지·영상 변환 스튜디오</li>
+        <li><a href="https://ksnackgames.com/novel">📖 AI 웹소설 · K-스낵 뉴스 · 실검 Top 10</a> — 매일 읽는 스낵 웹소설과 트렌드·보안(PassForge) 서비스</li>
+        <li><a href="https://ksnackgames.com/analytics">📊 실시간 통합 통계 대시보드</a> — 전 게임·서비스의 실시간 플레이와 트렌드를 투명하게 공개</li>
       </ul>
 
-      <h2>📬 제휴 · 광고 · 버그 제보 (Contact)</h2>
-      <p>신작 게임 아이디어 제안, 광고/제휴 문의, 버그 제보는 언제든 아래 이메일로 보내주세요.</p>
+      <h2>3. 개인정보 보호 및 안전성</h2>
+      <p>
+        K-스낵게임즈는 별도 회원가입 없이도 즉시 플레이할 수 있으며, 기본 게임 진행 기록과 도감 데이터는 사용자 기기의 브라우저(LocalStorage)에 저장됩니다.
+        선택적으로 <strong>카카오 로그인</strong>을 연동하면 클라우드 저장(저장 · 다시오기), SC 포인트, 실시간 랭킹 기능을 이용할 수 있습니다. 자세한 내용은 <a href="/privacy">개인정보처리방침</a> 및 <a href="/terms">이용약관</a>을 참고해 주세요.
+      </p>
+
+      <h2>4. 제휴 · 광고 · 버그 제보 (Contact)</h2>
+      <p>신작 게임 아이디어 제안, 광고/제휴 문의, 저작권 및 버그 제보는 <a href="/contact">문의하기 페이지</a> 또는 아래 공식 이메일로 연락해 주세요.</p>
       <div class="contact-box">
-        <strong>공식 이메일:</strong> <a href="mailto:contact@ksnackgames.com">contact@ksnackgames.com</a> (또는 <a href="mailto:contact@ksnackgames.com">contact@ksnackgames.com</a>)
+        <strong>공식 이메일:</strong> <a href="mailto:contact@ksnackgames.com">contact@ksnackgames.com</a>
       </div>
     </article>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>🍿 K-스낵게임즈 (K-Snack Games)</strong>
-        <p>Contact: <a href="mailto:contact@ksnackgames.com">contact@ksnackgames.com</a></p>
-      </div>
-      <div class="footer-legal">
-        <a href="/">홈</a>
+  <footer class="pt-footer pt-footer--subpage">
+    <div class="container pt-footer-inner">
+      <span>© 2026 K-스낵게임즈 · 설치 없이 즐기는 5분 웹게임·웹도구 놀이터</span>
+      <div class="pt-footer-links">
         <a href="/guides">공략 가이드</a>
-        <a href="/about">서비스 소개</a>
+        <a href="/about">소개</a>
         <a href="/privacy">개인정보처리방침</a>
         <a href="/terms">이용약관</a>
+        <a href="/analytics">애널리틱스</a>
+        <a href="/contact">문의하기</a>
       </div>
     </div>
   </footer>

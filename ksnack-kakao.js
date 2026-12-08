@@ -63,8 +63,8 @@
     style.id = "ksnackKakaoStyles";
     style.textContent = [
       ".ksk-bar{display:inline-flex;align-items:center;gap:6px;position:relative;font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}",
-      ".ksk-bar.ksk-floating{position:fixed;top:auto;right:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;z-index:9998;background:rgba(20,20,25,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:5px 7px;border-radius:14px;border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.36);}",
-      ".ksk-bar.ksk-floating .ksk-dropdown{top:auto;bottom:calc(100% + 8px);right:auto;left:0;}",
+      ".ksk-bar.ksk-floating{position:fixed;top:auto;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));left:auto;z-index:9998;background:rgba(20,20,25,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:5px 7px;border-radius:14px;border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.36);}",
+      ".ksk-bar.ksk-floating .ksk-dropdown{top:auto;bottom:calc(100% + 8px);right:0;left:auto;}",
       ".ksk-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:transform .15s ease,filter .15s ease,border-color .15s ease;text-decoration:none;line-height:1;}",
       ".ksk-btn:hover{transform:translateY(-1px);filter:brightness(1.04);}",
       ".ksk-btn-login{background:#FEE500;color:#191919;border-color:#F5DC00;}",
@@ -83,7 +83,10 @@
       ".ksk-dd-btn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:8px;border:none;background:transparent;color:#e4e4e7;font-size:12.5px;font-weight:600;cursor:pointer;text-align:left;}",
       ".ksk-dd-btn:hover{background:rgba(255,255,255,.08);}",
       ".ksk-dd-btn.danger{color:#fca5a5;}",
-      "@media (max-width:640px){.ksk-btn{height:34px;padding:0 10px;font-size:11.5px;}.ksk-bar.ksk-floating{top:auto;right:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:10px;padding:4px 5px;}}"
+      ".ksk-mobile-share{display:none;position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9990;align-items:center;gap:7px;height:42px;padding:0 15px;border-radius:999px;background:#FEE500;color:#191919;border:1px solid #F5DC00;font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.42),0 4px 14px rgba(254,229,0,.28);transition:transform .15s ease,filter .15s ease;white-space:nowrap;}",
+      ".ksk-mobile-share:active{transform:scale(.96);filter:brightness(.96);}",
+      "@media (max-width:768px){.ksk-mobile-share{display:inline-flex;}}",
+      "@media (max-width:640px){.ksk-btn{height:34px;padding:0 10px;font-size:11.5px;}.ksk-bar.ksk-floating{top:auto;right:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));left:10px;padding:4px 5px;}.ksk-bar.ksk-floating .ksk-dropdown{right:auto;left:0;}}"
     ].join("");
     document.head.appendChild(style);
   }
@@ -340,7 +343,7 @@
       getMetaContent('meta[property="og:description"]', "설치 없이 바로 즐기는 5분 순삭 웹게임 놀이터!");
     var imageUrl =
       opts.imageUrl ||
-      getMetaContent('meta[property="og:image"]', PORTAL_ORIGIN + "/analytics/api/og?game=portal");
+      getMetaContent('meta[property="og:image"]', PORTAL_ORIGIN + "/og-portal.png?v=20261208");
     var url = opts.url || location.href;
     if (window.KSnackPass && typeof window.KSnackPass.getProfile === "function") {
       try {
@@ -425,8 +428,32 @@
       });
   }
 
+  var KAKAO_OPEN_CHAT_URL = "https://open.kakao.com/o/gWQM5t0i";
+
+  function renderMobileShareButton() {
+    if (!document.body) return;
+    injectStyles();
+    if (document.getElementById("kskMobileShareBtn")) return;
+    var btn = document.createElement("button");
+    btn.id = "kskMobileShareBtn";
+    btn.type = "button";
+    btn.className = "ksk-mobile-share";
+    btn.setAttribute("aria-label", "카카오톡 오픈채팅방 참여하기");
+    btn.innerHTML = kakaoIconSvg() + "<span>오픈채팅방</span>";
+    btn.onclick = function () {
+      var overlay = document.getElementById("openChatModalOverlay");
+      if (overlay) {
+        overlay.classList.remove("hidden");
+      } else {
+        window.open(KAKAO_OPEN_CHAT_URL, "_blank", "noopener,noreferrer");
+      }
+    };
+    document.body.appendChild(btn);
+  }
+
   function init() {
     render();
+    renderMobileShareButton();
     fetchMe();
     document.addEventListener("click", function () {
       if (state.menuOpen) {

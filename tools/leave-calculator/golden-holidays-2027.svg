@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320" role="img" aria-label="2027년 공휴일 황금연휴 연차 추천 요약">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF5E1A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="320" rx="20" fill="url(#bgGrad)"/>
+  <text x="36" y="48" fill="#FBBF24" font-family="Pretendard, sans-serif" font-size="14" font-weight="800" letter-spacing="0.06em">2027 GOLDEN HOLIDAY GUIDE · 주 5일제 총 119일 휴일</text>
+  <text x="36" y="82" fill="#FFFFFF" font-family="Pretendard, sans-serif" font-size="24" font-weight="900">연차 최소 사용으로 만드는 2027 황금연휴 TOP 3</text>
+
+  <!-- Card 1: Chuseok -->
+  <rect x="36" y="108" width="232" height="176" rx="14" fill="#1E293B" stroke="#FF5E1A" stroke-width="2"/>
+  <rect x="52" y="124" width="84" height="24" rx="12" fill="url(#accentGrad)"/>
+  <text x="94" y="140" text-anchor="middle" fill="#FFFFFF" font-family="Pretendard, sans-serif" font-size="12" font-weight="800">최고 가성비</text>
+  <text x="52" y="176" fill="#FFFFFF" font-family="Pretendard, sans-serif" font-size="20" font-weight="900">9월 추석 연휴</text>
+  <text x="52" y="202" fill="#CBD5E1" font-family="Pretendard, sans-serif" font-size="13" font-weight="600">9/11(토) ~ 9/19(일)</text>
+  <text x="52" y="234" fill="#FBBF24" font-family="Pretendard, sans-serif" font-size="18" font-weight="900">연차 2일 → 9일 휴식</text>
+  <text x="52" y="260" fill="#94A3B8" font-family="Pretendard, sans-serif" font-size="12" font-weight="600">추천 연차: 9/13(월), 9/17(금)</text>
+
+  <!-- Card 2: May -->
+  <rect x="284" y="108" width="232" height="176" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+  <rect x="300" y="124" width="84" height="24" rx="12" fill="#334155"/>
+  <text x="342" y="140" text-anchor="middle" fill="#FBBF24" font-family="Pretendard, sans-serif" font-size="12" font-weight="800">가정의 달</text>
+  <text x="300" y="176" fill="#FFFFFF" font-family="Pretendard, sans-serif" font-size="20" font-weight="900">5월 황금연휴</text>
+  <text x="300" y="202" fill="#CBD5E1" font-family="Pretendard, sans-serif" font-size="13" font-weight="600">5/1(토) ~ 5/9(일)</text>
+  <text x="300" y="234" fill="#38BDF8" font-family="Pretendard, sans-serif" font-size="18" font-weight="900">연차 3일 → 9일 휴식</text>
+  <text x="300" y="260" fill="#94A3B8" font-family="Pretendard, sans-serif" font-size="12" font-weight="600">추천 연차: 5/4, 5/6, 5/7</text>
+
+  <!-- Card 3: Seollal -->
+  <rect x="532" y="108" width="232" height="176" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+  <rect x="548" y="124" width="84" height="24" rx="12" fill="#334155"/>
+  <text x="590" y="140" text-anchor="middle" fill="#FBBF24" font-family="Pretendard, sans-serif" font-size="12" font-weight="800">새해 명절</text>
+  <text x="548" y="176" fill="#FFFFFF" font-family="Pretendard, sans-serif" font-size="20" font-weight="900">2월 설날 연휴</text>
+  <text x="548" y="202" fill="#CBD5E1" font-family="Pretendard, sans-serif" font-size="13" font-weight="600">2/6(토) ~ 2/14(일)</text>
+  <text x="548" y="234" fill="#34D399" font-family="Pretendard, sans-serif" font-size="18" font-weight="900">연차 3일 → 9일 휴식</text>
+  <text x="548" y="260" fill="#94A3B8" font-family="Pretendard, sans-serif" font-size="12" font-weight="600">추천 연차: 2/10, 2/11, 2/12</text>
+</svg>

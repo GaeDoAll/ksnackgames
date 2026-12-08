@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>산타의 비밀 우체통 : 2026 연말 이미지 &amp; 2027 행운 부적</title>
+  <meta name="description" content="지인들이 뽑아주는 나의 2026 연말 이미지 키워드! 참여하면 2027년 크리스마스 행운 부적과 비밀 추신을 선물로 드려요." />
+
+  <!-- 카카오톡/인스타 링크 공유 시 완전한 위장용 OG 태그 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🎄 2026 연말 결산! 내가 보는 지인 이미지 투표" />
+  <meta property="og:description" content="10초 만에 연말 키워드 골라주면 2027 대박 행운 부적 카드를 드려요 🥠✨" />
+  <meta property="og:site_name" content="K-Snack Games | 산타의 비밀 우체통" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Jua&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/santa-mailbox/styles.css" />
+  <meta name='google-adsense-account' content='ca-pub-5575082452554648' />
+  <script async src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5575082452554648' crossorigin='anonymous'></script>
+</head>
+<body>
+  <!-- 눈 내리는 배경 캔버스 -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- 상단 미니 헤더 -->
+    <header class="top-bar">
+      <a href="/santa-mailbox" class="brand-badge" id="brand-home-link">
+        <span class="brand-icon">📮</span>
+        <span class="brand-text">산타의 비밀 우체통</span>
+      </a>
+      <button type="button" class="pill-btn hidden" id="switch-to-creator-btn">
+        나도 만들기 ✨
+      </button>
+    </header>
+
+    <!-- =========================================================
+         MODE 1: 생성자 모드 (발신자 - 완벽한 알리바이 설계)
+         ========================================================= -->
+    <main id="creator-view" class="view-section">
+      <section class="hero-card retro-paper">
+        <div class="stamp-row">
+          <span class="airmail-tag">SECRET POST · 2026</span>
+          <span class="zero-server-tag">무서버 · 비밀 보장</span>
+        </div>
+        <h1 class="hero-title">
+          겉은 흔한 연말 롤링페이퍼,<br />
+          속엔 <span class="highlight-crimson">1:1 비밀 추신</span>을 심어보세요
+        </h1>
+        <p class="hero-subtitle">
+          상대방이 내 이미지를 골라주고 완료 버튼을 누르는 순간,<br />
+          미리 숨겨둔 <strong>히든 메시지</strong>가 행운 부적과 함께 열립니다.
+        </p>
+
+        <!-- 탭 전환: 우체통 만들기 / 내 수신함(데모) & 스토리 영수증 -->
+        <div class="creator-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="create" role="tab" aria-selected="true">
+            ✉️ 비밀 우체통 만들기
+          </button>
+          <button type="button" class="tab-btn" data-tab="inbox" role="tab" aria-selected="false">
+            🧾 내 이미지 영수증 <span class="tab-badge" id="inbox-count-badge">0</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- [TAB 1] 생성 폼 -->
+      <section id="tab-create" class="form-stack">
+        <!-- Step 1: 이름 설정 -->
+        <div class="card retro-paper">
+          <div class="step-label">STEP 1. 이름 설정</div>
+          <label class="field-label" for="sender-name">내 이름 또는 닉네임 <span class="req">*</span></label>
+          <input
+            type="text"
+            id="sender-name"
+            class="text-input"
+            maxlength="12"
+            placeholder="예) 산타"
+            autocomplete="off"
+          />
+
+          <label class="field-label mt-14" for="receiver-name">
+            받는 사람 이름 <span class="opt">(선택 · 입력 시 임팩트 2배)</span>
+          </label>
+          <input
+            type="text"
+            id="receiver-name"
+            class="text-input"
+            maxlength="12"
+            placeholder="예) 수진 (비워두면 모두에게 공통으로 보여요)"
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- Step 2: 겉포장 테마 선택 -->
+        <div class="card retro-paper">
+          <div class="step-header-row">
+            <div class="step-label">STEP 2. 겉포장 위장 테마</div>
+            <button type="button" class="mini-ghost-btn" id="preview-disguise-btn">
+              👁️ 상대방 첫 화면 미리보기
+            </button>
+          </div>
+          <p class="field-hint">상대방이 링크를 눌렀을 때 가장 먼저 보게 되는 100% 무해한 겉표지입니다.</p>
+
+          <div class="theme-options" id="theme-options">
+            <label class="option-card selected" data-theme="A">
+              <input type="radio" name="disguiseTheme" value="A" checked />
+              <div class="option-top">
+                <span class="option-badge">인싸 롤링페이퍼형</span>
+                <span class="option-check">✓</span>
+              </div>
+              <div class="option-preview" id="preview-theme-A">
+                "2026 연말 결산! 지인들이 뽑아주는 <b>산타</b>의 첫인상 &amp; 현인상"
+              </div>
+            </label>
+
+            <label class="option-card" data-theme="B">
+              <input type="radio" name="disguiseTheme" value="B" />
+              <div class="option-top">
+                <span class="option-badge badge-gold">연말 운세 맞교환형</span>
+                <span class="option-check">✓</span>
+              </div>
+              <div class="option-preview" id="preview-theme-B">
+                "<b>산타</b>가 보낸 크리스마스 포춘쿠키 🥠 내 이미지 골라주면 2027 대박 부적 드림!"
+              </div>
+            </label>
+
+            <label class="option-card" data-theme="C">
+              <input type="radio" name="disguiseTheme" value="C" />
+              <div class="option-top">
+                <span class="option-badge badge-pine">연말 영수증 챌린지형</span>
+                <span class="option-check">✓</span>
+              </div>
+              <div class="option-preview" id="preview-theme-C">
+                "2026 <b>산타</b> 연말 이미지 영수증 🧾 10초 만에 찍어주고 내년 운세 받아가!"
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 3: 히든 메시지 수위 & 멘트 -->
+        <div class="card retro-paper secret-accent-card">
+          <div class="step-label crimson">STEP 3. 히든 추신(P.S.) 수위 선택</div>
+          <p class="field-hint">설문 완료 후 부적 카드 아래에 몰래 등장할 진짜 메시지입니다. URL에는 암호화되어 숨겨집니다.</p>
+
+          <div class="level-pills" id="level-pills">
+            <button type="button" class="level-pill" data-level="1">Lv.1 쿨한 지인</button>
+            <button type="button" class="level-pill active" data-level="2">Lv.2 은근한 썸 ★</button>
+            <button type="button" class="level-pill" data-level="3">Lv.3 심쿵 직진</button>
+            <button type="button" class="level-pill" data-level="custom">✍️ 직접 입력</button>
+          </div>
+
+          <div class="message-box-wrap">
+            <textarea
+              id="hidden-message"
+              class="textarea-input"
+              maxlength="40"
+              rows="2"
+              placeholder="상대방만 알아들을 수 있는 우리만의 코드를 적어보세요 (최대 40자)"
+            >네가 이거 눌러줄 줄 알았어. 크리스마스 시즌에 시간 되면 잠깐 볼래?</textarea>
+            <div class="char-counter"><span id="char-count">38</span> / 40자</div>
+          </div>
+
+          <div class="preset-chips" id="preset-chips">
+            <button type="button" class="preset-chip" data-text="지난번에 말한 그 붕어빵 맛집 같이 갈래?">🍢 붕어빵 맛집 코드</button>
+            <button type="button" class="preset-chip" data-text="올해 끝나기 전에 나랑 트리 보러 한 번 가자 🎄">🎄 트리 보러 가자</button>
+            <button type="button" class="preset-chip" data-text="사실 너한테 답장 오길 제일 기다리고 있었어">💌 제일 기다렸어</button>
+          </div>
+        </div>
+
+        <button type="button" id="generate-link-btn" class="primary-cta">
+          🎁 비밀 우체통 링크 발급받기
+        </button>
+      </section>
+
+      <!-- [TAB 2] 내 이미지 영수증 & 수신함(로컬 데모) -->
+      <section id="tab-inbox" class="form-stack hidden">
+        <div class="card retro-paper">
+          <div class="step-label">2026 연말 이미지 영수증 (스토리 인증용)</div>
+          <p class="field-hint">
+            지인들이 선택해 준 키워드를 모아 인스타 스토리에 올릴 수 있는 <strong>9:16 영수증 카드</strong>를 만들어 보세요.
+            <br /><span class="muted-note">* 현재 프로토타입에서는 이 기기에서 참여한 응답 + 예시 데이터를 함께 보여줍니다.</span>
+          </p>
+
+          <div class="inbox-summary" id="inbox-summary-box">
+            <!-- JS 렌더링 -->
+          </div>
+
+          <div class="action-row mt-14">
+            <button type="button" id="generate-receipt-btn" class="primary-cta">
+              🧾 내 연말 이미지 영수증 카드 만들기
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEO & 애드센스 대응 하단 정적 HTML 가이드 -->
+      <section class="seo-guide card retro-paper" aria-label="서비스 안내">
+        <h2>크리스마스 산타의 비밀 우체통 사용법</h2>
+        <p>
+          <strong>산타의 비밀 우체통</strong>은 겉보기에는 친구나 지인의 연말 이미지를 키워드로 골라주는
+          가벼운 <em>연말 롤링페이퍼</em>로 보이지만, 설문을 마친 상대방에게만 발신자가 미리 작성한
+          <strong>비밀 추신(P.S.)과 2027 행운 부적</strong>을 전달하는 특별한 크리스마스 이벤트 서비스입니다.
+          회원가입이나 별도의 앱 설치 없이 URL 암호화 기술만으로 즉시 링크를 생성하고 카카오톡으로 공유할 수 있습니다.
+        </p>
+
+        <h3>연말 롤링페이퍼 &amp; 지인 이미지 테스트 활용 팁</h3>
+        <ul>
+          <li><strong>자연스러운 핑계 만들기:</strong> 링크를 보낼 때 함께 추천되는 카톡 핑계 멘트를 사용하면 부담 없이 참여를 유도할 수 있습니다.</li>
+          <li><strong>취향 힌트 얻기:</strong> 두 번째 문항의 '같이 해보면 재밌을 것 같은 연말 코스' 선택지를 통해 상대방이 선호하는 데이트 분위기를 자연스럽게 파악해 보세요.</li>
+          <li><strong>스토리 인증 바이럴:</strong> 지인들이 골라준 키워드를 모아 9:16 연말 이미지 영수증 카드로 저장하고 인스타그램 스토리에 공유해 보세요.</li>
+        </ul>
+
+        <h3>자주 묻는 질문 (FAQ)</h3>
+        <dl class="faq-list">
+          <dt>Q. 상대방이 링크 주소만 보고 비밀 메시지를 눈치채지 않나요?</dt>
+          <dd>A. 히든 메시지는 특수 치환 및 암호화 인코딩을 거쳐 URL 파라미터에 담기므로 주소창만으로는 내용을 절대 알 수 없습니다.</dd>
+          <dt>Q. 카카오톡 인앱 브라우저에서 이미지 저장이 안 될 때는 어떻게 하나요?</dt>
+          <dd>A. 저장 버튼을 누르면 화면에 이미지가 바로 띄워집니다. 이미지를 손가락으로 꾹 눌러 '사진첩에 저장'을 선택하거나 화면을 캡처해 주세요.</dd>
+          <dt>Q. 비용이나 서버 데이터 유출 걱정은 없나요?</dt>
+          <dd>A. 무서버(Serverless) 링크 인코딩 방식으로 동작하여 별도의 개인정보를 서버에 저장하지 않으며 100% 무료로 이용할 수 있습니다.</dd>
+        </dl>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         MODE 2: 수신자 모드 (썸녀/지인 - 경계심 해제 & 본심 유도)
+         ========================================================= -->
+    <main id="receiver-view" class="view-section hidden">
+      <!-- STEP 2-A: 설문 진행 화면 -->
+      <section id="survey-stage">
+        <div class="card retro-paper receiver-hero">
+          <div class="disguise-pill" id="receiver-disguise-badge">🎄 2026 연말 결산</div>
+          <h1 class="receiver-title" id="receiver-headline">
+            2026 연말 결산! 지인들이 뽑아주는 산타의 첫인상 &amp; 현인상
+          </h1>
+          <p class="receiver-sub" id="receiver-subline">
+            3개 문항만 고르면 <strong>2027 크리스마스 행운 부적</strong>을 바로 발급해 드려요 ✨
+          </p>
+
+          <div class="progress-wrap">
+            <div class="progress-track">
+              <div class="progress-fill" id="survey-progress-fill" style="width: 33%"></div>
+            </div>
+            <span class="progress-text" id="survey-progress-text">1 / 3</span>
+          </div>
+        </div>
+
+        <!-- Q1: 키워드 3개 고르기 -->
+        <div class="card retro-paper question-card" id="q-step-1">
+          <div class="q-badge">Q1. 이미지 키워드</div>
+          <h2 class="q-title">내가 생각하는 <span class="target-name-inline">산타</span>의 연말 키워드 <span class="highlight-crimson">3개</span>는?</h2>
+          <p class="q-hint">딱 3가지를 골라주세요 (<span id="kw-selected-count">0</span>/3 선택됨)</p>
+
+          <div class="keyword-grid" id="keyword-grid">
+            <!-- JS로 9개 칩 생성 -->
+          </div>
+
+          <button type="button" id="q1-next-btn" class="primary-cta mt-16" disabled>
+            다음 질문으로 →
+          </button>
+        </div>
+
+        <!-- Q2: 연말 코스 떠보기 -->
+        <div class="card retro-paper question-card hidden" id="q-step-2">
+          <div class="q-badge">Q2. 연말 취향</div>
+          <h2 class="q-title"><span class="target-name-inline">산타</span>랑 같이 해보면 재밌을 것 같은 연말 코스는?</h2>
+          <p class="q-hint">가장 끌리는 코스 하나를 선택해 주세요</p>
+
+          <div class="course-list" id="course-list">
+            <!-- JS로 4개 코스 생성 -->
+          </div>
+
+          <div class="step-nav-row mt-16">
+            <button type="button" id="q2-prev-btn" class="secondary-btn">← 이전</button>
+            <button type="button" id="q2-next-btn" class="primary-cta flex-1" disabled>
+              마지막 질문으로 →
+            </button>
+          </div>
+        </div>
+
+        <!-- Q3: 익명 한마디 -->
+        <div class="card retro-paper question-card hidden" id="q-step-3">
+          <div class="q-badge">Q3. 익명 한마디 (선택)</div>
+          <h2 class="q-title">2026년 마무리하며 <span class="target-name-inline">산타</span>에게 남기는 한마디</h2>
+          <p class="q-hint">부담 없이 짧게 남기거나 건너뛰셔도 돼요!</p>
+
+          <textarea
+            id="receiver-note"
+            class="textarea-input"
+            maxlength="80"
+            rows="3"
+            placeholder="올해도 고생 많았어! 내년엔 꼭..."
+          ></textarea>
+          <div class="char-counter"><span id="note-char-count">0</span> / 80자</div>
+
+          <div class="step-nav-row mt-16">
+            <button type="button" id="q3-prev-btn" class="secondary-btn">← 이전</button>
+            <button type="button" id="complete-survey-btn" class="primary-cta flex-1">
+              🎁 완료하고 내 2027 행운 부적 받기
+            </button>
+          </div>
+          <button type="button" id="skip-note-btn" class="skip-link-btn">
+            한마디 건너뛰고 바로 부적 받기
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2-B: 1.5초 선물 오픈 연출 오버레이 -->
+      <section id="gift-animation-stage" class="gift-stage hidden" aria-live="polite">
+        <div class="gift-box-anim">
+          <div class="gift-sparkles">✨ ❄️ ✨</div>
+          <div class="gift-emoji" id="gift-emoji">🎁</div>
+          <p class="gift-loading-text" id="gift-loading-text">
+            산타가 2027 행운 부적을 포장하고 있어요...
+          </p>
+        </div>
+      </section>
+
+      <!-- STEP 2-C: 클라이맥스 (행운 부적 + 비밀 추신 반전) -->
+      <section id="result-stage" class="hidden">
+        <!-- 상단: 2027 크리스마스 행운 부적 카드 -->
+        <div class="fortune-card" id="fortune-card-dom">
+          <div class="fortune-border-inner">
+            <div class="fortune-top-tag">✦ 2027 CHRISTMAS LUCKY CHARM ✦</div>
+            <div class="fortune-charm-icon" id="fortune-icon">🔮</div>
+            <h2 class="fortune-title">2027 크리스마스 행운 부적</h2>
+            <div class="fortune-keywords" id="fortune-keywords">#뜻밖의설렘 #연말의기적</div>
+            <p class="fortune-desc" id="fortune-desc">
+              곧 기분 좋은 만남이 찾아옵니다. 망설이던 연락에 먼저 손을 내밀어 보세요.
+            </p>
+            <div class="fortune-meta-chips" id="fortune-meta-chips">
+              <!-- 선택한 코스/키워드 기반 부적 디테일 -->
+            </div>
+            <div class="fortune-watermark">ksnackgames.com/santa-mailbox</div>
+          </div>
+        </div>
+
+        <!-- 하단 반전 영역: 산타의 비밀 추신 (봉인 해제 연출) -->
+        <div class="secret-ps-card" id="secret-ps-card">
+          <div class="wax-seal-badge" id="wax-seal-badge">💌 SEALED</div>
+          <div class="ps-header">
+            <span class="ps-tag">산타의 비밀 추신 (P.S.)</span>
+            <span class="ps-to" id="ps-to-label"></span>
+          </div>
+          <div class="ps-sender" id="ps-sender-label">From. 산타님의 비밀 추신</div>
+          <blockquote class="ps-message" id="ps-message-text">
+            "네가 이거 눌러줄 줄 알았어. 크리스마스 시즌에 시간 되면 잠깐 볼래?"
+          </blockquote>
+          <p class="ps-whisper">
+            🤫 이 추신은 이 링크를 받은 사람에게만 비밀로 열렸어요.
+          </p>
+        </div>
+
+        <!-- 즉각 답장 유도 & 바이럴 액션 -->
+        <div class="card retro-paper result-actions-card">
+          <button type="button" id="capture-card-btn" class="primary-cta">
+            📸 이 메시지 캡처용 이미지로 저장하기
+          </button>
+          <button type="button" id="copy-reply-summary-btn" class="secondary-cta mt-10">
+            💬 내 답변 요약 복사해서 카톡 답장하기
+          </button>
+          <button type="button" id="viral-create-btn" class="ghost-cta mt-10">
+            📮 나도 내 비밀 우체통 만들어서 보내기
+          </button>
+        </div>
+
+        <!-- 포털 내 크로스 링크 -->
+        <div class="card retro-paper cross-link-card">
+          <div class="cross-link-title">🎄 연말 한정 인기 테스트 더 해보기</div>
+          <div class="cross-link-grid">
+            <a href="#receipt-preview" class="cross-link-item" id="cross-receipt-link">
+              <span class="cross-emoji">🧾</span>
+              <div>
+                <div class="cross-name">연말 취향 영수증</div>
+                <div class="cross-desc">우리 둘 취향 일치율은?</div>
+              </div>
+              <span class="cross-arrow">👉</span>
+            </a>
+            <a href="#overimmersion" class="cross-link-item" id="cross-survival-link">
+              <span class="cross-emoji">💘</span>
+              <div>
+                <div class="cross-name">과몰입 성향 생존기</div>
+                <div class="cross-desc">내 연애 과몰입 유형은?</div>
+              </div>
+              <span class="cross-arrow">👉</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>© 2026 K-Snack Games · <a href="/santa-mailbox">ksnackgames.com/santa-mailbox</a></p>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       모달 1: 링크 발급 완료 & 카톡 핑계 멘트 원클릭 복사
+       ========================================================= -->
+  <div id="share-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="modal-sheet retro-paper">
+      <button type="button" class="modal-close" id="close-share-modal" aria-label="닫기">✕</button>
+      <div class="modal-icon">🎉</div>
+      <h2 id="share-modal-title" class="modal-title">비밀 우체통이 완성됐어요!</h2>
+      <p class="modal-desc">
+        겉보기엔 평범한 연말 롤링페이퍼 링크예요.<br />
+        아래 핑계 멘트와 함께 카톡으로 자연스럽게 보내보세요!
+      </p>
+
+      <div class="generated-url-box">
+        <input type="text" id="generated-url-input" class="url-readonly" readonly />
+        <button type="button" id="copy-url-only-btn" class="copy-mini-btn">링크 복사</button>
+      </div>
+
+      <div class="excuse-section">
+        <div class="excuse-title">💬 카톡 전송용 '자연스러운 핑계 문구' (클릭 시 링크 포함 복사)</div>
+        <div class="excuse-list" id="excuse-list">
+          <!-- JS로 3종 멘트 생성 -->
+        </div>
+      </div>
+
+      <div class="modal-footer-actions">
+        <button type="button" id="test-as-receiver-btn" class="secondary-cta">
+          👀 내가 만든 화면 직접 테스트해보기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       모달 2: 카톡 인앱 브라우저 최적화 이미지 저장 모달
+       ========================================================= -->
+  <div id="image-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="image-modal-title">
+    <div class="modal-sheet retro-paper image-modal-sheet">
+      <button type="button" class="modal-close" id="close-image-modal" aria-label="닫기">✕</button>
+      <h2 id="image-modal-title" class="modal-title">📱 이미지 저장 안내</h2>
+      <p class="inapp-guide-banner">
+        <strong>이미지를 손가락으로 꾹 눌러 저장</strong>해 주세요!<br />
+        <span>(카카오톡 인앱 브라우저에서도 바로 사진첩에 저장됩니다)</span>
+      </p>
+
+      <div class="generated-img-wrap">
+        <img id="rendered-card-img" alt="생성된 행운 부적 및 비밀 추신 카드" />
+      </div>
+
+      <div class="img-toggle-row" id="img-ps-toggle-row">
+        <label class="toggle-check">
+          <input type="checkbox" id="include-ps-in-img" checked />
+          <span>이미지에 비밀 추신(P.S.)도 함께 포함하기</span>
+        </label>
+      </div>
+
+      <button type="button" id="direct-download-btn" class="primary-cta mt-10">
+        ⬇️ 파일로 바로 다운로드
+      </button>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/santa-mailbox/crypto.js"></script>
+  <script src="/santa-mailbox/card-renderer.js"></script>
+  <script src="/santa-mailbox/app.js"></script>
+</body>
+</html>

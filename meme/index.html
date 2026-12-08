@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>K-밈 30초 사전 — 오늘의 유행어 · 세대별 밈 능력고사 | K-스낵게임즈</title>
+  <meta name="description" content="쇼츠·릴스·커뮤니티에서 지금 급상승 중인 K-밈과 신조어의 유래, 뜻, 카톡 실전 예시를 30초 만에 3줄로 마스터하세요! 세대별(10대~50대) 밈 연령 테스트와 내 밈 도감, SC 보상까지." />
+  <meta name="keywords" content="K-밈 30초 사전,오늘의 유행어,최신 밈 모음,신조어 사전,세대별 밈 테스트,내 밈 연령,Z세대 유행어,고인물 판독기,K-스낵게임즈" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="theme-color" content="#0b0e14" />
+  <link rel="canonical" href="https://ksnackgames.com/meme" />
+  <link rel="alternate" hreflang="ko" href="https://ksnackgames.com/meme" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="K-밈 30초 사전 — 오늘의 유행어 &amp; 내 밈 연령 테스트" />
+  <meta property="og:description" content="유래·뜻·카톡 실전 예시 3줄 요약 + 10대~50대 세대별 밈 능력고사로 내 밈 연령을 확인해 보세요!" />
+  <meta property="og:url" content="https://ksnackgames.com/meme" />
+  <meta property="og:site_name" content="K-스낵게임즈 (K-Snack Games)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:image" content="https://ksnackgames.com/og-portal.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="K-밈 30초 사전 — 오늘의 유행어 &amp; 내 밈 연령 테스트" />
+  <meta name="twitter:description" content="30초 만에 요즘 밈 마스터하고 내 밈 연령 테스트까지!" />
+  <meta name="twitter:image" content="https://ksnackgames.com/og-portal.png" />
+
+  <!-- Google Analytics & AdSense -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VCTD53BS99"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VCTD53BS99');
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-5575082452554648" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5575082452554648" crossorigin="anonymous"></script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/meme/styles.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "K-밈 30초 사전",
+      "url": "https://ksnackgames.com/meme",
+      "applicationCategory": "EntertainmentApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko",
+      "description": "최신 한국 밈과 유행어를 3줄 요약과 카톡 예시로 빠르게 익히고 세대별 밈 연령 테스트를 즐길 수 있는 스낵 서비스"
+    }
+  </script>
+  <script>if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+  <script defer src="https://ksnackgames.com/analytics/sdk.js" data-game="k-snack-meme"></script>
+</head>
+<body>
+  <header class="meme-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="/" class="home-pill" aria-label="K-스낵게임즈 홈으로">← 홈</a>
+        <div class="brand-title-wrap">
+          <span class="brand-icon" aria-hidden="true">💬</span>
+          <div class="brand-text">
+            <h1>K-밈 30초 사전</h1>
+            <p>유래·뜻·카톡 예문 3줄 요약 &amp; 밈 연령 테스트</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="stat-pill streak" id="streak-pill" title="연속 정복 스트릭">🔥 0일</span>
+        <span class="stat-pill sc" id="sc-pill" title="보유 스낵 코인">💎 0 SC</span>
+        <button type="button" class="icon-btn" id="dex-open-btn">📚 도감 <span id="dex-count-badge">0</span></button>
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="테마 전환">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- 친구 도전장 배너 -->
+    <div class="challenge-banner" id="challenge-banner">
+      <div>
+        <strong id="challenge-text">⚔️ 친구의 밈 연령 도전장이 도착했습니다!</strong>
+        <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">5문제를 풀어 친구의 밈 연령 기록을 넘어보세요.</div>
+      </div>
+      <button type="button" class="btn-primary" id="accept-challenge-btn">지금 바로 도전하기 →</button>
+    </div>
+
+    <!-- 상단 모드 전환 바 -->
+    <section class="hero-bar">
+      <div class="hero-copy">
+        <h2>지금 터진 K-밈, 30초 만에 눈치 챙기기</h2>
+        <p>매일 00시(KST) 데일리 로테이션! 유행어 32종 중 <strong>오늘의 픽 TOP 6</strong>와 세대별 밈 능력고사로 <strong>정복 완료 + SC</strong>를 챙기세요.</p>
+      </div>
+      <div class="mode-tabs" role="tablist">
+        <button type="button" class="mode-tab active" id="tab-dict" role="tab" aria-selected="true">📖 30초 밈 사전</button>
+        <button type="button" class="mode-tab" id="tab-quiz" role="tab" aria-selected="false">🧠 밈 능력고사</button>
+      </div>
+    </section>
+
+    <!-- 뷰 1: 30초 밈 사전 -->
+    <section id="view-dict">
+      <div class="controls-row">
+        <div class="filter-pills" id="filter-pills">
+          <button type="button" class="filter-pill active" data-filter="all">전체</button>
+          <button type="button" class="filter-pill" data-filter="trending">🔥 떡상중</button>
+          <button type="button" class="filter-pill" data-filter="spreading">🌊 확산중</button>
+          <button type="button" class="filter-pill" data-filter="outdated">💀 고인물 판독</button>
+          <button type="button" class="filter-pill" data-filter="쇼츠·릴스">#쇼츠·릴스</button>
+          <button type="button" class="filter-pill" data-filter="커뮤·일상">#커뮤·일상</button>
+        </div>
+        <div class="search-box">
+          <span class="search-ico">🔍</span>
+          <input type="search" id="meme-search" placeholder="모르는 밈·신조어 검색 (예: 느좋, 가나디)" aria-label="밈 검색" />
+        </div>
+      </div>
+
+      <div class="dict-layout">
+        <aside class="radar-panel">
+          <div class="panel-head">
+            <h3>📡 오늘의 밈 레이더 <span class="daily-date-chip" id="daily-date-chip">KST 데일리</span></h3>
+            <span class="panel-count" id="radar-count">0개</span>
+          </div>
+          <div class="radar-list" id="radar-list"></div>
+        </aside>
+
+        <article class="detail-card" id="detail-card"></article>
+      </div>
+    </section>
+
+    <!-- 뷰 2: 세대별 밈 능력고사 -->
+    <section id="view-quiz" style="display:none;">
+      <div class="quiz-wrap">
+        <div class="quiz-card" id="quiz-container"></div>
+      </div>
+    </section>
+
+    <div style="margin-top:26px;">
+      <div data-ksnack-next data-current="k-snack-meme" data-count="3"></div>
+    </div>
+
+    <footer class="meme-footer">
+      <span>© 2026 K-스낵게임즈 · K-밈 30초 사전 (ksnackgames.com/meme)</span>
+      <span><a href="/">홈으로</a> · <a href="/news">3분 뉴스</a> · <a href="/passforge">PassForge</a> · <a href="/privacy">개인정보처리방침</a></span>
+    </footer>
+  </main>
+
+  <!-- 내 밈 도감 모달 -->
+  <div class="modal-backdrop" id="dex-modal" role="dialog" aria-modal="true" aria-labelledby="dex-modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="dex-modal-title" style="margin:0;font-size:16px;font-weight:800;">📚 내 밈 도감</h3>
+        <button type="button" class="icon-btn" id="dex-close-btn">✕ 닫기</button>
+      </div>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--text-muted);">
+        30초 사전을 읽고 마스터 체크하거나 밈 능력고사를 풀면 도감에 수집됩니다.
+      </p>
+      <div class="dex-grid" id="dex-grid"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/ksnack-pass.js"></script>
+  <script src="/ksnack-kakao.js"></script>
+  <script defer src="/ksnack-next.js"></script>
+  <script src="/meme/app.js"></script>
+</body>
+</html>

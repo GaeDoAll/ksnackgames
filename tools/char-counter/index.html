@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>글자수 세기 - 공백 포함/제외, 바이트(Byte) 실시간 계산기 | 합격의 글자수 판독기 - K-스낵툴즈</title>
-  <meta name="description" content="로딩 0.1초! 회원가입·로그인 없이 바로 쓰는 무료 글자수 세기. 공백 포함/제외 글자수, 한글 2Byte·3Byte(EUC-KR/UTF-8) 바이트 계산, 자소서 목표 분량 게이지, 엔터·이중공백 원클릭 정리, 자동 임시저장까지 한 번에!" />
-  <meta name="keywords" content="글자수 세기,공백 제외 글자수,바이트 계산기,자소서 글자수 세기,자기소개서 글자수,블로그 글자수 세기,원고 분량 체크,한글 바이트 계산,엔터 제거,공백 제거,K-스낵게임즈,K-스낵툴즈" />
-  <meta name="robots" content="index, follow" />
+  <title>글자수 세기 · 바이트 계산기 | 합격의 글자수 판독기 (자소서·나이스·공백포함/제외)</title>
+  <meta name="description" content="로그인 없이 0.1초 실시간 글자수 세기 & 바이트(Byte) 계산기! 공백 포함/제외, 한글 2Byte(EUC-KR)·3Byte(UTF-8), 자소서·나이스(NEIS) 생기부 세특 1500바이트·원고지 200자 환산, 줄바꿈·이중공백 정리까지 한 번에." />
+  <meta name="keywords" content="글자수 세기,글자수 계산기,바이트 계산기,자소서 글자수 세기,공백 포함 글자수,공백 제외 글자수,나이스 글자수 계산기,생기부 글자수,세특 1500바이트,원고지 매수 계산,블로그 글자수 세기,인스타 글자수,유튜브 제목 글자수,한글 바이트 계산,엔터 제거,합격의 글자수 판독기,K-스낵툴즈" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
+  <meta name="Yeti" content="index, follow" />
   <link rel="canonical" href="https://ksnackgames.com/tools/char-counter" />
   <link rel="alternate" hreflang="ko" href="https://ksnackgames.com/tools/char-counter" />
   <link rel="alternate" hreflang="x-default" href="https://ksnackgames.com/tools/char-counter" />
@@ -15,22 +16,22 @@
   <meta name="naver-site-verification" content="1e028e5666eaa5512a6a4ee69cf47e7341553395" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="합격의 글자수 판독기 | 0.1초 실시간 글자수 세기 · 바이트 계산기" />
-  <meta property="og:description" content="공백 포함/제외, 2Byte·3Byte 토글, 목표 글자수 게이지, 줄바꿈·이중공백 원클릭 정리, 자동 임시저장까지! 자소서·블로그 필수 스낵 툴." />
+  <meta property="og:title" content="글자수 세기 · 바이트 계산기 | 합격의 글자수 판독기" />
+  <meta property="og:description" content="공백 포함/제외, 2Byte·3Byte, 나이스(NEIS) 생기부 1500바이트, 200자 원고지 환산, 자소서 목표 게이지, 줄바꿈·이중공백 정리까지 무료로 바로 사용하세요." />
   <meta property="og:url" content="https://ksnackgames.com/tools/char-counter" />
   <meta property="og:site_name" content="K-스낵게임즈 (K-Snack Games)" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://ksnackgames.com/analytics/api/og?game=portal" />
+  <meta property="og:image" content="https://ksnackgames.com/analytics/api/og?game=char-counter" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="합격의 글자수 판독기 - K-스낵툴즈" />
+  <meta property="og:image:alt" content="글자수 세기 · 바이트 계산기 - 합격의 글자수 판독기" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="합격의 글자수 판독기 | 0.1초 실시간 글자수 세기 · 바이트 계산기" />
-  <meta name="twitter:description" content="공백 포함/제외, 2Byte·3Byte, 목표 게이지, 원클릭 텍스트 정리까지 무료로 바로 사용하세요." />
-  <meta name="twitter:image" content="https://ksnackgames.com/analytics/api/og?game=portal" />
+  <meta name="twitter:title" content="글자수 세기 · 바이트 계산기 | 합격의 글자수 판독기" />
+  <meta name="twitter:description" content="공백 포함/제외, 2Byte·3Byte, 나이스 생기부 1500바이트, 원고지 매수, 원클릭 텍스트 정리까지 무료로 바로 사용하세요." />
+  <meta name="twitter:image" content="https://ksnackgames.com/analytics/api/og?game=char-counter" />
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -38,7 +39,14 @@
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "합격의 글자수 판독기 - 초고속 글자수 세기 & 바이트 계산기",
-      "alternateName": "K-Snack Char Counter & Byte Calculator",
+      "alternateName": [
+        "글자수 세기",
+        "바이트 계산기",
+        "자소서 글자수 세기",
+        "나이스 글자수 계산기",
+        "K-Snack Char Counter & Byte Calculator"
+      ],
+      "description": "공백 포함/제외 글자수, 한글 2Byte(EUC-KR)·3Byte(UTF-8) 바이트 계산, 나이스(NEIS) 생기부 1500바이트·200자 원고지 환산, 자소서 목표 게이지 및 자동 저장을 지원하는 무료 웹 도구입니다.",
       "url": "https://ksnackgames.com/tools/char-counter",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any",
@@ -52,7 +60,8 @@
       "featureList": [
         "공백 포함 및 공백 제외 실시간 글자수 세기",
         "한글 2Byte(EUC-KR) 및 3Byte(UTF-8) 바이트 기준 선택 계산",
-        "500자·700자·1,000자·1,500자 목표 분량 게이지 바",
+        "200자 원고지 매수·단어수·줄수·예상 읽기 시간 실시간 계산",
+        "자소서(500~2,000자)·나이스(NEIS) 생기부(1,500Byte/2,100Byte)·SNS·문자 목표 게이지",
         "엔터·줄바꿈 제거 및 이중 공백 원클릭 텍스트 정리",
         "자소서 문항 3슬롯 브라우저 LocalStorage 자동 임시저장"
       ]
@@ -62,21 +71,21 @@
     {
       "@context": "https://schema.org",
       "@type": "HowTo",
-      "name": "합격의 글자수 판독기로 자소서·블로그 글자수 1초 만에 맞추는 방법",
-      "description": "텍스트를 입력하거나 붙여넣고 목표 글자수 게이지와 원클릭 텍스트 정제 기능으로 분량을 정확하게 맞추는 방법입니다.",
+      "name": "글자수 세기 및 바이트(Byte) 1초 만에 맞추는 방법",
+      "description": "텍스트를 입력하거나 붙여넣고 자소서·나이스(NEIS) 생기부·블로그 목표 게이지와 원클릭 텍스트 정제 기능으로 분량을 정확하게 맞추는 방법입니다.",
       "totalTime": "PT10S",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
           "name": "텍스트 입력 및 붙여넣기",
-          "text": "입력창에 자기소개서나 블로그 원고를 작성하거나 복사해서 붙여넣으면 0.1초 만에 공백 포함/제외 글자수와 바이트가 계산됩니다."
+          "text": "입력창에 자기소개서, 나이스(NEIS) 생기부, 블로그 원고를 작성하거나 붙여넣으면 0.1초 만에 공백 포함/제외 글자수와 바이트, 200자 원고지 매수가 계산됩니다."
         },
         {
           "@type": "HowToStep",
           "position": 2,
-          "name": "목표 글자수 및 바이트 기준 선택",
-          "text": "500자, 700자, 1,000자, 1,500자 퀵 버튼을 누르거나 목표치를 직접 입력하고, 필요 시 한글 2Byte/3Byte 토글을 전환합니다."
+          "name": "목표 글자수·바이트 및 용도별 프리셋 선택",
+          "text": "공백 포함, 공백 제외, 바이트(Byte) 기준을 고른 뒤 500자~2,000자 버튼이나 생기부 세특(1,500B)·진로(2,100B)·인스타·SMS 원클릭 프리셋을 선택합니다."
         },
         {
           "@type": "HowToStep",
@@ -105,7 +114,31 @@
           "name": "한글 바이트(Byte)는 2Byte인가요, 3Byte인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "웹 표준(UTF-8)과 최신 DB에서는 한글 1글자를 3Byte로 계산하지만, 구형 채용 시스템이나 관공서·금융권(EUC-KR/MS949)에서는 한글 1글자를 2Byte로 계산합니다. 합격의 글자수 판독기에서는 두 기준을 토글로 즉시 전환해 확인할 수 있습니다."
+            "text": "웹 표준(UTF-8)과 나이스(NEIS), 최신 DB에서는 한글 1글자를 3Byte로 계산하지만, 구형 채용 시스템이나 관공서·금융권·SMS(EUC-KR/MS949)에서는 한글 1글자를 2Byte로 계산합니다. 합격의 글자수 판독기에서는 두 기준을 토글로 즉시 전환해 확인할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "나이스(NEIS) 생기부·세특 500자(1500바이트)는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "나이스(NEIS) 학교생활기록부는 UTF-8 기준(한글 3Byte, 영문·숫자·공백 1Byte)으로 용량을 제한합니다. 교과 세특·자율·동아리 활동은 1,500Byte(한글 기준 약 500자), 진로활동은 2,100Byte(약 700자)가 한도입니다. 목표 설정에서 '생기부 세특(1,500B)' 또는 '생기부 진로(2,100B)' 버튼을 누르면 바로 맞춰볼 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "200자 원고지 매수는 어떻게 계산되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "200자 원고지 1매는 공백 포함 200자를 기준으로 환산합니다. 예를 들어 공백 포함 1,000자라면 원고지 약 5.0매 분량이며, 상단 대시보드에서 실시간으로 확인할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "블로그·인스타그램·유튜브 제목 적정 글자수는 몇 자인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네이버 블로그 등 SEO 포스팅은 공백 제외 1,000자(공백 포함 약 1,500자) 이상이 권장됩니다. 인스타그램 캡션은 최대 2,200자(피드 더보기 기준 125자), 유튜브 제목은 최대 100자(모바일 미잘림 기준 30~38자)입니다."
           }
         },
         {
@@ -113,7 +146,7 @@
           "name": "줄바꿈(엔터)도 글자수에 포함되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "일반적으로 공백 포함 글자수에는 띄어쓰기와 줄바꿈(엔터)이 1글자(또는 2바이트)로 포함됩니다. 채용 사이트마다 줄바꿈 처리 방식이 다를 수 있어 본 툴에서는 줄바꿈 포함/제외 옵션을 제공합니다."
+            "text": "일반적으로 공백 포함 글자수에는 띄어쓰기와 줄바꿈(엔터)이 1글자(또는 1~2바이트)로 포함됩니다. 채용 사이트나 나이스 시스템마다 줄바꿈 처리 방식이 다를 수 있어 본 툴에서는 엔터 포함/제외 옵션을 제공합니다."
           }
         },
         {
@@ -179,6 +212,9 @@
   <meta name="google-adsense-account" content="ca-pub-5575082452554648" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5575082452554648" crossorigin="anonymous"></script>
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
   <link rel="icon" href="/icons/logo.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -205,9 +241,9 @@
     <main class="main-content">
       <!-- Hero Intro -->
       <section class="hero-intro">
-        <div class="hero-pill">⚡ 로딩 0.1초 · 로그인 없는 초고속 카운터</div>
-        <h1 class="hero-title">합격의 글자수 판독기</h1>
-        <p class="hero-sub">자소서·블로그 글자수 &amp; 바이트 계산부터 원클릭 텍스트 정리까지!</p>
+        <div class="hero-pill">⚡ 로딩 0.1초 · 로그인 없는 합격의 글자수 판독기</div>
+        <h1 class="hero-title">글자수 세기 · 바이트 계산기</h1>
+        <p class="hero-sub">자소서·나이스(NEIS) 생기부·블로그 공백 포함/제외, 원고지 매수, 원클릭 텍스트 정리까지!</p>
       </section>
 
       <!-- Sticky Real-time Dashboard -->
@@ -237,6 +273,8 @@
           <span class="dot">·</span>
           <span>줄 <strong id="lineCount">0</strong></span>
           <span class="dot">·</span>
+          <span>원고지 <strong id="manuscriptCount">0</strong>매</span>
+          <span class="dot">·</span>
           <span>읽기 <strong id="readTime">0초</strong></span>
           <button id="byteModeBtn" type="button" class="byte-toggle-btn" title="한글 바이트 계산 방식 전환">
             한글 <strong id="byteModeLabel">3Byte</strong> <span class="toggle-hint">(UTF-8)</span>
@@ -262,23 +300,32 @@
       </section>
 
       <!-- Target Goal Controls -->
-      <section class="card goal-card" aria-label="목표 글자수 설정">
+      <section class="card goal-card" aria-label="목표 글자수 및 바이트 설정">
         <div class="card-header-compact">
-          <h2 class="card-title-sm">🎯 목표 글자수</h2>
+          <h2 class="card-title-sm">🎯 목표 분량</h2>
           <div class="basis-toggle" role="group" aria-label="목표 기준 선택">
             <button type="button" class="basis-btn active" data-basis="with">공백 포함</button>
             <button type="button" class="basis-btn" data-basis="without">공백 제외</button>
+            <button type="button" class="basis-btn" data-basis="byte">바이트</button>
           </div>
         </div>
         <div class="preset-row" role="group" aria-label="목표 글자수 퀵 버튼">
-          <button type="button" class="preset-btn" data-target="500">500자</button>
-          <button type="button" class="preset-btn" data-target="700">700자</button>
-          <button type="button" class="preset-btn active" data-target="1000">1,000자</button>
-          <button type="button" class="preset-btn" data-target="1500">1,500자</button>
-          <button type="button" class="preset-btn" data-target="2000">2,000자</button>
+          <button type="button" class="preset-btn" data-target="500" data-basis="with">500자</button>
+          <button type="button" class="preset-btn" data-target="700" data-basis="with">700자</button>
+          <button type="button" class="preset-btn active" data-target="1000" data-basis="with">1,000자</button>
+          <button type="button" class="preset-btn" data-target="1500" data-basis="with">1,500자</button>
+          <button type="button" class="preset-btn" data-target="2000" data-basis="with">2,000자</button>
           <div class="custom-target-wrap">
-            <input id="customTargetInput" type="number" min="1" max="99999" inputmode="numeric" placeholder="직접 입력" aria-label="목표 글자수 직접 입력" />
+            <input id="customTargetInput" type="number" min="1" max="99999" inputmode="numeric" placeholder="직접 입력" aria-label="목표 글자수 또는 바이트 직접 입력" />
           </div>
+        </div>
+        <div class="usecase-preset-row" role="group" aria-label="용도별 맞춤 기준 원클릭 프리셋">
+          <span class="usecase-label">용도별 프리셋</span>
+          <button type="button" class="usecase-btn" data-target="1500" data-basis="byte" data-bytemode="utf8">🏫 생기부 세특 1,500B</button>
+          <button type="button" class="usecase-btn" data-target="2100" data-basis="byte" data-bytemode="utf8">🎓 생기부 진로 2,100B</button>
+          <button type="button" class="usecase-btn" data-target="2200" data-basis="with">📱 인스타 2,200자</button>
+          <button type="button" class="usecase-btn" data-target="90" data-basis="byte" data-bytemode="euckr">💬 SMS 90B</button>
+          <button type="button" class="usecase-btn" data-target="2000" data-basis="byte" data-bytemode="euckr">📩 LMS 2,000B</button>
         </div>
       </section>
 
@@ -363,6 +410,65 @@
         </div>
       </section>
 
+      <!-- SEO Reference Guide Table -->
+      <section class="guide-section" aria-labelledby="guide-title">
+        <h2 id="guide-title" class="faq-heading">용도별 글자수 · 바이트(Byte) 기준 한눈에 보기</h2>
+        <p class="guide-desc">자소서, 나이스(NEIS) 생기부 세특, 블로그·SNS, 문자 메시지까지 자주 검색되는 공식 글자수 및 바이트 제한 기준입니다.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th scope="col">용도 / 플랫폼</th>
+                <th scope="col">권장 · 제한 분량</th>
+                <th scope="col">계산 기준</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>취업 자소서 (사람인·잡코리아)</strong></td>
+                <td>500자 ~ 1,500자</td>
+                <td>공백 포함 (일부 기업 공백 제외)</td>
+              </tr>
+              <tr>
+                <td><strong>나이스(NEIS) 생기부 세특·자율·동아리</strong></td>
+                <td>500자 / 1,500 Byte</td>
+                <td>UTF-8 (한글 3B · 영문/공백 1B)</td>
+              </tr>
+              <tr>
+                <td><strong>나이스(NEIS) 생기부 진로활동</strong></td>
+                <td>700자 / 2,100 Byte</td>
+                <td>UTF-8 (한글 3B · 영문/공백 1B)</td>
+              </tr>
+              <tr>
+                <td><strong>네이버 블로그 · 티스토리 SEO</strong></td>
+                <td>1,500자 ~ 2,500자</td>
+                <td>공백 제외 1,000자 이상 권장</td>
+              </tr>
+              <tr>
+                <td><strong>인스타그램 피드 캡션</strong></td>
+                <td>최대 2,200자</td>
+                <td>피드 '더보기' 기준 약 125자</td>
+              </tr>
+              <tr>
+                <td><strong>유튜브 영상 제목</strong></td>
+                <td>최대 100자</td>
+                <td>모바일 미잘림 30~38자 권장</td>
+              </tr>
+              <tr>
+                <td><strong>문자 메시지 (SMS / LMS)</strong></td>
+                <td>SMS 90B / LMS 2,000B</td>
+                <td>EUC-KR (한글 2B · 영문/공백 1B)</td>
+              </tr>
+              <tr>
+                <td><strong>200자 원고지</strong></td>
+                <td>200자 = 1매</td>
+                <td>공백 포함 기준 환산</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <!-- SEO FAQ Accordion -->
       <section class="faq-section" aria-labelledby="faq-title">
         <h2 id="faq-title" class="faq-heading">자주 묻는 질문 (글자수 · 바이트 가이드)</h2>
@@ -376,7 +482,25 @@
           <details class="faq-item">
             <summary class="faq-q">Q. 한글 바이트(Byte) 2Byte와 3Byte 차이는 무엇인가요?</summary>
             <div class="faq-a">
-              최신 웹 표준인 <strong>UTF-8</strong> 환경에서는 한글 1글자를 <strong>3Byte</strong>로 계산합니다. 반면 구형 인사 시스템, 공공기관, 금융권(<strong>EUC-KR / MS949</strong>)에서는 한글 1글자를 <strong>2Byte</strong>로 계산합니다. 영문·숫자·공백은 두 방식 모두 1Byte입니다.
+              최신 웹 표준인 <strong>UTF-8</strong> 환경(나이스 생기부 등)에서는 한글 1글자를 <strong>3Byte</strong>로 계산합니다. 반면 구형 인사 시스템, 공공기관, 금융권, 문자 SMS/LMS(<strong>EUC-KR / MS949</strong>)에서는 한글 1글자를 <strong>2Byte</strong>로 계산합니다. 영문·숫자·공백은 두 방식 모두 1Byte입니다.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Q. 나이스(NEIS) 생기부·세특 500자(1500바이트)는 어떻게 계산하나요?</summary>
+            <div class="faq-a">
+              나이스(NEIS) 학교생활기록부는 <strong>UTF-8 기준(한글 3Byte, 영문·숫자·공백 1Byte)</strong>으로 용량을 제한합니다. 교과 세특·자율·동아리는 <strong>1,500Byte(한글 기준 500자)</strong>, 진로활동은 <strong>2,100Byte(700자)</strong>가 한도입니다. 상단 용도별 프리셋에서 <strong>생기부 세특 1,500B</strong> 버튼을 누르면 바로 맞춰볼 수 있습니다.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Q. 200자 원고지 매수는 어떻게 계산되나요?</summary>
+            <div class="faq-a">
+              200자 원고지 1매는 <strong>공백 포함 200자</strong>를 기준으로 계산합니다. 예를 들어 공백 포함 1,000자라면 원고지 약 5.0매 분량이며, 상단 실시간 대시보드에서 바로 확인할 수 있습니다.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Q. 블로그·인스타그램·유튜브 제목 적정 글자수는 몇 자인가요?</summary>
+            <div class="faq-a">
+              네이버 블로그 SEO 포스팅은 공백 제외 1,000자(공백 포함 약 1,500자) 이상이 권장됩니다. 인스타그램 캡션은 최대 2,200자(피드 더보기 기준 125자), 유튜브 제목은 최대 100자(모바일에서 잘리지 않으려면 30~38자)가 적당합니다.
             </div>
           </details>
           <details class="faq-item">

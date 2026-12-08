@@ -3,12 +3,58 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ksnackgames.com/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://ksnackgames.com/analytics/api/og?game=portal</image:loc>
       <image:title>K-스낵게임즈 무료 HTML5 웹게임 포털</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/novel</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/novel/api/og?slug=office-revenge&amp;route=a</image:loc>
+      <image:title>AI 웹소설 무료 보기 · 결말선택 인터랙티브 | K-Snack Novel</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/xmas</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/dev-survival</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=dev-survival</image:loc>
+      <image:title>개발자로 살아남기: 가동률 99.9%의 사투</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/chaos</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=chaos</image:loc>
+      <image:title>오늘도 한탕주의: 리얼타임 카오스 배틀</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/marketer-survival</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=marketer-survival</image:loc>
+      <image:title>마케터로 살아남기: ROAS 100%의 사투</image:title>
     </image:image>
   </url>
   <url>
@@ -183,32 +229,82 @@
   </url>
   <url>
     <loc>https://ksnackgames.com/nbbang</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://ksnackgames.com/analytics/api/og?game=nbbang</image:loc>
-      <image:title>N빵의 신 - K-회식 총무의 1초 정산기</image:title>
+      <image:title>N빵 계산기 · 더치페이 정산기 - N빵의 신</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://ksnackgames.com/tools/calculator</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>https://ksnackgames.com/analytics/api/og?game=portal</image:loc>
-      <image:title>스낵 만능 계산기 - 웹 계산기 · 퍼센트 · 부가세 · 메모 히스토리</image:title>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=calculator</image:loc>
+      <image:title>스낵 만능 계산기 - 웹 계산기 · 연봉 실수령액 · 대출이자 · 부가세 · 평수</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/tools/salary-calculator</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=calculator</image:loc>
+      <image:title>2026 연봉 계산기 · 월급 실수령액 계산기</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/tools/loan-calculator</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=calculator</image:loc>
+      <image:title>대출이자 계산기 · 적금·예금 이자 계산기</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/tools/percent-calculator</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=calculator</image:loc>
+      <image:title>퍼센트(%) 계산기 · 할인율 · 증감률 계산기</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/tools/vat-calculator</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=calculator</image:loc>
+      <image:title>부가세(VAT 10%) 역산 · 프리랜서 3.3% 계산기</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/tools/pyeong-calculator</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=calculator</image:loc>
+      <image:title>평수 계산기 · 제곱미터(㎡) 평 변환기</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://ksnackgames.com/tools/char-counter</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>https://ksnackgames.com/analytics/api/og?game=portal</image:loc>
-      <image:title>합격의 글자수 판독기 - 초고속 글자수 세기 &amp; 바이트 계산기</image:title>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=char-counter</image:loc>
+      <image:title>글자수 세기 · 바이트 계산기 - 합격의 글자수 판독기</image:title>
     </image:image>
   </url>
   <url>
@@ -301,12 +397,12 @@
   </url>
   <url>
     <loc>https://ksnackgames.com/tools/leave-calculator</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>https://ksnackgames.com/analytics/api/og?game=portal</image:loc>
-      <image:title>K-직장인 생존 달력 - 연차·공휴일 D-Day·만 나이 계산기</image:title>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=leave-calculator</image:loc>
+      <image:title>2027 연차 계산기 &amp; 공휴일 D-Day · 황금연휴 달력 | K-직장인 생존 달력</image:title>
     </image:image>
   </url>
   <url>
@@ -384,6 +480,84 @@
   <url>
     <loc>https://ksnackgames.com/terms</loc>
     <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/trends</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>always</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/trends/archive/2026-12-03</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/news</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=portal</image:loc>
+      <image:title>K-스낵 뉴스 - 광고·낚시 없이 3분 만에 훑는 핵심 헤드라인</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/office</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=office</image:loc>
+      <image:title>대한민국 직장인 시뮬레이터 게임 : 여의도에서 판교까지</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/sixoclocksurvivors</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=six-oclock-survivors</image:loc>
+      <image:title>퇴근길 서바이버즈 : 6시 땡! (뱀서라이크)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/passforge</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=passforge</image:loc>
+      <image:title>PassForge (패스포지) : 인터랙티브 보안 암호 워크스테이션</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/meme</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/og-portal.png</image:loc>
+      <image:title>K-밈 30초 사전 : 오늘의 유행어 · 세대별 밈 능력고사</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/walletdefense/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ksnackgames.com/analytics/api/og?game=portal</image:loc>
+      <image:title>내 지갑을 지켜라! : 월급날 유혹 방어전</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ksnackgames.com/contact</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

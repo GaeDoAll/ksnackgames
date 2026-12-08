@@ -4,6 +4,8 @@ const BLOB_PATH = 'portal/analytics-v1.json';
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const ACTIVE_WINDOW_MS = 5 * 60 * 1000; // 5 minutes
+const REALTIME_30M_MS = 30 * 60 * 1000; // 30 minutes
+const MAX_RECENT_EVENTS = 2000;
 const MAX_DAILY_VISITOR_IDS = 10000;
 const RETENTION_DAYS = 30;
 
@@ -20,7 +22,9 @@ function createEmptyStore() {
     },
     daily: {},
     activeSessions: {},
+    recentEvents: [],
     gameClicks: {},
+    gameViews: {},
     devices: {
       mobile: 0,
       desktop: 0,
@@ -102,15 +106,32 @@ function ensureTodayBucket(store, dateKey) {
   return store.daily[dateKey];
 }
 
+function getSessionTs(entry) {
+  if (typeof entry === 'number') return entry;
+  if (entry && typeof entry.ts === 'number') return entry.ts;
+  return 0;
+}
+
 function pruneStore(store, nowMs, todayKey, yesterdayKey) {
   // Prune active sessions older than 5 min
   const active = store.activeSessions || {};
-  for (const [sid, lastSeen] of Object.entries(active)) {
-    if (typeof lastSeen !== 'number' || nowMs - lastSeen > ACTIVE_WINDOW_MS) {
+  for (const [sid, entry] of Object.entries(active)) {
+    const lastSeen = getSessionTs(entry);
+    if (!lastSeen || nowMs - lastSeen > ACTIVE_WINDOW_MS) {
       delete active[sid];
     }
   }
   store.activeSessions = active;
+
+  // Prune recent 30m events
+  const cutoff30m = nowMs - REALTIME_30M_MS;
+  if (Array.isArray(store.recentEvents)) {
+    store.recentEvents = store.recentEvents
+      .filter((e) => e && typeof e.ts === 'number' && e.ts >= cutoff30m)
+      .slice(-MAX_RECENT_EVENTS);
+  } else {
+    store.recentEvents = [];
+  }
 
   // Prune old daily buckets & strip visitorIds from older days
   const cutoffKey = getKstDateKey(new Date(nowMs - RETENTION_DAYS * DAY_MS));
@@ -125,7 +146,7 @@ function pruneStore(store, nowMs, todayKey, yesterdayKey) {
   }
 }
 
-async function readStore() {
+async function readStore({ strict = false } = {}) {
   if (!process.env.BLOB_READ_WRITE_TOKEN) {
     if (!memoryStore) memoryStore = createEmptyStore();
     return memoryStore;
@@ -139,12 +160,16 @@ async function readStore() {
     const blobUrl = new URL(match.url);
     blobUrl.searchParams.set('_t', String(Date.now()));
     const res = await fetch(blobUrl.toString(), { cache: 'no-store' });
-    if (!res.ok) return createEmptyStore();
+    if (!res.ok) {
+      throw new Error(`Blob fetch HTTP ${res.status}`);
+    }
 
     const data = await res.json();
-    if (!data || typeof data !== 'object') return createEmptyStore();
+    if (!data || typeof data !== 'object') {
+      throw new Error('Blob JSON invalid');
+    }
 
-    return {
+    const hydrated = {
       ...createEmptyStore(),
       ...data,
       total: { ...createEmptyStore().total, ...(data.total || {}) },
@@ -152,11 +177,16 @@ async function readStore() {
       daily: data.daily && typeof data.daily === 'object' ? data.daily : {},
       activeSessions:
         data.activeSessions && typeof data.activeSessions === 'object' ? data.activeSessions : {},
+      recentEvents: Array.isArray(data.recentEvents) ? data.recentEvents : [],
       gameClicks: data.gameClicks && typeof data.gameClicks === 'object' ? data.gameClicks : {},
+      gameViews: data.gameViews && typeof data.gameViews === 'object' ? data.gameViews : {},
       sources: data.sources && typeof data.sources === 'object' ? data.sources : {},
     };
+    memoryStore = hydrated;
+    return hydrated;
   } catch (err) {
     console.error('readStore error:', err);
+    if (strict) throw err;
     return memoryStore || createEmptyStore();
   }
 }
@@ -193,9 +223,56 @@ function buildPublicSummary(store, now = new Date()) {
     );
   }
 
-  const activeCount = Object.values(store.activeSessions || {}).filter(
-    (ts) => typeof ts === 'number' && nowMs - ts <= ACTIVE_WINDOW_MS
-  ).length;
+  let activeCount = 0;
+  const activeDevices = { mobile: 0, desktop: 0, tablet: 0 };
+  const activeHostMap = new Map();
+
+  for (const entry of Object.values(store.activeSessions || {})) {
+    const ts = getSessionTs(entry);
+    if (!ts || nowMs - ts > ACTIVE_WINDOW_MS) continue;
+    activeCount += 1;
+
+    const dev =
+      entry && typeof entry === 'object' && (entry.device === 'mobile' || entry.device === 'tablet' || entry.device === 'desktop')
+        ? entry.device
+        : 'desktop';
+    activeDevices[dev] += 1;
+
+    const hostLabel =
+      entry && typeof entry === 'object'
+        ? entry.host || entry.gameId || 'www.ksnackgames.com'
+        : 'www.ksnackgames.com';
+    const gameLabel = entry && typeof entry === 'object' ? entry.gameId || hostLabel : 'ksnackgames-portal';
+    const key = `${hostLabel}::${gameLabel}`;
+    const prev = activeHostMap.get(key) || { host: hostLabel, gameId: gameLabel, activeUsers: 0 };
+    prev.activeUsers += 1;
+    activeHostMap.set(key, prev);
+  }
+
+  const activeByHost = Array.from(activeHostMap.values()).sort((a, b) => b.activeUsers - a.activeUsers);
+
+  const cutoff30m = nowMs - REALTIME_30M_MS;
+  let views30m = 0;
+  let events30m = 0;
+  const minuteBuckets = Array.from({ length: 30 }, (_, idx) => ({
+    minutesAgo: 29 - idx,
+    screenPageViews: 0,
+    eventCount: 0,
+  }));
+  for (const ev of store.recentEvents || []) {
+    if (!ev || typeof ev.ts !== 'number' || ev.ts < cutoff30m) continue;
+    const minAgo = Math.min(29, Math.max(0, Math.floor((nowMs - ev.ts) / 60000)));
+    const bucketIdx = 29 - minAgo;
+    if (ev.type === 'visit' || ev.type === 'game_view') {
+      views30m += 1;
+      events30m += 1;
+      minuteBuckets[bucketIdx].screenPageViews += 1;
+      minuteBuckets[bucketIdx].eventCount += 1;
+    } else if (ev.type === 'play') {
+      events30m += 1;
+      minuteBuckets[bucketIdx].eventCount += 1;
+    }
+  }
 
   const last7Days = getLastNDaysKeys(7, now).map(({ date, label }) => {
     const b = store.daily[date] || { views: 0, visitors: 0, plays: 0 };
@@ -207,6 +284,27 @@ function buildPublicSummary(store, now = new Date()) {
       plays: Number(b.plays || 0),
     };
   });
+
+  const gamePlayCounts = {};
+  const todayGamePlays = {};
+  for (const [gameId, stat] of Object.entries(store.gameClicks || {})) {
+    const totalPlays = Number(stat?.total || 0);
+    if (totalPlays > 0) {
+      gamePlayCounts[gameId] = totalPlays;
+    }
+    const todayPlays = stat?.todayDate === todayKey ? Number(stat.today || 0) : 0;
+    if (todayPlays > 0) {
+      todayGamePlays[gameId] = todayPlays;
+    }
+  }
+
+  const todayGameViews = {};
+  for (const [gameId, stat] of Object.entries(store.gameViews || {})) {
+    const todayViews = stat?.todayDate === todayKey ? Number(stat.today || 0) : 0;
+    if (todayViews > 0) {
+      todayGameViews[gameId] = todayViews;
+    }
+  }
 
   const topGames = Object.entries(store.gameClicks || {})
     .map(([gameId, stat]) => {
@@ -227,6 +325,12 @@ function buildPublicSummary(store, now = new Date()) {
   return {
     ok: true,
     liveNow: Math.max(1, activeCount),
+    activeUsers: activeCount,
+    views30m,
+    events30m,
+    minuteSeries30m: minuteBuckets,
+    activeDevices,
+    activeByHost,
     today: {
       date: todayKey,
       visitors: Number(todayBucket.visitors || 0),
@@ -247,6 +351,9 @@ function buildPublicSummary(store, now = new Date()) {
     },
     last7Days,
     topGames,
+    gamePlayCounts,
+    todayGamePlays,
+    todayGameViews,
     devices: {
       mobile: Number(store.devices.mobile || 0),
       desktop: Number(store.devices.desktop || 0),
@@ -297,13 +404,36 @@ export default async function handler(req, res) {
       const isNewVisitor = Boolean(body.isNewVisitor);
       const ua = req.headers['user-agent'] || '';
 
-      const store = await readStore();
+      const host = String(body.host || '').trim().slice(0, 80);
+      const bodyGameId = String(body.gameId || '').trim().slice(0, 64);
+      const activeDevice = detectDevice(ua, body.device);
+
+      const store = await readStore({ strict: true });
       pruneStore(store, nowMs, todayKey, yesterdayKey);
       const todayBucket = ensureTodayBucket(store, todayKey);
 
-      store.activeSessions[sessionId] = nowMs;
+      const activeKey = visitorId || sessionId;
+      if (sessionId && sessionId !== activeKey && store.activeSessions[sessionId]) {
+        delete store.activeSessions[sessionId];
+      }
+      store.activeSessions[activeKey] = {
+        ts: nowMs,
+        visitorId: activeKey,
+        host: host || undefined,
+        gameId: bodyGameId || undefined,
+        device: activeDevice,
+      };
 
-      if (type === 'visit') {
+      if (!Array.isArray(store.recentEvents)) {
+        store.recentEvents = [];
+      }
+
+      if (type === 'visit' || type === 'game_view') {
+        store.recentEvents.push({
+          ts: nowMs,
+          type,
+          gameId: bodyGameId || undefined,
+        });
         store.total.views += 1;
         todayBucket.views += 1;
 
@@ -326,8 +456,30 @@ export default async function handler(req, res) {
         } else if (store.total.visitors < todayBucket.visitors) {
           store.total.visitors = todayBucket.visitors;
         }
+
+        if (type === 'game_view' && bodyGameId) {
+          if (!store.gameViews || typeof store.gameViews !== 'object') {
+            store.gameViews = {};
+          }
+          const prev = store.gameViews[bodyGameId] || {
+            total: 0,
+            todayDate: todayKey,
+            today: 0,
+          };
+          const prevToday = prev.todayDate === todayKey ? Number(prev.today || 0) : 0;
+          store.gameViews[bodyGameId] = {
+            total: Number(prev.total || 0) + 1,
+            todayDate: todayKey,
+            today: prevToday + 1,
+          };
+        }
       } else if (type === 'play') {
         const gameId = String(body.gameId || '').trim().slice(0, 64);
+        store.recentEvents.push({
+          ts: nowMs,
+          type: 'play',
+          gameId: gameId || undefined,
+        });
         store.total.plays += 1;
         todayBucket.plays += 1;
 

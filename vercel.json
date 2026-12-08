@@ -8,64 +8,251 @@
     {
       "source": "/sw.js",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
-        { "key": "Service-Worker-Allowed", "value": "/" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
       ]
     },
     {
       "source": "/manifest.webmanifest",
-      "headers": [{ "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }]
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
+        }
+      ]
     },
     {
       "source": "/games.json",
       "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400" }
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=86400"
+        }
       ]
     },
     {
       "source": "/ksnack-next.js",
       "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Cache-Control", "value": "public, max-age=600, stale-while-revalidate=86400" }
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=60, must-revalidate"
+        }
       ]
     },
     {
       "source": "/ksnack-pass.js",
       "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Cache-Control", "value": "public, max-age=600, stale-while-revalidate=86400" }
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=60, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/ksnack-kakao.js",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=60, must-revalidate"
+        }
       ]
     },
     {
       "source": "/icons/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/og-portal.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://ksnackgames.com https://*.ksnackgames.com https://t1.kakaocdn.net https://k.kakaocdn.net https://developers.kakao.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.adtrafficquality.google https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://www.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://unpkg.com https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline' https://ksnackgames.com https://*.ksnackgames.com https://cdn.jsdelivr.net https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://ksnackgames.com https://*.ksnackgames.com https://kapi.kakao.com https://kauth.kakao.com https://sharer.kakao.com https://ksnackgames-analytics.vercel.app https://ksnackgames-trends.vercel.app https://xmas-solo-survival.vercel.app https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.google.com https://api.coingecko.com https://api.open-meteo.com https://api.pwnedpasswords.com https://vitals.vercel-insights.com https://va.vercel-scripts.com; frame-src 'self' https://ksnackgames.com https://*.ksnackgames.com https://sharer.kakao.com https://kauth.kakao.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://www.google.com https://*.adtrafficquality.google; object-src 'none'; base-uri 'self'"
+        }
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/imageresizer/tools",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/imageresizer/tools/:slug",
+      "destination": "/tools/:slug",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/tools/mbti-match/:pair", "destination": "/tools/mbti-match" },
-    { "source": "/defense", "destination": "https://defense.ksnackgames.com/" },
-    { "source": "/defense/:path*", "destination": "https://defense.ksnackgames.com/:path*" },
-    { "source": "/life", "destination": "https://life.ksnackgames.com/" },
-    { "source": "/life/:path*", "destination": "https://life.ksnackgames.com/:path*" },
-    { "source": "/mbti", "destination": "https://mbti.ksnackgames.com/" },
-    { "source": "/mbti/:path*", "destination": "https://mbti.ksnackgames.com/:path*" },
-    { "source": "/trade", "destination": "https://trade.ksnackgames.com/" },
-    { "source": "/trade/:path*", "destination": "https://trade.ksnackgames.com/:path*" },
-    { "source": "/exit", "destination": "https://exit.ksnackgames.com/" },
-    { "source": "/exit/:path*", "destination": "https://exit.ksnackgames.com/:path*" },
-    { "source": "/lunch", "destination": "https://lunch.ksnackgames.com/" },
-    { "source": "/lunch/:path*", "destination": "https://lunch.ksnackgames.com/:path*" },
-    { "source": "/analytics", "destination": "https://ksnackgames-analytics.vercel.app/analytics" },
-    { "source": "/analytics/:path*", "destination": "https://ksnackgames-analytics.vercel.app/analytics/:path*" },
-    { "source": "/api/aiarcade-apps", "destination": "https://ksnackgames-analytics.vercel.app/analytics/api/aiarcade-apps" },
-    { "source": "/api/aiarcade-stats", "destination": "https://ksnackgames-analytics.vercel.app/analytics/api/aiarcade-stats" }
+    {
+      "source": "/tools/mbti-match/:pair",
+      "destination": "/tools/mbti-match"
+    },
+    {
+      "source": "/defense",
+      "destination": "https://defense.ksnackgames.com/"
+    },
+    {
+      "source": "/defense/:path*",
+      "destination": "https://defense.ksnackgames.com/:path*"
+    },
+    {
+      "source": "/life",
+      "destination": "https://life.ksnackgames.com/"
+    },
+    {
+      "source": "/life/:path*",
+      "destination": "https://life.ksnackgames.com/:path*"
+    },
+    {
+      "source": "/mbti",
+      "destination": "https://mbti.ksnackgames.com/"
+    },
+    {
+      "source": "/mbti/:path*",
+      "destination": "https://mbti.ksnackgames.com/:path*"
+    },
+    {
+      "source": "/trade",
+      "destination": "https://trade.ksnackgames.com/"
+    },
+    {
+      "source": "/trade/:path*",
+      "destination": "https://trade.ksnackgames.com/:path*"
+    },
+    {
+      "source": "/exit",
+      "destination": "https://exit.ksnackgames.com/"
+    },
+    {
+      "source": "/exit/:path*",
+      "destination": "https://exit.ksnackgames.com/:path*"
+    },
+    {
+      "source": "/lunch",
+      "destination": "https://lunch.ksnackgames.com/"
+    },
+    {
+      "source": "/lunch/:path*",
+      "destination": "https://lunch.ksnackgames.com/:path*"
+    },
+    {
+      "source": "/walletdefense",
+      "destination": "https://wallet.ksnackgames.com/"
+    },
+    {
+      "source": "/walletdefense/:path*",
+      "destination": "https://wallet.ksnackgames.com/:path*"
+    },
+    {
+      "source": "/analytics",
+      "destination": "https://ksnackgames-analytics.vercel.app/analytics"
+    },
+    {
+      "source": "/analytics/:path*",
+      "destination": "https://ksnackgames-analytics.vercel.app/analytics/:path*"
+    },
+    {
+      "source": "/api/aiarcade-apps",
+      "destination": "https://ksnackgames-analytics.vercel.app/analytics/api/aiarcade-apps"
+    },
+    {
+      "source": "/api/aiarcade-stats",
+      "destination": "https://ksnackgames-analytics.vercel.app/analytics/api/aiarcade-stats"
+    },
+    {
+      "source": "/trends",
+      "destination": "https://ksnackgames-trends.vercel.app/trends"
+    },
+    {
+      "source": "/trends/:path*",
+      "destination": "https://ksnackgames-trends.vercel.app/trends/:path*"
+    },
+    {
+      "source": "/xmas",
+      "destination": "https://xmas-solo-survival.vercel.app/xmas"
+    },
+    {
+      "source": "/xmas/:path*",
+      "destination": "https://xmas-solo-survival.vercel.app/xmas/:path*"
+    },
+    {
+      "source": "/novel",
+      "destination": "https://k-snack-novel.vercel.app/novel"
+    },
+    {
+      "source": "/novel/:path*",
+      "destination": "https://k-snack-novel.vercel.app/novel/:path*"
+    },
+    {
+      "source": "/santa-mailbox",
+      "destination": "/santa-mailbox/index.html"
+    },
+    {
+      "source": "/bridge",
+      "destination": "https://bridge-commander-wheat.vercel.app/"
+    },
+    {
+      "source": "/bridge/:path*",
+      "destination": "https://bridge-commander-wheat.vercel.app/:path*"
+    },
+    {
+      "source": "/sajang",
+      "destination": "https://sajang.ksnackgames.com/"
+    },
+    {
+      "source": "/sajang/:path*",
+      "destination": "https://sajang.ksnackgames.com/:path*"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/snack-board?cron=snapshot",
+      "schedule": "0 15 * * *"
+    }
   ]
 }

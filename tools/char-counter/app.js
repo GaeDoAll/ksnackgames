@@ -21,6 +21,7 @@
   const withoutSpaceByte = document.getElementById("withoutSpaceByte");
   const wordCount = document.getElementById("wordCount");
   const lineCount = document.getElementById("lineCount");
+  const manuscriptCount = document.getElementById("manuscriptCount");
   const readTime = document.getElementById("readTime");
 
   const byteModeBtn = document.getElementById("byteModeBtn");
@@ -100,6 +101,7 @@
     const trimmed = normalized.trim();
     const words = trimmed ? trimmed.split(/\s+/).length : 0;
     const lines = normalized.length === 0 ? 0 : normalized.split("\n").length;
+    const manuscriptPages = withSpaces === 0 ? "0" : (withSpaces / 200).toFixed(1);
 
     // Average Korean reading speed ~500 chars/min
     const readSec = Math.ceil((withoutSpaces / 500) * 60);
@@ -117,6 +119,7 @@
       withoutBytes,
       words,
       lines,
+      manuscriptPages,
       readLabel
     };
   }
@@ -131,11 +134,19 @@
     withoutSpaceByte.textContent = `${formatNumber(stats.withoutBytes)} Byte`;
     wordCount.textContent = formatNumber(stats.words);
     lineCount.textContent = formatNumber(stats.lines);
+    if (manuscriptCount) {
+      manuscriptCount.textContent = stats.manuscriptPages;
+    }
     readTime.textContent = stats.readLabel;
 
     // Goal progress
-    const current =
-      state.basis === "with" ? stats.withSpaces : stats.withoutSpaces;
+    const isByteBasis = state.basis === "byte";
+    const unitLabel = isByteBasis ? " Byte" : "자";
+    const current = isByteBasis
+      ? stats.withBytes
+      : state.basis === "with"
+      ? stats.withSpaces
+      : stats.withoutSpaces;
     const target = Math.max(1, Number(state.target) || 1000);
     const ratio = current / target;
     const pct = Math.round(ratio * 100);
@@ -157,36 +168,36 @@
     const diff = target - current;
 
     if (current === 0) {
-      goalStatusText.textContent = `목표 ${formatNumber(target)}자까지 ${formatNumber(target)}자 남았습니다`;
+      goalStatusText.textContent = `목표 ${formatNumber(target)}${unitLabel}까지 ${formatNumber(target)}${unitLabel} 남았습니다`;
       witBadge.classList.add("state-idle");
       witText.textContent = "첫 문장만 쓰면 반은 끝난 겁니다. 화이팅! 💪";
     } else if (current > target) {
       const over = current - target;
-      goalStatusText.textContent = `목표(${formatNumber(target)}자)보다 ${formatNumber(over)}자 초과했습니다!`;
+      goalStatusText.textContent = `목표(${formatNumber(target)}${unitLabel})보다 ${formatNumber(over)}${unitLabel} 초과했습니다!`;
       goalStatusText.classList.add("is-over");
       goalProgressFill.classList.add("is-over");
       witBadge.classList.add("state-over");
-      witText.textContent = "투머치토커 경보! 인사담당자가 스크롤을 내립니다 🚨";
+      witText.textContent = "분량 초과 경보! 핵심만 남기고 다듬어 보세요 🚨";
     } else if (ratio >= 0.9) {
       goalStatusText.textContent =
         diff === 0
-          ? `목표 ${formatNumber(target)}자 딱 맞췄습니다!`
-          : `${formatNumber(target)}자까지 ${formatNumber(diff)}자 남았습니다!`;
+          ? `목표 ${formatNumber(target)}${unitLabel} 딱 맞췄습니다!`
+          : `${formatNumber(target)}${unitLabel}까지 ${formatNumber(diff)}${unitLabel} 남았습니다!`;
       goalStatusText.classList.add("is-success");
       goalProgressFill.classList.add("is-success");
       witBadge.classList.add("state-success");
       witText.textContent =
         ratio >= 0.95
-          ? "완벽한 분량! 서류 광탈은 면했습니다 🎉"
+          ? "완벽한 분량! 서류 통과 기준에 딱 맞췄습니다 🎉"
           : "거의 다 왔습니다! 마무리 한 줄로 쐐기를 박으세요 🔥";
     } else if (ratio >= 0.3) {
-      goalStatusText.textContent = `${formatNumber(target)}자까지 ${formatNumber(diff)}자 남았습니다`;
+      goalStatusText.textContent = `${formatNumber(target)}${unitLabel}까지 ${formatNumber(diff)}${unitLabel} 남았습니다`;
       witBadge.classList.add("state-progress");
       witText.textContent = "내용이 차오르고 있어요! 두괄식 잊지 마세요 ✍️";
     } else {
-      goalStatusText.textContent = `${formatNumber(target)}자까지 ${formatNumber(diff)}자 남았습니다`;
+      goalStatusText.textContent = `${formatNumber(target)}${unitLabel}까지 ${formatNumber(diff)}${unitLabel} 남았습니다`;
       witBadge.classList.add("state-progress");
-      witText.textContent = "시동 거는 중... 아직 인사담당자가 하품하고 있습니다 🥱";
+      witText.textContent = "시동 거는 중... 지금부터 술술 써 내려가세요 ✍️";
     }
 
     undoBtn.disabled = state.undoStack.length === 0;
@@ -226,7 +237,7 @@
       if (typeof parsed.target === "number" && parsed.target > 0) {
         state.target = parsed.target;
       }
-      if (parsed.basis === "with" || parsed.basis === "without") {
+      if (parsed.basis === "with" || parsed.basis === "without" || parsed.basis === "byte") {
         state.basis = parsed.basis;
       }
       if (parsed.byteMode === "utf8" || parsed.byteMode === "euckr") {
@@ -258,10 +269,26 @@
 
     let matchedPreset = false;
     document.querySelectorAll(".preset-btn").forEach((btn) => {
-      const isMatch = Number(btn.dataset.target) === state.target;
+      const btnBasis = btn.dataset.basis || "with";
+      const isMatch =
+        Number(btn.dataset.target) === state.target && state.basis !== "byte" && btnBasis !== "byte";
       btn.classList.toggle("active", isMatch);
       if (isMatch) matchedPreset = true;
     });
+
+    document.querySelectorAll(".usecase-btn").forEach((btn) => {
+      const btnTarget = Number(btn.dataset.target);
+      const btnBasis = btn.dataset.basis || "with";
+      const btnByteMode = btn.dataset.bytemode;
+      const isMatch =
+        btnTarget === state.target &&
+        btnBasis === state.basis &&
+        (!btnByteMode || btnByteMode === state.byteMode);
+      btn.classList.toggle("active", isMatch);
+      if (isMatch) matchedPreset = true;
+    });
+
+    customTargetInput.placeholder = state.basis === "byte" ? "직접 입력 (Byte)" : "직접 입력 (자)";
     customTargetInput.value = matchedPreset ? "" : String(state.target);
 
     document.querySelectorAll(".slot-tab").forEach((tab) => {
@@ -316,9 +343,26 @@
   document.querySelectorAll(".preset-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.target = Number(btn.dataset.target);
+      if (state.basis === "byte") {
+        state.basis = "with";
+      }
       syncControlsFromState();
       updateUI();
       saveState();
+    });
+  });
+
+  document.querySelectorAll(".usecase-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.target = Number(btn.dataset.target);
+      state.basis = btn.dataset.basis || "with";
+      if (btn.dataset.bytemode) {
+        state.byteMode = btn.dataset.bytemode;
+      }
+      syncControlsFromState();
+      updateUI();
+      saveState();
+      showToast(`${btn.textContent.trim()} 기준으로 설정되었습니다`);
     });
   });
 
@@ -326,7 +370,7 @@
     const val = parseInt(customTargetInput.value, 10);
     if (val > 0) {
       state.target = val;
-      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".preset-btn, .usecase-btn").forEach((b) => b.classList.remove("active"));
       updateUI();
       saveState();
     }
@@ -387,7 +431,7 @@
   copySummaryBtn.addEventListener("click", async () => {
     const stats = analyzeText(textInput.value);
     const modeLabel = state.byteMode === "utf8" ? "UTF-8(3B)" : "EUC-KR(2B)";
-    const summary = `[글자수 판독 결과]\n• 공백 포함: ${formatNumber(stats.withSpaces)}자 (${formatNumber(stats.withBytes)} Byte)\n• 공백 제외: ${formatNumber(stats.withoutSpaces)}자 (${formatNumber(stats.withoutBytes)} Byte)\n• 단어 ${formatNumber(stats.words)}개 / ${formatNumber(stats.lines)}줄 (${modeLabel})\n👉 ksnackgames.com/tools/char-counter`;
+    const summary = `[글자수 판독 결과]\n• 공백 포함: ${formatNumber(stats.withSpaces)}자 (${formatNumber(stats.withBytes)} Byte)\n• 공백 제외: ${formatNumber(stats.withoutSpaces)}자 (${formatNumber(stats.withoutBytes)} Byte)\n• 200자 원고지: 약 ${stats.manuscriptPages}매 · 단어 ${formatNumber(stats.words)}개 · ${formatNumber(stats.lines)}줄 (${modeLabel})\n👉 ksnackgames.com/tools/char-counter`;
     try {
       await navigator.clipboard.writeText(summary);
       showToast("글자수 요약 결과를 복사했습니다 📊");

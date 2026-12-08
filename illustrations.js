@@ -430,6 +430,52 @@ window.GAME_ILLUSTRATIONS = {
     </svg>
   `,
 
+  "realtime-trends": `
+    <svg viewBox="0 0 480 270" class="illus-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg-rt" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0f172a"/>
+          <stop offset="50%" stop-color="#0891b2"/>
+          <stop offset="100%" stop-color="#7c3aed"/>
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bg-rt)"/>
+      <circle cx="240" cy="125" r="105" fill="#22d3ee" opacity="0.22"/>
+      <g class="illus-float">
+        <rect x="145" y="42" width="190" height="154" rx="28" fill="#09090b" fill-opacity="0.82" stroke="#22d3ee" stroke-width="4"/>
+        <text x="240" y="138" text-anchor="middle" font-size="82">📊</text>
+      </g>
+      <text x="84" y="92" text-anchor="middle" font-size="40">🔥</text>
+      <text x="396" y="92" text-anchor="middle" font-size="40">📈</text>
+      <text x="88" y="186" text-anchor="middle" font-size="34">🧾</text>
+      <text x="392" y="186" text-anchor="middle" font-size="34">⚡</text>
+      <text x="240" y="238" text-anchor="middle" font-size="16" font-weight="900" letter-spacing="1.5" fill="#cffafe">실시간 검색어 Top 10</text>
+    </svg>
+  `,
+
+  "k-snack-meme": `
+    <svg viewBox="0 0 480 270" class="illus-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg-meme" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1e1b4b"/>
+          <stop offset="52%" stop-color="#be185d"/>
+          <stop offset="100%" stop-color="#7c3aed"/>
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bg-meme)"/>
+      <circle cx="240" cy="125" r="108" fill="#f472b6" opacity="0.24"/>
+      <g class="illus-float">
+        <rect x="142" y="40" width="196" height="158" rx="28" fill="#0f172a" fill-opacity="0.85" stroke="#f472b6" stroke-width="4"/>
+        <text x="240" y="138" text-anchor="middle" font-size="84">💬</text>
+      </g>
+      <text x="84" y="90" text-anchor="middle" font-size="38">🔥</text>
+      <text x="396" y="90" text-anchor="middle" font-size="38">🧠</text>
+      <text x="86" y="186" text-anchor="middle" font-size="34">🍀</text>
+      <text x="394" y="186" text-anchor="middle" font-size="34">💀</text>
+      <text x="240" y="238" text-anchor="middle" font-size="16" font-weight="900" letter-spacing="1.5" fill="#fce7f3">K-MEME 30S · DICTIONARY</text>
+    </svg>
+  `,
+
   "nbbang": `
     <svg viewBox="0 0 480 270" class="illus-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>

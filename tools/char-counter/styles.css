@@ -1,24 +1,24 @@
 :root {
-  --bg: #f4f6fb;
-  --surface: #ffffff;
-  --surface-alt: #f8fafc;
-  --text: #111827;
-  --text-muted: #6b7280;
-  --border: #e5e7eb;
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
-  --primary-soft: #eff6ff;
-  --accent: #ff5a36;
+  --bg: #DCD8CE;
+  --surface: #EAE6DC;
+  --surface-alt: #D4CFC4;
+  --text: #1A1A20;
+  --text-muted: #5A5A66;
+  --border: rgba(26, 26, 32, 0.14);
+  --primary: #FF5E1A;
+  --primary-dark: #D9480F;
+  --primary-soft: rgba(255, 199, 0, 0.22);
+  --accent: #FF5E1A;
   --success: #059669;
   --success-soft: #ecfdf5;
   --danger: #dc2626;
   --danger-soft: #fef2f2;
-  --warning: #d97706;
-  --warning-soft: #fffbeb;
+  --warning: #B86E00;
+  --warning-soft: rgba(255, 199, 0, 0.2);
   --radius-lg: 18px;
   --radius-md: 12px;
   --radius-sm: 8px;
-  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+  --shadow-card: 0 6px 20px rgba(24, 22, 16, 0.08);
 }
 
 * {
@@ -29,7 +29,12 @@
 body {
   margin: 0;
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 85% 360px at 50% 0%, rgba(255, 199, 0, 0.1), transparent 70%),
+    radial-gradient(rgba(26, 26, 32, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+  background-repeat: no-repeat, repeat;
   color: var(--text);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -458,6 +463,46 @@ body {
   border-color: var(--primary);
 }
 
+.usecase-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.usecase-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+
+.usecase-btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.usecase-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.usecase-btn.active {
+  background: var(--text);
+  color: #fff;
+  border-color: var(--text);
+}
+
 /* Editor */
 .editor-card {
   display: flex;
@@ -706,6 +751,59 @@ body {
   font-size: 16px;
   font-weight: 800;
   color: var(--primary);
+}
+
+/* SEO Reference Guide Table */
+.guide-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+
+.guide-desc {
+  margin: -4px 0 12px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.guide-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+
+.guide-table th,
+.guide-table td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.guide-table th {
+  background: var(--bg);
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.guide-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.guide-table td:nth-child(2) {
+  font-weight: 700;
+  color: var(--primary-dark);
+  white-space: nowrap;
 }
 
 /* FAQ Accordion */

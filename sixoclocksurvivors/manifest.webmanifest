@@ -1,0 +1,18 @@
+{
+  "name": "퇴근길 서바이버즈: 6시 땡!",
+  "short_name": "6시 땡!",
+  "description": "카톡 알람, 팀장님, 야근 지시서를 뚫고 18:00 칼퇴에 도전하는 K-직장인 뱀서라이크 생존 액션 게임",
+  "start_url": "/sixoclocksurvivors",
+  "scope": "/sixoclocksurvivors",
+  "display": "standalone",
+  "background_color": "#080910",
+  "theme_color": "#00f5d4",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/sixoclocksurvivors/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

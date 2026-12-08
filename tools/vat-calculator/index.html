@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ko" data-ksnack-game="calculator" data-calc-mode="tax">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>부가세 계산기 - VAT 10% 공급가액 역산 · 프리랜서 3.3% 원천징수 계산 | K-스낵툴즈</title>
+  <meta name="description" content="세금계산서·견적서 발행 시 헷갈리는 부가세(VAT 10%) 포함 금액 공급가액 역산(÷1.1)과 프리랜서 3.3% 원천징수 실수령액을 원 단위로 정확하게 계산하고 내역을 복사하세요." />
+  <meta name="keywords" content="부가세 계산기,부가세 역산,부가가치세 계산기,공급가액 계산기,3.3% 계산기,프리랜서 3.3% 계산기,원천징수 계산기,세금계산서 계산기,K-스낵툴즈" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
+  <meta name="Yeti" content="index, follow" />
+  <link rel="canonical" href="https://ksnackgames.com/tools/vat-calculator" />
+  <link rel="alternate" hreflang="ko" href="https://ksnackgames.com/tools/vat-calculator" />
+  <link rel="alternate" hreflang="x-default" href="https://ksnackgames.com/tools/vat-calculator" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="naver-site-verification" content="1e028e5666eaa5512a6a4ee69cf47e7341553395" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="부가세(VAT 10%) 역산 · 프리랜서 3.3% 원천징수 계산기" />
+  <meta property="og:description" content="합계금액에서 공급가액 역산(÷1.1)과 3.3% 사업소득 실수령액 계산을 1초 만에 끝내세요." />
+  <meta property="og:url" content="https://ksnackgames.com/tools/vat-calculator" />
+  <meta property="og:site_name" content="K-스낵게임즈 (K-Snack Games)" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://ksnackgames.com/analytics/api/og?game=calculator" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="부가세(VAT 10%) · 프리랜서 3.3% 계산기 - K-스낵툴즈" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="부가세(VAT 10%) 역산 · 프리랜서 3.3% 원천징수 계산기" />
+  <meta name="twitter:description" content="합계금액에서 공급가액 역산(÷1.1)과 3.3% 사업소득 실수령액 계산을 1초 만에 끝내세요." />
+  <meta name="twitter:image" content="https://ksnackgames.com/analytics/api/og?game=calculator" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "K-스낵게임즈 홈", "item": "https://ksnackgames.com/" },
+        { "@type": "ListItem", "position": 2, "name": "스낵 만능 계산기", "item": "https://ksnackgames.com/tools/calculator" },
+        { "@type": "ListItem", "position": 3, "name": "부가세·3.3% 계산기", "item": "https://ksnackgames.com/tools/vat-calculator" }
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "부가세(VAT 10%) · 프리랜서 3.3% 계산기",
+      "url": "https://ksnackgames.com/tools/vat-calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    }
+  </script>
+  <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+            {
+                  "@type": "Question",
+                  "name": "부가세 포함 100만원에서 공급가액은 90만원이 아닌가요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "아닙니다. 공급가액에 10%가 더해진 금액이 합계금액(공급가 × 1.1)이므로, 합계금액 100만원을 1.1로 나눈 909,091원이 공급가액이고 90,909원이 부가세입니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "프리랜서 3.3% 계산 시 10원 미만 절사는 어떻게 적용되나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "소득세(3.0%)와 지방소득세(0.3%) 각각에 대해 10원 미만 단위를 버림(절사) 처리하여 실제 원천징수영수증 기준과 동일하게 계산합니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "계산된 부가세 내역을 거래처 카톡이나 메일로 바로 보낼 수 있나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "네, '부가세 내역 복사' 버튼을 누르면 공급가액·부가세·총 합계금액이 깔끔하게 정리된 텍스트로 복사됩니다."
+                  }
+            }
+      ]
+}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/tools/calculator/styles.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VCTD53BS99"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VCTD53BS99');
+  </script>
+  <!-- ksnack:head-start -->
+  <meta name="google-adsense-account" content="ca-pub-5575082452554648" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5575082452554648" crossorigin="anonymous"></script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="icon" href="/icons/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <script>if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+  <!-- ksnack:head-end -->
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-wrap">
+        <a href="https://ksnackgames.com" class="brand-link" title="K-스낵게임즈 홈으로">
+          <span class="brand-badge">K-스낵툴즈</span>
+        </a>
+        <span class="brand-divider">/</span>
+        <h1 class="brand-title">부가세(VAT 10%) · 프리랜서 3.3% 계산기</h1>
+      </div>
+      <div class="header-actions">
+        <button id="soundToggleBtn" type="button" class="icon-pill-btn" title="버튼 클릭음 켜기/끄기" aria-pressed="false">
+          🔇 무음
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="https://ksnackgames.com">홈</a>
+        <span>›</span>
+        <a href="/tools/calculator">만능 계산기</a>
+        <span>›</span>
+        <span aria-current="page">부가세·3.3% 계산기</span>
+      </nav>
+
+      <nav class="seo-subnav" aria-label="전용 계산기 바로가기">
+        <a href="/tools/calculator" class="seo-subnav-link">만능 계산기</a>
+        <a href="/tools/salary-calculator" class="seo-subnav-link">연봉 실수령액</a>
+        <a href="/tools/loan-calculator" class="seo-subnav-link">대출·적금 이자</a>
+        <a href="/tools/percent-calculator" class="seo-subnav-link">퍼센트(%)</a>
+        <a href="/tools/vat-calculator" class="seo-subnav-link active">부가세·3.3%</a>
+        <a href="/tools/pyeong-calculator" class="seo-subnav-link">평수·단위변환</a>
+      </nav>
+
+      <nav class="mode-tabs" role="tablist" aria-label="계산기 모드 선택">
+        <button type="button" class="mode-tab" data-mode="basic" role="tab" aria-selected="false">
+          계산기
+        </button>
+        <button type="button" class="mode-tab" data-mode="salary" role="tab" aria-selected="false">
+          연봉·실수령
+        </button>
+        <button type="button" class="mode-tab" data-mode="loan" role="tab" aria-selected="false">
+          대출·적금
+        </button>
+        <button type="button" class="mode-tab" data-mode="percent" role="tab" aria-selected="false">
+          퍼센트(%)
+        </button>
+        <button type="button" class="mode-tab active" data-mode="tax" role="tab" aria-selected="true">
+          부가세·3.3%
+        </button>
+        <button type="button" class="mode-tab" data-mode="unit" role="tab" aria-selected="false">
+          단위 변환
+        </button>
+      </nav>
+
+      <!-- PANEL 1: Simple & Tactile Basic Calculator -->
+      <section id="panel-basic" class="calc-panel hidden" role="tabpanel" aria-label="기본 계산기">
+        <div class="card calc-card">
+          <!-- Display Screen (Tap Result to Copy) -->
+          <div class="display-screen">
+            <div class="display-top-row">
+              <div id="lastFormulaLabel" class="last-formula" aria-live="off"></div>
+              <div class="mem-mini-group" role="group" aria-label="메모리">
+                <span id="memoryIndicator" class="mem-badge hidden">M</span>
+                <button type="button" class="mem-mini-btn" data-mem="MC" title="메모리 지우기">MC</button>
+                <button type="button" class="mem-mini-btn" data-mem="MR" title="메모리 불러오기">MR</button>
+                <button type="button" class="mem-mini-btn" data-mem="M+" title="메모리에 더하기">M+</button>
+              </div>
+            </div>
+            <div id="expressionDisplay" class="expression-line" aria-label="입력 중인 수식">0</div>
+            <button id="copyResultTrigger" type="button" class="result-copy-area" title="클릭하면 결과 숫자가 복사됩니다">
+              <span id="koreanUnitDisplay" class="korean-unit">영</span>
+              <span class="result-right-wrap">
+                <span id="copyHintBadge" class="copy-hint-badge">클릭 복사</span>
+                <span id="liveResultDisplay" class="live-result" aria-live="polite">0</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Slim Utility Pill Strip -->
+          <div class="quick-tax-bar" role="group" aria-label="실무 빠른 연산 및 괄호">
+            <button type="button" class="quick-chip" data-key="()" title="괄호 자동 입력">( )</button>
+            <button type="button" class="quick-chip" data-quick="vat-add" title="부가세 10% 더하기">+10% VAT</button>
+            <button type="button" class="quick-chip" data-quick="vat-sub" title="공급가액 역산 (÷1.1)">÷1.1</button>
+            <button type="button" class="quick-chip" data-quick="tax-33" title="3.3% 원천징수 제외 실수령">-3.3%</button>
+            <button type="button" class="quick-chip" data-quick="round-100" title="100원 단위 절사">절사</button>
+          </div>
+
+          <!-- Ergonomic 4x5 Keypad -->
+          <div class="keypad-grid" role="group" aria-label="계산기 키패드">
+            <button type="button" class="key-btn key-fn" data-key="AC" title="전체 지우기 (Esc)">AC</button>
+            <button type="button" class="key-btn key-fn" data-key="BACKSPACE" title="한 글자 지우기 (Backspace)">⌫</button>
+            <button type="button" class="key-btn key-fn" data-key="%" title="퍼센트 (%)">%</button>
+            <button type="button" class="key-btn key-op" data-key="÷" title="나누기 (/)">÷</button>
+
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn key-op" data-key="×" title="곱하기 (*)">×</button>
+
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn key-op" data-key="-" title="빼기 (-)">−</button>
+
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn key-op" data-key="+" title="더하기 (+)">+</button>
+
+            <button type="button" class="key-btn key-sub" data-key="00" title="00 빠른 입력">00</button>
+            <button type="button" class="key-btn" data-key="0">0</button>
+            <button type="button" class="key-btn" data-key=".">.</button>
+            <button type="button" class="key-btn key-eq" data-key="=" title="계산 및 기록 저장 (Enter)">=</button>
+          </div>
+
+          <div class="kbd-tip-line">
+            ⌨️ 키보드 입력 · <code>Ctrl+V</code> 수식 붙여넣기 · 결과 클릭 시 즉시 복사
+          </div>
+        </div>
+      </section>
+
+
+      <!-- PANEL 5: Salary & Take-Home Pay Calculator -->
+      <section id="panel-salary" class="calc-panel hidden" role="tabpanel" aria-label="연봉 실수령액 계산기">
+        <div class="card tool-subcard">
+          <div class="subcard-head">
+            <h2 class="subcard-title">2026 연봉 · 월급 실수령액 계산기</h2>
+            <span class="subcard-badge">4대보험 · 소득세</span>
+          </div>
+          <div class="segmented-row" role="group" aria-label="급여 기준">
+            <button type="button" class="seg-btn active" data-salary-basis="annual">연봉 기준</button>
+            <button type="button" class="seg-btn" data-salary-basis="monthly">월급 기준</button>
+          </div>
+          <div class="segmented-row" role="group" aria-label="퇴직금 포함 여부">
+            <button type="button" class="seg-btn active" data-salary-sev="excluded">퇴직금 별도 (÷12)</button>
+            <button type="button" class="seg-btn" data-salary-sev="included">퇴직금 포함 (÷13)</button>
+          </div>
+          <div class="tax-input-wrap">
+            <label for="salaryAmountInput" id="salaryInputLabel" class="input-label">세전 연봉 (원)</label>
+            <input type="number" id="salaryAmountInput" class="num-input full" value="40000000" inputmode="numeric" />
+          </div>
+          <div class="tax-preset-row">
+            <button type="button" class="preset-chip" data-salary-preset="30000000">3,000만</button>
+            <button type="button" class="preset-chip" data-salary-preset="40000000">4,000만</button>
+            <button type="button" class="preset-chip" data-salary-preset="50000000">5,000만</button>
+            <button type="button" class="preset-chip" data-salary-preset="70000000">7,000만</button>
+            <button type="button" class="preset-chip" data-salary-preset="100000000">1억</button>
+          </div>
+          <div class="form-grid-2">
+            <div class="tax-input-wrap">
+              <label for="salaryNonTaxInput" class="input-label">비과세액 (식대 등, 월)</label>
+              <input type="number" id="salaryNonTaxInput" class="num-input full" value="200000" inputmode="numeric" />
+            </div>
+            <div class="tax-input-wrap">
+              <label for="salaryDepSelect" class="input-label">부양가족 수 (본인 포함)</label>
+              <select id="salaryDepSelect" class="dir-select" style="width:100%">
+                <option value="1" selected>1명 (본인)</option>
+                <option value="2">2명</option>
+                <option value="3">3명</option>
+                <option value="4">4명</option>
+                <option value="5">5명 이상</option>
+              </select>
+            </div>
+          </div>
+          <div class="tax-summary-box">
+            <div class="tax-line"><span>세전 월 환산액</span><strong id="salGrossMonthOut">3,333,333원</strong></div>
+            <div class="tax-line"><span>국민연금 (4.5%)</span><strong id="salPensionOut">140,990원</strong></div>
+            <div class="tax-line"><span>건강보험 (3.545%)</span><strong id="salHealthOut">111,070원</strong></div>
+            <div class="tax-line"><span>장기요양보험 (12.95%)</span><strong id="salCareOut">14,380원</strong></div>
+            <div class="tax-line"><span>고용보험 (0.9%)</span><strong id="salEmpOut">28,190원</strong></div>
+            <div class="tax-line"><span>근로소득세 (간이세액)</span><strong id="salIncomeTaxOut">68,420원</strong></div>
+            <div class="tax-line"><span>지방소득세 (10%)</span><strong id="salLocalTaxOut">6,840원</strong></div>
+            <div class="tax-line"><span>공제액 합계</span><strong id="salTotalDedOut">369,890원</strong></div>
+            <div class="tax-line total"><span>월 예상 실수령액</span><strong id="salNetMonthOut" class="result-accent">2,963,443원</strong></div>
+            <div class="tax-line"><span>연 환산 실수령액</span><strong id="salNetYearOut">35,561,316원</strong></div>
+          </div>
+          <button type="button" id="copySalarySummaryBtn" class="secondary-btn full-btn">📋 실수령액 내역 복사</button>
+        </div>
+      </section>
+
+
+      <!-- PANEL 6: Loan & Savings Interest Calculator -->
+      <section id="panel-loan" class="calc-panel hidden" role="tabpanel" aria-label="대출 및 적금 이자 계산기">
+        <div class="card tool-subcard">
+          <div class="subcard-head">
+            <h2 class="subcard-title">대출이자 · 예·적금 이자 계산기</h2>
+            <span class="subcard-badge">원리금균등 · 복리/단리</span>
+          </div>
+          <div class="segmented-row three" role="group" aria-label="금융 상품 종류">
+            <button type="button" class="seg-btn active" data-loan-type="loan">대출이자</button>
+            <button type="button" class="seg-btn" data-loan-type="savings">적금 (월납)</button>
+            <button type="button" class="seg-btn" data-loan-type="deposit">예금 (거치)</button>
+          </div>
+          <div id="loanMethodRow" class="segmented-row three" role="group" aria-label="대출 상환 방식">
+            <button type="button" class="seg-btn active" data-loan-method="equalPI">원리금균등</button>
+            <button type="button" class="seg-btn" data-loan-method="equalP">원금균등</button>
+            <button type="button" class="seg-btn" data-loan-method="bullet">만기일시</button>
+          </div>
+          <div id="savingsTaxRow" class="segmented-row three hidden" role="group" aria-label="이자 과세 구분">
+            <button type="button" class="seg-btn active" data-savings-tax="normal">일반 15.4%</button>
+            <button type="button" class="seg-btn" data-savings-tax="prefer">우대 9.5%</button>
+            <button type="button" class="seg-btn" data-savings-tax="exempt">비과세 0%</button>
+          </div>
+          <div class="tax-input-wrap">
+            <label for="loanPrincipalInput" id="loanPrincipalLabel" class="input-label">대출 원금 (원)</label>
+            <input type="number" id="loanPrincipalInput" class="num-input full" value="100000000" inputmode="numeric" />
+          </div>
+          <div class="tax-preset-row">
+            <button type="button" class="preset-chip" data-loan-preset="10000000">1,000만</button>
+            <button type="button" class="preset-chip" data-loan-preset="50000000">5,000만</button>
+            <button type="button" class="preset-chip" data-loan-preset="100000000">1억</button>
+            <button type="button" class="preset-chip" data-loan-preset="300000000">3억</button>
+          </div>
+          <div class="form-grid-2">
+            <div class="tax-input-wrap">
+              <label for="loanRateInput" class="input-label">연 이자율 (%)</label>
+              <input type="number" id="loanRateInput" class="num-input full" value="4.2" step="0.1" inputmode="decimal" />
+            </div>
+            <div class="tax-input-wrap">
+              <label for="loanMonthsInput" class="input-label">기간 (개월)</label>
+              <input type="number" id="loanMonthsInput" class="num-input full" value="360" inputmode="numeric" />
+            </div>
+          </div>
+          <div class="tax-summary-box">
+            <div class="tax-line"><span id="loanMonthlyLabel">매월 상환액 (원리금균등)</span><strong id="loanMonthlyOut" class="result-accent">489,017원</strong></div>
+            <div class="tax-line"><span id="loanInterestLabel">총 대출이자</span><strong id="loanInterestOut">76,046,246원</strong></div>
+            <div class="tax-line total"><span id="loanTotalLabel">총 상환금액</span><strong id="loanTotalOut">176,046,246원</strong></div>
+          </div>
+          <button type="button" id="copyLoanSummaryBtn" class="secondary-btn full-btn">📋 이자 계산 결과 복사</button>
+        </div>
+      </section>
+
+
+      <!-- PANEL 2: Percent (%) Calculator -->
+      <section id="panel-percent" class="calc-panel hidden" role="tabpanel" aria-label="퍼센트 계산기">
+        <div class="card tool-subcard">
+          <div class="subcard-head">
+            <h2 class="subcard-title">1. 전체 값의 비율(%) 구하기</h2>
+            <span class="subcard-badge">할인액 · 수수료</span>
+          </div>
+          <div class="inline-calc-row">
+            <input type="number" id="pct1Base" class="num-input" value="100000" inputmode="decimal" aria-label="기준 값" />
+            <span class="inline-txt">의</span>
+            <input type="number" id="pct1Rate" class="num-input small" value="20" inputmode="decimal" aria-label="퍼센트" />
+            <span class="inline-txt">% 는?</span>
+          </div>
+          <div class="subcard-result">
+            <span>계산 결과</span>
+            <strong id="pct1Out" class="result-accent">20,000</strong>
+            <button type="button" class="mini-copy-btn" data-copy-target="pct1Out">복사</button>
+          </div>
+        </div>
+
+        <div class="card tool-subcard">
+          <div class="subcard-head">
+            <h2 class="subcard-title">2. 할인 · 인상 후 최종 금액</h2>
+            <span class="subcard-badge">쇼핑 · 연봉 인상</span>
+          </div>
+          <div class="inline-calc-row">
+            <input type="number" id="pct2Base" class="num-input" value="50000" inputmode="decimal" aria-label="원래 금액" />
+            <span class="inline-txt">에서</span>
+            <input type="number" id="pct2Rate" class="num-input small" value="15" inputmode="decimal" aria-label="변동 비율" />
+            <span class="inline-txt">%</span>
+            <select id="pct2Dir" class="dir-select" aria-label="할인 또는 인상 선택">
+              <option value="down">할인 (−)</option>
+              <option value="up">인상 (+)</option>
+            </select>
+          </div>
+          <div class="subcard-result">
+            <span id="pct2DiffLabel">차액: -7,500</span>
+            <strong id="pct2Out" class="result-accent">42,500</strong>
+            <button type="button" class="mini-copy-btn" data-copy-target="pct2Out">복사</button>
+          </div>
+        </div>
+
+        <div class="card tool-subcard">
+          <div class="subcard-head">
+            <h2 class="subcard-title">3. 비율 &amp; 증감률(%) 계산</h2>
+            <span class="subcard-badge">주식 · 매출 · 비중</span>
+          </div>
+          <div class="inline-calc-row">
+            <input type="number" id="pct3A" class="num-input" value="120000" inputmode="decimal" aria-label="이전 또는 기준 값" />
+            <span class="inline-txt">→</span>
+            <input type="number" id="pct3B" class="num-input" value="150000" inputmode="decimal" aria-label="비교 값" />
+          </div>
+          <div class="dual-result-grid">
+            <div class="dual-box">
+              <span class="dual-label">증감률 (변화율)</span>
+              <strong id="pct3ChangeOut" class="result-accent">+25%</strong>
+            </div>
+            <div class="dual-box">
+              <span class="dual-label">B는 A의 몇 %</span>
+              <strong id="pct3ShareOut">125%</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- PANEL 3: VAT & 3.3% Tax Calculator -->
+      <section id="panel-tax" class="calc-panel" role="tabpanel" aria-label="부가세 및 세금 계산기">
+        <div class="card tool-subcard">
+          <div class="subcard-head">
+            <h2 class="subcard-title">부가가치세 (VAT 10%) 계산기</h2>
+            <span class="subcard-badge">세금계산서 · 견적서</span>
+          </div>
+          <div class="segmented-row" role="group" aria-label="부가세 계산 기준">
+            <button type="button" class="seg-btn active" data-vat-mode="fromTotal">합계금액 → 공급가 역산</button>
+            <button type="button" class="seg-btn" data-vat-mode="fromSupply">공급가액 → 부가세 포함</button>
+          </div>
+          <div class="tax-input-wrap">
+            <label for="vatAmountInput" id="vatInputLabel" class="input-label">부가세 포함 합계금액 (원)</label>
+            <input type="number" id="vatAmountInput" class="num-input full" value="110000" inputmode="numeric" />
+          </div>
+          <div class="tax-preset-row">
+            <button type="button" class="preset-chip" data-vat-preset="100000">10만원</button>
+            <button type="button" class="preset-chip" data-vat-preset="550000">55만원</button>
+            <button type="button" class="preset-chip" data-vat-preset="1100000">110만원</button>
+            <button type="button" class="preset-chip" data-vat-preset="3300000">330만원</button>
+          </div>
+          <div class="tax-summary-box">
+            <div class="tax-line"><span>공급가액</span><strong id="vatSupplyOut">100,000원</strong></div>
+            <div class="tax-line"><span>부가세 (10%)</span><strong id="vatTaxOut">10,000원</strong></div>
+            <div class="tax-line total"><span>총 합계금액</span><strong id="vatTotalOut">110,000원</strong></div>
+          </div>
+          <button type="button" id="copyVatSummaryBtn" class="secondary-btn full-btn">📋 부가세 내역 복사</button>
+        </div>
+
+        <div class="card tool-subcard">
+          <div class="subcard-head">
+            <h2 class="subcard-title">프리랜서 3.3% 원천징수 계산기</h2>
+            <span class="subcard-badge">사업소득 실수령액</span>
+          </div>
+          <div class="tax-input-wrap">
+            <label for="freelanceInput" class="input-label">계약 금액 (세전, 원)</label>
+            <input type="number" id="freelanceInput" class="num-input full" value="1000000" inputmode="numeric" />
+          </div>
+          <div class="tax-summary-box">
+            <div class="tax-line"><span>소득세 (3.0%)</span><strong id="freeIncomeTaxOut">30,000원</strong></div>
+            <div class="tax-line"><span>지방소득세 (0.3%)</span><strong id="freeLocalTaxOut">3,000원</strong></div>
+            <div class="tax-line total"><span>실수령액 (96.7%)</span><strong id="freeNetOut" class="result-accent">967,000원</strong></div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- PANEL 4: Unit Converter -->
+      <section id="panel-unit" class="calc-panel hidden" role="tabpanel" aria-label="생활 단위 변환기">
+        <div class="card tool-subcard">
+          <div class="subcard-head">
+            <h2 class="subcard-title">생활·실무 단위 변환기</h2>
+            <span class="subcard-badge">평수 · 길이 · 무게 · 온도</span>
+          </div>
+          <div class="unit-cat-row" role="group" aria-label="단위 종류">
+            <button type="button" class="seg-btn active" data-unit-cat="area">🏠 평 ↔ ㎡</button>
+            <button type="button" class="seg-btn" data-unit-cat="length">📏 cm ↔ inch</button>
+            <button type="button" class="seg-btn" data-unit-cat="weight">⚖️ kg ↔ lb</button>
+            <button type="button" class="seg-btn" data-unit-cat="temp">🌡️ ℃ ↔ ℉</button>
+          </div>
+          <div class="unit-converter-grid">
+            <div class="unit-box">
+              <label for="unitLeftInput" id="unitLeftLabel" class="input-label">평 (pyeong)</label>
+              <input type="number" id="unitLeftInput" class="num-input full" value="32" inputmode="decimal" />
+            </div>
+            <div class="unit-arrow">⇄</div>
+            <div class="unit-box">
+              <label for="unitRightInput" id="unitRightLabel" class="input-label">제곱미터 (㎡)</label>
+              <input type="number" id="unitRightInput" class="num-input full" value="105.79" inputmode="decimal" />
+            </div>
+          </div>
+          <div id="unitQuickRef" class="unit-quick-ref">
+            참고: 국민평형 84㎡ ≈ 25.4평 / 전용 59㎡ ≈ 17.8평 (1평 = 3.305785㎡)
+          </div>
+        </div>
+      </section>
+
+
+
+      <section class="cross-promo">
+        <h2 class="cross-promo-title">🧰 함께 쓰면 좋은 K-스낵툴즈</h2>
+        <div class="promo-grid">
+          <a href="https://ksnackgames.com/tools/calculator" class="promo-card promo-featured">
+            <span class="promo-emoji">🧮</span>
+            <div class="promo-info">
+              <div class="promo-name">스낵 만능 계산기 · 메모 합계(Σ)</div>
+              <div class="promo-desc">사칙연산 · Ctrl+V 수식 붙여넣기 · 계산 히스토리</div>
+            </div>
+            <span class="promo-arrow">→</span>
+          </a>
+          <a href="https://ksnackgames.com/tools/leave-calculator" class="promo-card">
+            <span class="promo-emoji">📅</span>
+            <div class="promo-info">
+              <div class="promo-name">K-직장인 생존 달력</div>
+              <div class="promo-desc">연차 · 다음 공휴일 D-Day · 만 나이 계산기</div>
+            </div>
+            <span class="promo-arrow">→</span>
+          </a>
+          <a href="https://ksnackgames.com/nbbang" class="promo-card">
+            <span class="promo-emoji">🧾</span>
+            <div class="promo-info">
+              <div class="promo-name">N빵의 신 · 1초 회식 정산기</div>
+              <div class="promo-desc">1·2·3차 인원 달라도 1초 컷! 자투리 룰렛까지</div>
+            </div>
+            <span class="promo-arrow">→</span>
+          </a>
+        </div>
+      </section>
+
+
+      <section class="guide-section" aria-labelledby="guide-title">
+        <h2 id="guide-title" class="faq-heading">부가세 10% 역산 · 프리랜서 3.3% 실수령액 조견표</h2>
+        <p class="guide-lead">
+          부가가치세(VAT) 10% 거래 시 총 입금액에서 공급가액을 역산할 때는 0.9를 곱하는 것이 아니라 <strong>1.1로 나누어야</strong> 정확합니다.
+        </p>
+        <h3 class="guide-subhead">1. 자주 쓰는 금액별 부가세 역산 &amp; 3.3% 실수령액 표</h3>
+        <div class="table-wrap">
+          <table class="seo-table">
+            <thead>
+              <tr><th>기준 금액</th><th>부가세 역산 (공급가 + VAT)</th><th>3.3% 공제 후 실수령액</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>100,000원</strong></td><td>90,909원 + 9,091원</td><td><strong>96,700원</strong></td></tr>
+              <tr><td><strong>550,000원</strong></td><td>500,000원 + 50,000원</td><td><strong>531,850원</strong></td></tr>
+              <tr><td><strong>1,100,000원</strong></td><td>1,000,000원 + 100,000원</td><td><strong>1,063,700원</strong></td></tr>
+              <tr><td><strong>3,300,000원</strong></td><td>3,000,000원 + 300,000원</td><td><strong>3,191,100원</strong></td></tr>
+              <tr><td><strong>5,500,000원</strong></td><td>5,000,000원 + 500,000원</td><td><strong>5,318,500원</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="guide-subhead">2. 프리랜서 3.3% 원천징수 세금 구성</h3>
+        <p class="guide-lead">
+          프리랜서·사업소득(인적용역) 대금 지급 시 <strong>사업소득세 3.0%</strong>와 <strong>지방소득세 0.3%(소득세의 10%)</strong>를 합산한 3.3%를 10원 미만 절사하여 원천징수한 뒤 96.7%를 지급합니다.
+        </p>
+      </section>
+
+      <section class="faq-section" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="faq-heading">자주 묻는 질문 (부가세·3.3% 계산기)</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-q">Q. 부가세 포함 100만원에서 공급가액은 90만원이 아닌가요?</summary>
+            <div class="faq-a">아닙니다. 공급가액에 10%가 더해진 금액이 합계금액(공급가 × 1.1)이므로, 합계금액 100만원을 1.1로 나눈 909,091원이 공급가액이고 90,909원이 부가세입니다.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Q. 프리랜서 3.3% 계산 시 10원 미만 절사는 어떻게 적용되나요?</summary>
+            <div class="faq-a">소득세(3.0%)와 지방소득세(0.3%) 각각에 대해 10원 미만 단위를 버림(절사) 처리하여 실제 원천징수영수증 기준과 동일하게 계산합니다.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Q. 계산된 부가세 내역을 거래처 카톡이나 메일로 바로 보낼 수 있나요?</summary>
+            <div class="faq-a">네, '부가세 내역 복사' 버튼을 누르면 공급가액·부가세·총 합계금액이 깔끔하게 정리된 텍스트로 복사됩니다.</div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="tool-footer">
+      <div class="footer-links">
+        <a href="https://ksnackgames.com">🍿 K-스낵게임즈 홈</a>
+        <a href="/tools/calculator">🧮 만능 계산기</a>
+        <a href="/tools/salary-calculator">💰 연봉 계산기</a>
+        <a href="/tools/loan-calculator">🏦 대출이자 계산기</a>
+        <a href="/tools/vat-calculator">🧾 부가세 계산기</a>
+        <a href="/tools/pyeong-calculator">🏠 평수 계산기</a>
+      </div>
+      <p class="footer-copy">© 2026 K-Snack Games · ksnackgames.com/tools/vat-calculator</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="/tools/calculator/app.js"></script>
+  <script defer src="/ksnack-next.js"></script>
+</body>
+</html>

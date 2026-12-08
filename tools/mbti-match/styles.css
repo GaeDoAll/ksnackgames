@@ -1,27 +1,27 @@
 :root {
-  --bg: #f3f1f9;
-  --surface: #ffffff;
-  --surface-alt: #f8f7fc;
-  --text: #111827;
-  --text-muted: #6b7280;
-  --border: #e5e7eb;
+  --bg: #DCD8CE;
+  --surface: #EAE6DC;
+  --surface-alt: #D4CFC4;
+  --text: #1A1A20;
+  --text-muted: #5A5A66;
+  --border: rgba(26, 26, 32, 0.14);
   --primary: #7c3aed;
   --primary-dark: #6d28d9;
-  --primary-soft: #f3e8ff;
+  --primary-soft: rgba(124, 58, 237, 0.12);
   --pink: #ec4899;
-  --pink-soft: #fdf2f8;
+  --pink-soft: rgba(236, 72, 153, 0.12);
   --kakao: #fee500;
   --kakao-text: #191919;
   --success: #059669;
   --success-soft: #ecfdf5;
   --danger: #dc2626;
   --danger-soft: #fef2f2;
-  --amber: #d97706;
-  --amber-soft: #fffbeb;
+  --amber: #B86E00;
+  --amber-soft: rgba(255, 199, 0, 0.22);
   --radius-lg: 18px;
   --radius-md: 12px;
   --radius-sm: 8px;
-  --shadow-card: 0 4px 20px rgba(17, 24, 39, 0.06);
+  --shadow-card: 0 6px 20px rgba(24, 22, 16, 0.08);
 }
 
 * {
@@ -32,7 +32,12 @@
 body {
   margin: 0;
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 85% 360px at 50% 0%, rgba(255, 199, 0, 0.1), transparent 70%),
+    radial-gradient(rgba(26, 26, 32, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+  background-repeat: no-repeat, repeat;
   color: var(--text);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;

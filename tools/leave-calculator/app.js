@@ -58,6 +58,7 @@
     joinDate: "",
     usedLeave: 0,
     exitDate: "",
+    salaryManwon: "",
     birthDate: "1995-05-15"
   };
 
@@ -65,6 +66,7 @@
   const joinDateInput = document.getElementById("joinDateInput");
   const usedLeaveInput = document.getElementById("usedLeaveInput");
   const exitDateInput = document.getElementById("exitDateInput");
+  const salaryInput = document.getElementById("salaryInput");
   const birthDateInput = document.getElementById("birthDateInput");
 
   const remainLeaveVal = document.getElementById("remainLeaveVal");
@@ -75,6 +77,8 @@
   const nextLeaveInfo = document.getElementById("nextLeaveInfo");
   const exitInfoRow = document.getElementById("exitInfoRow");
   const exitInfoVal = document.getElementById("exitInfoVal");
+  const allowanceInfoRow = document.getElementById("allowanceInfoRow");
+  const allowanceInfoVal = document.getElementById("allowanceInfoVal");
 
   const receiptDateLine = document.getElementById("receiptDateLine");
   const rTenure = document.getElementById("rTenure");
@@ -338,6 +342,19 @@
       exitInfoRow.classList.add("hidden");
     }
 
+    // Unused leave allowance estimate (monthly salary / 209h * 8h * remaining days)
+    const salaryNum = parseFloat(state.salaryManwon);
+    if (allowanceInfoRow && allowanceInfoVal) {
+      if (!isNaN(salaryNum) && salaryNum > 0 && data.remainLeave > 0) {
+        const dailyWage = (salaryNum * 10000 / 209) * 8;
+        const estimated = Math.round(dailyWage * data.remainLeave);
+        allowanceInfoRow.classList.remove("hidden");
+        allowanceInfoVal.textContent = `약 ${estimated.toLocaleString("ko-KR")}원 (${data.remainLeave}일 기준)`;
+      } else {
+        allowanceInfoRow.classList.add("hidden");
+      }
+    }
+
     // Receipt update
     rTenure.textContent = `D+${data.tenureDays.toLocaleString("ko-KR")}일 (${data.years}년 ${data.months}개월)`;
     rLeaveSummary.textContent = `${data.totalLeave}일 / ${data.usedLeave}일`;
@@ -472,6 +489,7 @@
     joinDateInput.value = state.joinDate;
     usedLeaveInput.value = String(state.usedLeave);
     exitDateInput.value = state.exitDate;
+    if (salaryInput) salaryInput.value = state.salaryManwon || "";
     birthDateInput.value = state.birthDate;
     document.querySelectorAll(".basis-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.basis === state.basis);
@@ -512,6 +530,28 @@
     state.exitDate = exitDateInput.value;
     renderLeave();
     saveState();
+  });
+
+  if (salaryInput) {
+    salaryInput.addEventListener("input", () => {
+      state.salaryManwon = salaryInput.value;
+      renderLeave();
+      saveState();
+    });
+  }
+
+  document.querySelectorAll("[data-apply-leave]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const days = Number(btn.dataset.applyLeave) || 0;
+      const label = btn.dataset.applyLabel || "황금연휴";
+      state.usedLeave = Math.max(0, Math.round((state.usedLeave + days) * 10) / 10);
+      switchTab("leave");
+      syncInputs();
+      renderLeave();
+      saveState();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`${label} (+${days}일 사용) 시뮬레이션 적용!`);
+    });
   });
 
   birthDateInput.addEventListener("change", () => {
@@ -580,6 +620,7 @@
     state.joinDate = formatDateYMD(d);
     state.usedLeave = 0;
     state.exitDate = "";
+    state.salaryManwon = "";
     state.basis = "join";
     syncInputs();
     renderLeave();

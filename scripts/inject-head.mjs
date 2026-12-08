@@ -13,6 +13,9 @@ const PAGES = [
   'guides/trade-game.html', 'guides/vault-king.html',
   'tools/calculator/index.html', 'tools/char-counter/index.html', 'tools/leave-calculator/index.html',
   'tools/mbti-match/index.html', 'nbbang/index.html', 'aiarcade/index.html', 'balance/index.html', 'vault/index.html',
+  'chaos/index.html', 'dev-survival/index.html', 'marketer-survival/index.html',
+  'office/index.html', 'passforge/index.html', 'sixoclocksurvivors/index.html',
+  'news/index.html', 'news/2026-12-03.html',
 ];
 
 function snippet(html, page) {
@@ -30,6 +33,9 @@ function snippet(html, page) {
   if (!hasOwnIcon) {
     lines.push(
       '<link rel="icon" href="/favicon.ico" sizes="48x48" />',
+      '<link rel="shortcut icon" href="/favicon.ico" />',
+      '<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png" />',
+      '<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />',
       '<link rel="icon" href="/icons/logo.svg" type="image/svg+xml" />'
     );
   }

@@ -49,10 +49,12 @@ const cards = sorted
     const isLive = g.status === 'live';
     const badgeClass = g.badge === 'BEST' ? 'badge-best' : g.badge === 'NEW' ? 'badge-new' : 'badge-soon';
     const catClass = g.category === 'ai' ? 'card-cat card-cat-ai' : 'card-cat';
+    const kindClass = g.category === 'tool' ? 'is-tool' : g.category === 'ai' ? 'is-ai' : 'is-game';
+    const ctaLabel = g.category === 'tool' ? '바로 사용하기 ▶' : '지금 바로 플레이 ▶';
     const action = isLive
-      ? `<div class="card-actions"><a href="${esc(g.url)}" class="card-btn card-btn-live">지금 바로 플레이 ▶</a></div>`
+      ? `<div class="card-actions"><a href="${esc(g.url)}" class="card-btn card-btn-live">${ctaLabel}</a></div>`
       : `<span class="card-btn card-btn-soon">출시 준비중</span>`;
-    return `<article class="game-card${isLive ? '' : ' is-soon'}">
+    return `<article class="game-card ${kindClass}${isLive ? '' : ' is-soon'}">
   <div class="card-thumb thumb-${esc(g.thumbTheme || 'amber')}"><span class="thumb-emoji">${esc(g.thumbEmoji || '🎮')}</span><span class="thumb-sub">${esc(g.thumbSub || 'K-SNACK')}</span><div class="thumb-scrim"></div><span class="thumb-badge ${badgeClass}">${esc(g.badge)}</span></div>
   <div class="card-body">
     <div class="${catClass}">${esc(g.categoryLabel)}</div>
@@ -143,9 +145,9 @@ const ld = {
     {
       '@type': 'CollectionPage',
       '@id': `${SITE}/#webpage`,
-      name: 'K-스낵게임즈 (K-Snack Games) | 설치 없이 5분 순삭 무료 웹게임 포털',
+      name: 'K-스낵게임즈 | 무료 웹게임 & 유용한 웹 도구 놀이터',
       url: `${SITE}/`,
-      description: '설치·로그인 없이 5분 순삭! 출퇴근길 바삭한 K-웹게임과 생활 툴 모음 포털',
+      description: '설치 없이 바로 즐기는 무료 웹게임과 시뮬레이터부터 유용한 생활 웹 도구까지 한곳에서 즐기는 놀이터 K-스낵게임즈입니다.',
       inLanguage: 'ko-KR',
       isPartOf: { '@id': `${SITE}/#website` },
       primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/analytics/api/og?game=portal` },

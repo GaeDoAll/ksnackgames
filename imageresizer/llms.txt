@@ -1,0 +1,29 @@
+# K-스낵툴즈 (K-Snack Tools)
+
+> 설치·회원가입·서버 전송 없이 100% 브라우저(Client-Side)에서 동작하는 무료 이미지·오디오·동영상 변환 및 리사이징 웹 스튜디오입니다.
+
+- 공식 URL: https://ksnackgames.com/imageresizer
+- 전체 도구 허브: https://ksnackgames.com/imageresizer/tools
+- 운영사: K-스낵게임즈 (https://ksnackgames.com)
+- 처리 방식: Zero-Server Architecture (HTML5 Canvas, Web Audio API, FFmpeg.wasm 기반 로컬 처리)
+- 개인정보 보호: 업로드한 사진·음원·영상은 외부 서버로 전송되거나 저장되지 않으며, 이미지 변환 시 EXIF(GPS 위치정보·기기 정보)가 자동 제거됩니다.
+- 비용 및 제한: 100% 무료, 워터마크 없음, 회원가입 없음 (이미지 최대 30장 일괄 처리 및 ZIP 다운로드 지원)
+
+## 주요 도구 목록 (Subpages)
+
+- [올인원 이미지 변환 · 용량 줄이기 · 리사이징 스튜디오](https://ksnackgames.com/imageresizer): JPG·PNG·WebP·ICO 상호 변환, 500KB/1MB 목표 용량 압축, 스마트스토어·유튜브·쇼츠 원클릭 프리셋, EXIF 삭제, 워터마크
+- [전체 미디어 유틸리티 허브](https://ksnackgames.com/imageresizer/tools): K-스낵툴즈의 모든 이미지·오디오·영상 도구와 한국 실무자 특화 프리셋 모음
+- [이미지 포맷 상호 변환기 (JPG · PNG · WebP · ICO)](https://ksnackgames.com/imageresizer/tools/jpg-to-png): JPG, PNG, WebP, GIF, BMP, ICO(파비콘) 일괄 변환 및 투명 배경 단색 채우기
+- [목표 용량 자동 이미지 압축기](https://ksnackgames.com/imageresizer/tools/image-compressor): 이진 탐색(Binary Search) 알고리즘으로 500KB, 1MB, 2MB 등 목표 용량 이하 최적 화질 자동 탐색 및 Before/After 슬라이더 비교
+- [정밀 리사이징 · 한국형 원클릭 프리셋](https://ksnackgames.com/imageresizer/tools/image-resizer): 스마트스토어 1000×1000, 상세페이지 가로 860px, 유튜브 썸네일 1280×720, 쇼츠 1080×1920, 인스타 1080×1350 원클릭 맞춤
+- [WebP → JPG / PNG 일괄 변환기](https://ksnackgames.com/imageresizer/tools/webp-to-jpg): 한글(HWP), 파워포인트, 쇼핑몰 등에서 안 열리는 WebP 이미지를 호환성 100% JPG/PNG로 즉시 변환
+- [파비콘(ICO) 만들기 · PNG to ICO 변환기](https://ksnackgames.com/imageresizer/tools/png-to-ico): 웹사이트·티스토리·워드프레스용 표준 favicon.ico(32×32/48×48px) 즉시 생성
+- [스마트스토어·쿠팡 대표이미지 1000×1000 · 상세페이지 860px 리사이저](https://ksnackgames.com/imageresizer/tools/smartstore-image-resizer): 오픈마켓 1:1 정사각형 대표이미지(블러/단색 여백 채우기) 및 상세페이지 가로 860px 통이미지 최적화
+- [사진 GPS 위치정보(EXIF) 일괄 삭제기](https://ksnackgames.com/imageresizer/tools/exif-remover): 당근마켓·중고거래·SNS 업로드 전 스마트폰 사진 속 집 주소(GPS), 촬영 일시, 카메라 모델명 100% 제거
+- [MP3 MP4 변환기 · 사진 음악 합치기](https://ksnackgames.com/imageresizer/tools/mp3-to-mp4): MP3/WAV/M4A 음원과 커버 사진 1장을 합쳐 유튜브(16:9)·쇼츠(9:16)·인스타(1:1)용 H.264+AAC MP4 동영상 무료 생성
+- [동영상 조정 · 리사이징 · 용량 압축 · 컷 편집](https://ksnackgames.com/imageresizer/tools/video-compressor): 카카오톡 25MB·디스코드 10MB·이메일 15MB 자동 압축, 쇼츠 9:16 비율 변환, 자르기(Trim), 회전·배속·색감 보정, MP3·GIF 추출
+
+## 상세 문서
+
+- [전체 상세 사양 및 FAQ (llms-full.txt)](https://ksnackgames.com/imageresizer/llms-full.txt)
+- [사이트맵 (sitemap.xml)](https://ksnackgames.com/imageresizer/sitemap.xml)

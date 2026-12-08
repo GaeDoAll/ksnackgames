@@ -1,25 +1,25 @@
 :root {
-  --bg: #f4f6fb;
-  --surface: #ffffff;
-  --surface-alt: #f8fafc;
-  --text: #111827;
-  --text-muted: #6b7280;
-  --border: #e5e7eb;
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
-  --primary-soft: #eff6ff;
-  --accent: #ff5a36;
-  --accent-soft: #fff1ed;
+  --bg: #DCD8CE;
+  --surface: #EAE6DC;
+  --surface-alt: #D4CFC4;
+  --text: #1A1A20;
+  --text-muted: #5A5A66;
+  --border: rgba(26, 26, 32, 0.14);
+  --primary: #FF5E1A;
+  --primary-dark: #D9480F;
+  --primary-soft: rgba(255, 199, 0, 0.22);
+  --accent: #FF5E1A;
+  --accent-soft: rgba(255, 94, 26, 0.13);
   --kakao: #fee500;
   --kakao-text: #191919;
   --success: #059669;
   --success-soft: #ecfdf5;
-  --warning: #d97706;
+  --warning: #B86E00;
   --radius-lg: 18px;
   --radius-md: 12px;
   --radius-sm: 8px;
-  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
-  --shadow-float: 0 12px 32px rgba(37, 99, 235, 0.22);
+  --shadow-card: 0 6px 20px rgba(24, 22, 16, 0.08);
+  --shadow-float: 0 12px 32px rgba(255, 94, 26, 0.24);
 }
 
 * {
@@ -30,7 +30,12 @@
 body {
   margin: 0;
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 85% 360px at 50% 0%, rgba(255, 199, 0, 0.1), transparent 70%),
+    radial-gradient(rgba(26, 26, 32, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+  background-repeat: no-repeat, repeat;
   color: var(--text);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -177,6 +182,15 @@ body {
   font-size: 26px;
   font-weight: 800;
   letter-spacing: -0.03em;
+}
+
+.hero-title-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--primary-dark);
 }
 
 .hero-sub {
